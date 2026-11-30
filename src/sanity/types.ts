@@ -186,7 +186,7 @@ export interface SanityPost {
   slug: string;
   publishedAt: string;
   category: string;
-  region: 'au' | 'us' | 'ca' | 'nz';
+  region: 'au' | 'us' | 'ca' | 'nz' | 'in';
   excerpt?: string;
   dek?: string; // Subtitle / Dek fallback to excerpt
   featured?: boolean;

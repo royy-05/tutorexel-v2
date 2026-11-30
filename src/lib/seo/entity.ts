@@ -6,7 +6,7 @@
 export const SITE = "https://www.tutorexel.com";
 export const ORG_ID = `${SITE}/#organization`;
 
-export type Region = "au" | "us" | "ca" | "nz";
+export type Region = "au" | "us" | "ca" | "nz" | "in";
 
 // Verified live 24 Oct 2026. The current sameAs (instagram.com/tutorexel, facebook.com/tutorexel,
 // linkedin.com/company/tutorexel) point to an unrelated account, a personal profile and a dead page.
@@ -18,7 +18,7 @@ const SAME_AS = [
   // Add when live: Trustpilot / ProductReview.com.au / YouTube channel / Google Business Profile
 ];
 
-const PHONES: Record<Region, string> = {
+const PHONES: Partial<Record<Region, string>> = {
   au: "+61-469-833-028",
   nz: "+61-469-833-028",
   us: "+1-206-797-7387",
@@ -30,53 +30,90 @@ const COUNTRY: Record<Region, string> = {
   us: "United States",
   ca: "Canada",
   nz: "New Zealand",
+  in: "India",
 };
 
 export const orgRef = { "@id": ORG_ID };
 
 export function organizationJsonLd(region: Region = "au") {
+  const isIn = region === "in";
+  const inPhone = process.env.NEXT_PUBLIC_IN_PHONE;
+
+  const telephone = isIn ? inPhone : (PHONES[region] ?? PHONES.au);
+
+  const contactPoints = isIn
+    ? (inPhone
+        ? [
+            {
+              "@type": "ContactPoint",
+              telephone: inPhone,
+              contactType: "customer service",
+              areaServed: "IN",
+              availableLanguage: "English",
+            },
+          ]
+        : [])
+    : (Object.entries(PHONES) as [Region, string][]).map(([r, tel]) => ({
+        "@type": "ContactPoint",
+        telephone: tel,
+        contactType: "customer service",
+        areaServed: r.toUpperCase(),
+        availableLanguage: "English",
+      }));
+
   return {
     "@context": "https://schema.org",
     "@type": "EducationalOrganization",
     "@id": ORG_ID,
     name: "TutorExel",
-    url: SITE,
+    url: isIn ? `${SITE}/in` : SITE,
     logo: `${SITE}/images/logo.svg`,
     image: `${SITE}/images/og-hero.jpg`,
-    description:
-      "Live online tutoring in Maths, English and Science for school students in Australia, the United States, Canada and New Zealand, delivered 1-on-1 or in small groups and aligned to each country's curriculum.",
-    // foundingDate removed: "2009" is not stated on the site and public records show TutorExel LLP incorporated in 2026. CONFIRM before re-adding.
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "17 Statham View",
-      addressLocality: "Cranbourne West",
-      addressRegion: "VIC",
-      postalCode: "3977",
-      addressCountry: "AU",
-    },
-    areaServed: Object.values(COUNTRY).map((name) => ({ "@type": "Country", name })),
-    contactPoint: (Object.entries(PHONES) as [Region, string][]).map(([r, telephone]) => ({
-      "@type": "ContactPoint",
-      telephone,
-      contactType: "customer service",
-      areaServed: r.toUpperCase(),
-      availableLanguage: "English",
-    })),
-    telephone: PHONES[region] ?? PHONES.au,
-    knowsAbout: [
-      "Mathematics tutoring",
-      "English tutoring",
-      "Science tutoring",
-      "NAPLAN preparation",
-      "ICAS preparation",
-      "Selective school test preparation",
-      "EQAO preparation",
-      "OSSLT preparation",
-      "STAAR preparation",
-      "MAP Growth preparation",
-      "NCEA support",
-      "e-asTTle preparation",
-    ],
+    description: isIn
+      ? "Live online tutoring in Maths, English and Science for school students in India, delivered 1-on-1 or in small groups and aligned to CBSE and ICSE curriculum."
+      : "Live online tutoring in Maths, English and Science for school students in Australia, the United States, Canada and New Zealand, delivered 1-on-1 or in small groups and aligned to each country's curriculum.",
+    ...(!isIn && {
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "17 Statham View",
+        addressLocality: "Cranbourne West",
+        addressRegion: "VIC",
+        postalCode: "3977",
+        addressCountry: "AU",
+      },
+    }),
+    areaServed: isIn
+      ? { "@type": "Country", "name": "India" }
+      : Object.entries(COUNTRY)
+          .filter(([k]) => k !== "in")
+          .map(([, name]) => ({ "@type": "Country", name })),
+    ...(contactPoints.length > 0 && { contactPoint: contactPoints }),
+    ...(telephone && { telephone }),
+    knowsAbout: isIn
+      ? [
+          "Mathematics tutoring",
+          "English tutoring",
+          "Science tutoring",
+          "CBSE school exam preparation",
+          "ICSE school exam preparation",
+          "Olympiad preparation",
+          "Competitive foundation",
+          "Scholarship test preparation",
+        ]
+      : [
+          "Mathematics tutoring",
+          "English tutoring",
+          "Science tutoring",
+          "NAPLAN preparation",
+          "ICAS preparation",
+          "Selective school test preparation",
+          "EQAO preparation",
+          "OSSLT preparation",
+          "STAAR preparation",
+          "MAP Growth preparation",
+          "NCEA support",
+          "e-asTTle preparation",
+        ],
     sameAs: SAME_AS,
   };
 }

@@ -7,6 +7,7 @@ import {
   isValidEmail,
   isValidLength,
   isValidPhone,
+  isValidPhoneForRegion,
 } from "@/lib/form-validation";
 
 export async function POST(request: NextRequest) {
@@ -38,10 +39,15 @@ export async function POST(request: NextRequest) {
       email,
       phone,
       yearLevel,
+      board,
       subject,
+      whatsappOptIn,
       preferredTime,
       region: rawRegion,
     } = body;
+
+    const region = (typeof rawRegion === "string" && rawRegion ? rawRegion : "au").toLowerCase();
+    const isIndia = region === "in";
 
     // Server-side validation
     if (
@@ -57,8 +63,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "A valid email address is required" }, { status: 400 });
     }
 
-    if (!isValidPhone(phone)) {
-      return NextResponse.json({ error: "A valid phone number is required (7 to 20 digits or symbols)" }, { status: 400 });
+    if (!isValidPhoneForRegion(phone, region)) {
+      return NextResponse.json({ error: isIndia ? "A valid 10-digit Indian mobile number is required (+91)" : "A valid phone number is required (7 to 20 digits or symbols)" }, { status: 400 });
     }
 
     if (
@@ -67,7 +73,7 @@ export async function POST(request: NextRequest) {
       typeof yearLevel !== "string" ||
       yearLevel.trim() === ""
     ) {
-      return NextResponse.json({ error: "Valid year level is required (max 100 characters)" }, { status: 400 });
+      return NextResponse.json({ error: "Valid class/year level is required (max 100 characters)" }, { status: 400 });
     }
 
     if (
@@ -83,7 +89,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Preferred time exceeds maximum length (100 characters)" }, { status: 400 });
     }
 
-    const region = (typeof rawRegion === "string" && rawRegion ? rawRegion : "au").toLowerCase();
     const data: Record<string, string | number | boolean | null | undefined> = {
       region,
       parentName: parentName.trim(),
@@ -91,7 +96,11 @@ export async function POST(request: NextRequest) {
       phone: phone.trim(),
       yearLevel: yearLevel.trim(),
       subject: subject.trim(),
+      ...(board && { board: String(board).trim() }),
       ...(preferredTime && { preferredTime: String(preferredTime).trim() }),
+      ...(whatsappOptIn != null && { whatsappOptIn: Boolean(whatsappOptIn) }),
+      ...(isIndia && { marketTag: "Market: India" }),
+      ...(isIndia && board ? { boardTag: `Board: ${board}` } : {}),
     };
 
     // 1. Send email in isolated try/catch

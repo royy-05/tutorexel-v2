@@ -6,6 +6,7 @@ import { Plus, Minus, Send } from "lucide-react";
 import { createFaqSchema, createBreadcrumbSchema } from "@/utils/schema";
 import { trackAssessmentSubmit } from "@/utils/analytics";
 import { getRegionConfig, type RegionCode } from "@/data/regions";
+import { isValidIndianMobile } from "@/lib/form-validation";
 import "@/app/free-assessment/free-assessment.css";
 
 const mathReportData = [
@@ -117,17 +118,21 @@ const phonePrefixes: Record<RegionCode, string> = {
   us: "+1 ",
   ca: "+1 ",
   nz: "+64 ",
+  in: "+91 ",
 };
 
 export default function FreeAssessmentView({ region }: { region: RegionCode }) {
   const regConfig = getRegionConfig(region);
   const basePath = regConfig.basePath;
+  const isIndia = region === "in";
   const yearLevels = regConfig.yearLevels.map(
     (lvl) => `${regConfig.yearLabel} ${lvl}`
   );
-  const isMathsRegion = region === "au" || region === "nz";
+  const isMathsRegion = region === "au" || region === "nz" || isIndia;
   const mathLabel = isMathsRegion ? "Maths" : "Math";
-  const subjectsList = [mathLabel, "English", `Both ${mathLabel} and English`];
+  const subjectsList = isIndia
+    ? ["Maths", "English", "Science", "All three"]
+    : [mathLabel, "English", `Both ${mathLabel} and English`];
 
   const [formData, setFormData] = useState({
     parentName: "",
@@ -135,6 +140,8 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
     phone: phonePrefixes[region] || "+61 ",
     yearLevel: "",
     subject: "",
+    board: isIndia ? "CBSE" : "",
+    whatsappOptIn: false,
     preferredTime: "",
     website: "",
   });
@@ -145,6 +152,10 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isIndia && !isValidIndianMobile(formData.phone)) {
+      alert("Please enter a valid 10-digit Indian mobile number (+91).");
+      return;
+    }
     setSubmitting(true);
     try {
       const res = await fetch("/api/free-assessment", {
@@ -515,6 +526,28 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
                     </select>
                   </div>
 
+                  {isIndia && (
+                    <div className="assessment-form__field">
+                      <label className="assessment-form__label">
+                        Curriculum Board *
+                      </label>
+                      <select
+                        required
+                        value={formData.board}
+                        onChange={(e) =>
+                          setFormData({ ...formData, board: e.target.value })
+                        }
+                        className="assessment-form__select"
+                      >
+                        <option value="" disabled>
+                          Select Board
+                        </option>
+                        <option value="CBSE">CBSE</option>
+                        <option value="ICSE">ICSE</option>
+                      </select>
+                    </div>
+                  )}
+
                   <div className="assessment-form__field">
                     <label className="assessment-form__label">Subject *</label>
                     <select
@@ -554,6 +587,22 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
                     />
                   </div>
                 </div>
+
+                {isIndia && (
+                  <div className="assessment-form__checkbox-field" style={{ marginTop: "12px", marginBottom: "16px" }}>
+                    <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", cursor: "pointer", color: "#4b5563" }}>
+                      <input
+                        type="checkbox"
+                        checked={formData.whatsappOptIn}
+                        onChange={(e) =>
+                          setFormData({ ...formData, whatsappOptIn: e.target.checked })
+                        }
+                        style={{ width: "16px", height: "16px", cursor: "pointer" }}
+                      />
+                      <span>Receive updates on WhatsApp</span>
+                    </label>
+                  </div>
+                )}
 
                 <button type="submit" className="assessment-form__submit" disabled={submitting}>
                   <Send size={16} />

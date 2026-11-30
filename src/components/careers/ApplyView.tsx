@@ -13,6 +13,7 @@ const phonePrefixes: Record<RegionCode, string> = {
   us: "+1 ",
   ca: "+1 ",
   nz: "+64 ",
+  in: "+91 ",
 };
 
 export default function ApplyView({ region: propRegion }: { region?: RegionCode }) {

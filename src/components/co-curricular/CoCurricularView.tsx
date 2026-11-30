@@ -7,6 +7,7 @@ import { AU_CO_CURRICULAR_COPY } from "@/data/copy/au-co-curricular";
 import { CA_CO_CURRICULAR_COPY } from "@/data/copy/ca-co-curricular";
 import { NZ_CO_CURRICULAR_COPY } from "@/data/copy/nz-co-curricular";
 import { US_CO_CURRICULAR_COPY } from "@/data/copy/us-co-curricular";
+import { IN_CO_CURRICULAR_COPY } from "@/data/copy/in-co-curricular";
 import { MusicHubCopy } from "@/data/copy/music-copy-types";
 import { createBreadcrumbSchema } from "@/utils/schema";
 import JsonLd from "@/components/seo/JsonLd";
@@ -18,6 +19,7 @@ const copyByRegion: Record<RegionCode, MusicHubCopy> = {
   ca: CA_CO_CURRICULAR_COPY,
   nz: NZ_CO_CURRICULAR_COPY,
   us: US_CO_CURRICULAR_COPY,
+  in: IN_CO_CURRICULAR_COPY,
 };
 
 function FeatureIcon({ type }: { type: string }) {

@@ -124,11 +124,35 @@ function FlagNZ() {
   );
 }
 
+function FlagIN() {
+  return (
+    <svg viewBox="0 0 640 480" width="20" height="15" style={{ borderRadius: "2px", flexShrink: 0 }}>
+      <path fill="#ff9933" d="M0 0h640v160H0z"/>
+      <path fill="#fff" d="M0 160h640v160H0z"/>
+      <path fill="#138808" d="M0 320h640v160H0z"/>
+      {/* Ashoka Chakra */}
+      <circle cx="320" cy="240" r="52" fill="none" stroke="#000080" strokeWidth="6"/>
+      <circle cx="320" cy="240" r="10" fill="#000080"/>
+      <g stroke="#000080" strokeWidth="2.5">
+        <line x1="320" y1="188" x2="320" y2="292"/>
+        <line x1="268" y1="240" x2="372" y2="240"/>
+        <line x1="283" y1="203" x2="357" y2="277"/>
+        <line x1="283" y1="277" x2="357" y2="203"/>
+        <line x1="296" y1="193" x2="344" y2="287"/>
+        <line x1="344" y1="193" x2="296" y2="287"/>
+        <line x1="273" y1="216" x2="367" y2="264"/>
+        <line x1="273" y1="264" x2="367" y2="216"/>
+      </g>
+    </svg>
+  );
+}
+
 const FLAG_BY_CODE: Record<string, React.ReactNode> = {
   au: <FlagAU />,
   us: <FlagUS />,
   ca: <FlagCA />,
   nz: <FlagNZ />,
+  in: <FlagIN />,
 };
 
 const COUNTRIES: CountryConfig[] = REGIONS.map((r) => ({

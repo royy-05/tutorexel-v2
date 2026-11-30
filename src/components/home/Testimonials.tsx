@@ -107,6 +107,11 @@ export default function Testimonials({ region }: TestimonialsProps = {}) {
     currentSlide * itemsPerSlide + itemsPerSlide
   );
 
+  if (currentRegion === 'in') {
+    // needs verified India testimonials
+    return null;
+  }
+
   if (!config.showTestimonials) {
     return null;
   }

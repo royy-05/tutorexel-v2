@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
           event: "payment_completed",
           paymentId: payment.id,
           paymentLinkId: paymentLink.id,
-          amount: payment.amount / 100, // Convert paise to dollars
+          amount: payment.amount / 100, // Convert paise/cents to standard units
           currency: payment.currency,
           status: payment.status,
           method: payment.method,

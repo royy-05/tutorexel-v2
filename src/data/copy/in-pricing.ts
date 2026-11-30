@@ -1,0 +1,113 @@
+export const IN_PRICING_COPY = {
+  hero: {
+    title: "Clear, Fair Pricing",
+    subtitle: "Transparent INR pricing for Classes 2 to 10 across CBSE and ICSE. No contracts. Cancel anytime.",
+    floatingBadge: "Free Assessment Test",
+    countrySelector: "IN",
+  },
+  plansSection: {
+    regionBadge: "India",
+    plans: [
+      {
+        id: "live-online-coaching",
+        name: "Group Classes",
+        subtitle: "Any 1 subject",
+        popular: true,
+        badge: "Most Popular",
+        borderColor: "orange",
+        periodText: "per month (8 classes)",
+        features: [
+          "Small-group instruction (4 to 6 students)",
+          "8 live classes per month (2 per week)",
+          "60-minute interactive sessions",
+          "CBSE & ICSE curriculum aligned",
+          "Diagnostic assessment & learning gap report",
+          "Regular progress tests & reports",
+          "Live doubt solving during class",
+          "Weekly practice worksheets",
+        ],
+        buttonText: "Enrol in Group Class",
+      },
+      {
+        id: "one-to-one",
+        name: "One-to-One Classes",
+        subtitle: "Any subject",
+        popular: false,
+        borderColor: "dark",
+        periodText: "per class",
+        features: [
+          "Fully personalised 1:1 instruction",
+          "Flexible scheduling as required",
+          "Pay per class with no fixed commitment",
+          "60-minute dedicated sessions",
+          "CBSE & ICSE curriculum aligned",
+          "Customised pacing & individual attention",
+          "Comprehensive progress tracking",
+          "Live doubt clearing & homework help",
+        ],
+        buttonText: "Book 1:1 Class",
+      },
+      {
+        id: "premium-plan",
+        name: "Premium Plan (Group)",
+        subtitle: "Maths + English + Science",
+        popular: false,
+        borderColor: "dark",
+        periodText: "per month (24 classes)",
+        features: [
+          "All 3 subjects: Maths, English & Science",
+          "24 live classes per month (8 per subject)",
+          "Small-group instruction (4 to 6 students)",
+          "60-minute interactive sessions",
+          "CBSE & ICSE board-aligned learning",
+          "10% package discount (save ₹1,680/month)",
+          "Diagnostic assessments for all 3 subjects",
+          "Comprehensive progress reports & test tracking",
+        ],
+        buttonText: "Enrol in Premium Plan",
+      },
+    ],
+  },
+  included: {
+    title: "What Every TutorExel Student Gets",
+    features: [
+      "A free diagnostic assessment before you begin",
+      "A personalised learning plan built from the assessment results",
+      "A qualified, trained tutor matched to your child's syllabus",
+      "Lessons matched to your child's CBSE or ICSE school textbooks",
+      "Regular progress updates and parent communication",
+      "Make-up lessons if your child misses a scheduled session",
+      "Flexible monthly enrolment with no annual lock-in",
+    ],
+  },
+  faq: {
+    title: "Frequently Asked Questions",
+    items: [
+      {
+        question: "Is there any long-term commitment?",
+        answer: "No. Our group plans operate on a monthly billing cycle and one-to-one classes can be booked on a per-class basis. You can pause or cancel at any time.",
+      },
+      {
+        question: "What if my child misses a class?",
+        answer: "When notified in advance, we arrange a make-up session at a convenient slot in IST so your child does not fall behind.",
+      },
+      {
+        question: "How does the Premium Plan discount work?",
+        answer: "The Premium Plan covers all 3 subjects (Maths, English and Science) with 24 monthly live classes. It includes a 10% discount, providing a monthly saving of ₹1,680 compared to 3 individual group plans.",
+      },
+      {
+        question: "Is the diagnostic assessment really free?",
+        answer: "Yes, completely free. Your child completes the assessment online, and you receive an evaluation report with no obligation to enrol.",
+      },
+      {
+        question: "Which boards and classes do you teach?",
+        answer: "We support students in Classes 2 to 10 following CBSE and ICSE boards, focusing on Maths, English and Science.",
+      },
+    ],
+  },
+  cta: {
+    title: "Ready to Help Your Child Excel?",
+    description: "Join Indian families who trust TutorExel for CBSE and ICSE success. Book your free trial class today.",
+    buttonText: "Book a Free Trial",
+  },
+};

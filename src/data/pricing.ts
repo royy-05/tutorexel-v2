@@ -12,7 +12,7 @@
  * - 12 classes per month for Premium Plan
  */
 
-export type RegionCode = "au" | "nz" | "ca" | "us";
+export type RegionCode = "au" | "nz" | "ca" | "us" | "in";
 
 export interface PlanPricingItem {
   id: string;
@@ -264,11 +264,66 @@ export const US_PRICING_DATA: RegionPricingData = {
   },
 };
 
+export const IN_PRICING_DATA: RegionPricingData = {
+  region: "in",
+  currency: "INR",
+  currencySymbol: "₹",
+  tutoring: {
+    id: "live-online-coaching",
+    name: "Group Classes",
+    subtitle: "Any 1 subject",
+    subtitleAU: "Any 1 subject",
+    subtitleUS: "Any 1 subject",
+    amount: "5600",
+    amountNumber: 5600,
+    perClass: "700",
+    perClassNumber: 700,
+    classes: 8,
+  },
+  music: {
+    id: "one-to-one",
+    name: "One-to-One Classes",
+    subtitle: "Any subject",
+    subtitleAU: "Any subject",
+    subtitleUS: "Any subject",
+    amount: "1500",
+    amountNumber: 1500,
+    perClass: "1500",
+    perClassNumber: 1500,
+    classes: 1,
+  },
+  premium: {
+    id: "premium-plan",
+    name: "Premium Plan (Group)",
+    subtitle: "Maths + English + Science",
+    subtitleAU: "Maths + English + Science",
+    subtitleUS: "Math + English + Science",
+    amount: "15120",
+    amountNumber: 15120,
+    perClass: "630",
+    perClassNumber: 630,
+    originalAmount: "16800",
+    originalAmountNumber: 16800,
+    discountBadge: "Save 10%",
+    discountBadgeTitleCase: "Save 10%",
+    classes: 24,
+  },
+  twoSubjects: {
+    amount: "0",
+    amountNumber: 0,
+  },
+  activityBundle: {
+    amount: "0",
+    amountNumber: 0,
+  },
+};
+
 export const REGIONAL_PRICING: Record<RegionCode, RegionPricingData> = {
   au: AU_PRICING_DATA,
   nz: NZ_PRICING_DATA,
   ca: CA_PRICING_DATA,
   us: US_PRICING_DATA,
+  in: IN_PRICING_DATA,
 };
 
 export function getRegionalPricing(region?: string): RegionPricingData {

@@ -4,7 +4,7 @@
 // - Unique titles across all regions
 // - Description length 150 to 160 characters (no prices, no em-dashes)
 
-export type RegionCode = "au" | "us" | "ca" | "nz";
+export type RegionCode = "au" | "us" | "ca" | "nz" | "in";
 
 export interface PageMetaItem {
   title: string;
@@ -28,6 +28,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Online Tutoring in New Zealand | Years 2-10 | TutorExel",
       "description": "Live online maths, English and science tutoring for Years 2 to 10. Aligned to the New Zealand Curriculum, with small classes. Book a free trial class."
+    },
+    "in": {
+      "title": "Online Tutoring in India | Classes 2 to 10 | TutorExel",
+      "description": "Live online Maths, English and Science tutoring for Classes 2 to 10, aligned to CBSE and ICSE boards with Olympiad prep. Book your free trial class today."
     }
   },
   "/about": {
@@ -46,6 +50,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "About TutorExel | Online Tutoring in New Zealand",
       "description": "Meet TutorExel, online tutoring for Kiwi students in Years 2 to 10. Structured, curriculum-aligned lessons with progress reports. Book a free trial today."
+    },
+    "in": {
+      "title": "About TutorExel | Online Tutoring in India | CBSE & ICSE",
+      "description": "Meet TutorExel, online tutoring for Indian students in Classes 2 to 10. Structured, board-aligned lessons with clear progress reports. Book a free trial today."
     }
   },
   "/pricing": {
@@ -64,6 +72,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Online Tutoring Pricing | Monthly Plans | TutorExel NZ",
       "description": "Simple monthly online tutoring plans for Kiwi students in Years 2 to 10. No long-term contracts, free assessment first. See plans and book a free trial."
+    },
+    "in": {
+      "title": "Online Tutoring Fees India | Monthly Plans | TutorExel",
+      "description": "Transparent monthly online tuition plans for Indian students in Classes 2 to 10. No lock-in contracts, free diagnostic test first. View plans and book a trial."
     }
   },
   "/contact": {
@@ -82,6 +94,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Contact TutorExel | Online Tutoring New Zealand | Free Trial",
       "description": "Questions about online tutoring for your child in Years 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial class. We reply in 2 hours."
+    },
+    "in": {
+      "title": "Contact TutorExel India | Support, Enquiries & WhatsApp",
+      "description": "Contact TutorExel India for CBSE and ICSE tuition enquiries, trial class bookings or academic advice. Available during IST hours via phone or WhatsApp support."
     }
   },
   "/careers": {
@@ -100,6 +116,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Online Tutor Careers | TutorExel New Zealand",
       "description": "Join our team of dedicated New Zealand educators. Tutor students online in primary and intermediate Maths, English, or Music with flexible remote work."
+    },
+    "in": {
+      "title": "Careers at TutorExel India | Online Teaching Positions",
+      "description": "Join TutorExel as an online educator teaching CBSE and ICSE students in Classes 2 to 10. Flexible teaching hours, curriculum resources and competitive payment."
     }
   },
   "/careers/apply": {
@@ -118,25 +138,34 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Apply for Tutoring Roles | TutorExel NZ",
       "description": "Submit your educator application to TutorExel New Zealand. Tutor Maths, English, piano, or guitar online to motivated school learners with flexible hours."
+    },
+    "in": {
+      "title": "Apply to Teach at TutorExel India | Educator Application",
+      "description": "Apply to teach online with TutorExel India. Seeking passionate educators for CBSE and ICSE Maths, English and Science across Classes 2 to 10. Apply online now."
     }
   },
   "/enroll": {
     "au": {
       "title": "Enroll in Online Tutoring | TutorExel Australia",
-      "description": "Complete student enrolment for TutorExel Australia. Choose your preferred year level, subjects, and learning format to commence personalized tutoring."
+      "description": "Complete student enrolment for TutorExel Australia. Choose your preferred year level, subjects, and learning format to commence personalised tutoring."
     },
     "us": {
       "title": "Enroll in Online Tutoring | TutorExel United States",
-      "description": "Complete student enrollment for TutorExel US. Select your child grade level, core learning subjects, and preferred schedule to start personalized tutoring."
+      "description": "Complete student enrollment for TutorExel US. Select your child grade level, core learning subjects, and preferred schedule to start personalised tutoring."
     },
     "ca": {
       "title": "Enroll in Online Tutoring | TutorExel Canada",
-      "description": "Complete student enrollment for TutorExel Canada. Select your child grade level, core subjects, and preferred schedule to begin personalized tutoring."
+      "description": "Complete student enrollment for TutorExel Canada. Select your child grade level, core subjects, and preferred schedule to begin personalised tutoring."
     },
     "nz": {
       "title": "Enrol in Online Tutoring | TutorExel New Zealand",
-      "description": "Complete student enrolment for TutorExel New Zealand. Choose your child year level, learning subjects, and preferred timetable to begin personalized tutoring."
+      "description": "Complete student enrolment for TutorExel New Zealand. Choose your child year level, learning subjects, and preferred timetable to begin personalised tutoring."
     }
+,
+    "in": {
+      "title": "Enrol in Online Tutoring India | TutorExel",
+      "description": "Complete your online enrolment for Classes 2 to 10 tutoring across CBSE and ICSE curricula. Select live small group tuition or dedicated one-to-one lessons."
+    },
   },
   "/free-assessment": {
     "au": {
@@ -155,6 +184,11 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
       "title": "Free Learning Assessment | TutorExel New Zealand",
       "description": "Identify your child academic strengths and learning gaps with our free diagnostic test. Receive a detailed report mapped directly against the NZC framework."
     }
+,
+    "in": {
+      "title": "Free Diagnostic Assessment India | TutorExel",
+      "description": "Book a free diagnostic assessment for your child in Classes 2 to 10 across CBSE and ICSE boards. Identify learning gaps and receive a custom study plan."
+    },
   },
   "/free-trial": {
     "au": {
@@ -173,6 +207,11 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
       "title": "Book a Free Trial Class | TutorExel New Zealand",
       "description": "Experience TutorExel live online tutoring with a free 60-minute trial session. Work with a qualified New Zealand tutor with no cost or future commitment."
     }
+,
+    "in": {
+      "title": "Book a Free Trial Class India | TutorExel",
+      "description": "Book a free 60-minute live online trial class for Classes 2 to 10 in India. Experience CBSE and ICSE learning with qualified teachers. No credit card needed."
+    },
   },
   "/free-trial-booking": {
     "au": {
@@ -191,6 +230,11 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
       "title": "Schedule Free Trial Class | TutorExel NZ",
       "description": "Choose a suitable date and time slot for your child free trial session. Live interactive online learning aligned with New Zealand classroom curriculum goals."
     }
+,
+    "in": {
+      "title": "Schedule Free Trial Class India | TutorExel",
+      "description": "Select a convenient date and time in IST for your child free trial lesson. Interactive live online class with qualified teachers across CBSE and ICSE boards."
+    },
   },
   "/free-trial-booking/thank-you": {
     "au": {
@@ -209,6 +253,11 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
       "title": "Trial Booking Confirmed | TutorExel NZ",
       "description": "Your free trial class has been scheduled successfully. Our team will verify your booking information and email your lesson classroom access link shortly."
     }
+,
+    "in": {
+      "title": "Trial Booking Confirmed India | TutorExel",
+      "description": "Your free trial class has been scheduled successfully. Our academic coordinators will verify session details and message your class access link with IST help."
+    },
   },
   "/thank-you": {
     "au": {
@@ -227,6 +276,11 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
       "title": "Enquiry Received | TutorExel New Zealand",
       "description": "Thank you for contacting TutorExel New Zealand. Our academic advisors have received your message and will follow up with your family within 24 hours today."
     }
+,
+    "in": {
+      "title": "Thank You for Contacting TutorExel India",
+      "description": "Thank you for submitting your enquiry. Our academic counsellors will contact you shortly with IST support to discuss your child learning goals and next steps."
+    },
   },
   "/login": {
     "au": {
@@ -256,7 +310,7 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
       "description": "Explore quick links to TutorExel US tutoring services. Schedule a trial session, take a free assessment, review subjects, or contact support directly."
     },
     "ca": {
-      "title": "Quick Links & Programs | TutorExel Canada",
+      "title": "Quick Links & Programmes | TutorExel Canada",
       "description": "Explore quick links to TutorExel Canada learning services. Schedule a trial, take a diagnostic assessment, review subjects, or contact our support team."
     },
     "nz": {
@@ -280,6 +334,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Privacy Policy | How TutorExel Protects Your Data",
       "description": "How TutorExel collects, uses, stores and protects personal information of students, parents and guardians in Australia, the USA, Canada and New Zealand."
+    },
+    "in": {
+      "title": "Privacy Policy India | TutorExel Student Data Protection",
+      "description": "Learn how TutorExel protects personal data for students and parents in India. Our privacy policy explains data security, parental consent and safe learning."
     }
   },
   "/terms": {
@@ -298,24 +356,32 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Terms & Conditions | TutorExel Online Tutoring",
       "description": "Read the terms for using TutorExel online tutoring and music lessons in Australia, the USA, Canada and New Zealand, including payments and cancellations."
+    },
+    "in": {
+      "title": "Terms and Conditions India | TutorExel Online Tutoring",
+      "description": "Terms and conditions for TutorExel tutoring services in India. Read our guidelines on student enrolment, class scheduling, live sessions and platform rules."
     }
   },
   "/refund": {
     "au": {
       "title": "Refund & Cancellation Policy | TutorExel",
-      "description": "How cancellations, rescheduling and refunds work at TutorExel online tutoring, with clear rules for monthly plans, music lessons and exam preparation programs."
+      "description": "How cancellations, rescheduling and refunds work at TutorExel online tutoring, with clear rules for monthly plans, music lessons and exam preparation programmes."
     },
     "us": {
       "title": "Refund & Cancellation Policy | TutorExel",
-      "description": "How cancellations, rescheduling and refunds work at TutorExel online tutoring, with clear rules for monthly plans, music lessons and exam preparation programs."
+      "description": "How cancellations, rescheduling and refunds work at TutorExel online tutoring, with clear rules for monthly plans, music lessons and exam preparation programmes."
     },
     "ca": {
       "title": "Refund & Cancellation Policy | TutorExel",
-      "description": "How cancellations, rescheduling and refunds work at TutorExel online tutoring, with clear rules for monthly plans, music lessons and exam preparation programs."
+      "description": "How cancellations, rescheduling and refunds work at TutorExel online tutoring, with clear rules for monthly plans, music lessons and exam preparation programmes."
     },
     "nz": {
       "title": "Refund & Cancellation Policy | TutorExel",
-      "description": "How cancellations, rescheduling and refunds work at TutorExel online tutoring, with clear rules for monthly plans, music lessons and exam preparation programs."
+      "description": "How cancellations, rescheduling and refunds work at TutorExel online tutoring, with clear rules for monthly plans, music lessons and exam preparation programmes."
+    },
+    "in": {
+      "title": "Refund and Cancellation Policy India | TutorExel Tuition",
+      "description": "Understand our refund and cancellation policies for online tuition in India. Clear guidance on INR fee payments, rescheduling classes and missed lesson credits."
     }
   },
   "/cookies": {
@@ -334,6 +400,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Cookie Policy & Privacy | TutorExel New Zealand",
       "description": "Learn how TutorExel utilizes cookies and related tools to improve browsing performance, maintain privacy security, and optimize educational interactions."
+    },
+    "in": {
+      "title": "Cookie Policy India | TutorExel Website and Platform",
+      "description": "Details on how TutorExel uses cookies and analytics technologies across our website in India. Learn what information is gathered and how you manage preferences."
     }
   },
   "/results": {
@@ -352,6 +422,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Student Academic Results | TutorExel New Zealand",
       "description": "View real student outcomes and academic progress across New Zealand. See how our structured tutoring method elevates classroom confidence and academic marks."
+    },
+    "in": {
+      "title": "Student Growth & Results | TutorExel Online Tutoring India",
+      "description": "See how structured CBSE and ICSE online tuition helps Indian students build confidence and lift exam marks. Read our learning approach and book a free trial."
     }
   },
   "/subscription": {
@@ -370,6 +444,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Self Learning eBooks and Worksheets | TutorExel NZ",
       "description": "New Zealand Curriculum eBooks, worksheets and PAT and e-asTTle-style mock tests for Years 2 to 10 Maths and English. Self-study from TutorExel. Coming soon."
+    },
+    "in": {
+      "title": "Self-Learning Worksheets & eBooks India | TutorExel",
+      "description": "CBSE and ICSE chapter worksheets, revision notes and question banks for Classes 2 to 10 Maths, English and Science. Self-paced study resources from TutorExel."
     }
   },
   "/blog": {
@@ -388,6 +466,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Learning Hub & Education Tips | TutorExel NZ",
       "description": "Expert academic guidance, study techniques, and parenting insights from New Zealand teachers. Helpful articles on Maths, English, and student school success."
+    },
+    "in": {
+      "title": "Learning Hub India | CBSE, ICSE & Study Tips | TutorExel",
+      "description": "Helpful educational guides for Indian parents, from CBSE and ICSE preparation tips to Olympiad strategies and developing effective daily study habits at home."
     }
   },
   "/subjects": {
@@ -401,11 +483,15 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     },
     "ca": {
       "title": "Elementary & Middle School Subjects | TutorExel CA",
-      "description": "Browse comprehensive online tutoring subjects for Grades 2 to 7. Structured programs in Math, English and Science aligned with provincial learning standards."
+      "description": "Browse comprehensive online tutoring subjects for Grades 2 to 7. Structured programmes in Math, English and Science aligned with provincial learning standards."
     },
     "nz": {
       "title": "Online Tutoring Subjects Years 2-10 NZ | TutorExel",
       "description": "Online maths, English and science tutoring for Years 2 to 10, matched to the New Zealand Curriculum. Small groups or 1-on-1. Book a free assessment today."
+    },
+    "in": {
+      "title": "Online Tutoring Subjects India | CBSE & ICSE | TutorExel",
+      "description": "Live online Maths, English and Science tuition for Classes 2 to 10 in India. Structured curriculum coverage aligned to CBSE and ICSE boards with top educators."
     }
   },
   "/co-curricular": {
@@ -424,6 +510,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Online Music Lessons NZ | Piano and Guitar | TutorExel",
       "description": "Live one-on-one piano and guitar lessons for Kiwi students, following the Trinity College London syllabus. Initial to Grade 8. Book a free trial lesson."
+    },
+    "in": {
+      "title": "Online Music Lessons India | Piano & Guitar | TutorExel",
+      "description": "Live one-to-one online piano and guitar lessons for students in India. Structured interactive sessions with qualified music teachers from beginner to advanced."
     }
   },
   "/co-curricular/guitar": {
@@ -451,7 +541,7 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     },
     "us": {
       "title": "Enquire About Guitar Lessons | TutorExel US",
-      "description": "Enquire about private online guitar classes for your child. Flexible schedule options and personalized training suited to all student musical skill levels."
+      "description": "Enquire about private online guitar classes for your child. Flexible schedule options and personalised training suited to all student musical skill levels."
     },
     "ca": {
       "title": "Enquire for Guitar Lessons | TutorExel Canada",
@@ -459,7 +549,7 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     },
     "nz": {
       "title": "Enquire for Guitar Lessons | TutorExel NZ",
-      "description": "Enquire about private online guitar classes for your child. Flexible session times and individualized tuition suited to all Kiwi student musical levels."
+      "description": "Enquire about private online guitar classes for your child. Flexible session times and individualised tuition suited to all Kiwi student musical levels."
     }
   },
   "/co-curricular/piano": {
@@ -1365,7 +1455,11 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
   "/exam-prep": {
     "us": {
       "title": "Exam Prep Online USA | State Tests & Gifted | TutorExel",
-      "description": "Online exam prep for Grades 2 to 10: state tests, MAP Growth, gifted programs, CogAT and STAAR. Mock tests and live tutoring. Book a free assessment today."
+      "description": "Online exam prep for Grades 2 to 10: state tests, MAP Growth, gifted programmes, CogAT and STAAR. Mock tests and live tutoring. Book a free assessment today."
+    },
+    "in": {
+      "title": "School & Olympiad Exam Prep India | Classes 2-10 | TutorExel",
+      "description": "Online preparation for CBSE school exams, Olympiads, entrance tests and competitive foundations across Classes 2 to 10 in India. Book a free diagnostic test."
     }
   },
   "/exam-prep/state-tests": {
@@ -1407,7 +1501,7 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
   "/online-tutoring": {
     "us": {
       "title": "Online Tutoring Services USA | Grades 2-10 | TutorExel",
-      "description": "Personalized online tutoring across all U.S. states. Tailored elementary and middle school support in math and English from qualified American educators."
+      "description": "Personalised online tutoring across all U.S. states. Tailored elementary and middle school support in math and English from qualified American educators."
     },
     "ca": {
       "title": "Online Tutoring in Canada by City | TutorExel",
@@ -1416,6 +1510,10 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     "nz": {
       "title": "Online Tutoring in New Zealand by City | TutorExel",
       "description": "Live online maths, English and science tutoring for Years 2 to 10 in Auckland, Wellington, Christchurch, Hamilton, Tauranga and Dunedin. Book a free assessment."
+    },
+    "in": {
+      "title": "Online Tutoring in India by City | Classes 2-10 | TutorExel",
+      "description": "Live online Maths, English and Science tutoring across major Indian cities including Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune, Chennai, Kolkata and Jaipur."
     }
   },
   "/online-tutoring/new-york": {
@@ -1633,6 +1731,342 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
       "title": "Year 10 Tutoring NZ | Maths, English, Science | TutorExel",
       "description": "Year 10 tutoring in NZ. 40 live lessons in Maths, English and Science aligned to the New Zealand Curriculum. Small groups or 1-on-1. Book a free trial."
     }
+  },
+  "/subjects/class-2": {
+    "in": {
+      "title": "Class 2 Tuition India | CBSE & ICSE Online Classes",
+      "description": "Online Class 2 tutoring in India for Maths, English and EVS. Live interactive classes aligned with CBSE and ICSE syllabus. Book your free trial lesson today."
+    }
+  },
+  "/subjects/class-2/maths": {
+    "in": {
+      "title": "Class 2 Maths Tuition India | CBSE & ICSE | TutorExel",
+      "description": "Live online Class 2 Maths tuition in India. Master numbers, operations, geometry and measurement with CBSE and ICSE curricula. Book your free trial class now."
+    }
+  },
+  "/subjects/class-2/english": {
+    "in": {
+      "title": "Class 2 English Tuition India | CBSE & ICSE Online",
+      "description": "Live online Class 2 English tutoring in India. Build reading fluency, phonics, grammar, vocabulary and writing for CBSE and ICSE. Book a free trial class now."
+    }
+  },
+  "/subjects/class-2/science": {
+    "in": {
+      "title": "Class 2 Science EVS Tuition India | CBSE & ICSE",
+      "description": "Online Class 2 Science and EVS tutoring in India. Explore plants, human body, weather, materials and nature with CBSE and ICSE. Book a free trial lesson now."
+    }
+  },
+  "/subjects/class-3": {
+    "in": {
+      "title": "Class 3 Tuition India | CBSE & ICSE Online Classes",
+      "description": "Online Class 3 tutoring in India for Maths, English and EVS. Live interactive lessons covering operations, grammar and science. Book a free trial class today."
+    }
+  },
+  "/subjects/class-3/maths": {
+    "in": {
+      "title": "Class 3 Maths Tuition India | CBSE & ICSE | TutorExel",
+      "description": "Live online Class 3 Maths tuition in India. Master four operations, fractions, geometry and word problems for CBSE and ICSE. Book your free trial class today."
+    }
+  },
+  "/subjects/class-3/english": {
+    "in": {
+      "title": "Class 3 English Tuition India | CBSE & ICSE Online",
+      "description": "Live online Class 3 English tutoring in India. Master reading comprehension, tenses, vocabulary and creative writing for CBSE and ICSE. Book a free trial now."
+    }
+  },
+  "/subjects/class-3/science": {
+    "in": {
+      "title": "Class 3 Science EVS Tuition India | CBSE & ICSE",
+      "description": "Online Class 3 Science and EVS tuition in India. Learn living things, food, water, air and environment for CBSE and ICSE boards. Book a free trial class today."
+    }
+  },
+  "/subjects/class-4": {
+    "in": {
+      "title": "Class 4 Tuition India | CBSE & ICSE Online Classes",
+      "description": "Online Class 4 tutoring in India for Maths, English and Science. Interactive classes covering fractions, writing and EVS topics. Book a free trial class now."
+    }
+  },
+  "/subjects/class-4/maths": {
+    "in": {
+      "title": "Class 4 Maths Tuition India | CBSE & ICSE | TutorExel",
+      "description": "Live online Class 4 Maths tuition in India. Master large numbers, factors, fractions, geometry and data for CBSE and ICSE boards. Book your free trial today."
+    }
+  },
+  "/subjects/class-4/english": {
+    "in": {
+      "title": "Class 4 English Tuition India | CBSE & ICSE Online",
+      "description": "Live online Class 4 English tutoring in India. Master grammar rules, composition, letters and reading for CBSE and ICSE boards. Book a free trial class today."
+    }
+  },
+  "/subjects/class-4/science": {
+    "in": {
+      "title": "Class 4 Science Tuition India | CBSE & ICSE Classes",
+      "description": "Online Class 4 Science and EVS tuition in India. Master human body, matter, energy and natural resources with CBSE and ICSE. Book your free trial class today."
+    }
+  },
+  "/subjects/class-5": {
+    "in": {
+      "title": "Class 5 Tuition India | CBSE & ICSE Online Classes",
+      "description": "Online Class 5 tutoring in India for Maths, English and Science. Live interactive classes for decimals, grammar and Olympiads. Book a free trial class today."
+    }
+  },
+  "/subjects/class-5/maths": {
+    "in": {
+      "title": "Class 5 Maths Tuition India | CBSE & ICSE | TutorExel",
+      "description": "Live online Class 5 Maths tuition in India. Master fractions, decimals, factors, geometry and measurement for CBSE and ICSE. Book your free trial class today."
+    }
+  },
+  "/subjects/class-5/english": {
+    "in": {
+      "title": "Class 5 English Tuition India | CBSE & ICSE Online",
+      "description": "Live online Class 5 English tutoring in India. Master literature, advanced grammar, composition and comprehension for CBSE and ICSE. Book a free trial today."
+    }
+  },
+  "/subjects/class-5/science": {
+    "in": {
+      "title": "Class 5 Science Tuition India | CBSE & ICSE Classes",
+      "description": "Online Class 5 Science and EVS tuition in India. Master body systems, matter, energy, Earth and Olympiad foundations. Book your free trial class lesson today."
+    }
+  },
+  "/subjects/class-6": {
+    "in": {
+      "title": "Class 6 Tuition India | CBSE & ICSE Online Classes",
+      "description": "Online Class 6 tutoring in India for Maths, Science and English. Live middle school classes aligned with CBSE and ICSE boards. Book your free trial class today."
+    }
+  },
+  "/subjects/class-6/maths": {
+    "in": {
+      "title": "Class 6 Maths Tuition India | CBSE & ICSE | TutorExel",
+      "description": "Live online Class 6 Maths tuition in India. Master integers, fractions, algebra, mensuration and data handling for CBSE and ICSE. Book a free trial lesson now."
+    }
+  },
+  "/subjects/class-6/english": {
+    "in": {
+      "title": "Class 6 English Tuition India | CBSE & ICSE Online",
+      "description": "Online Class 6 English tutoring in India. Master prose, poetry, grammar, comprehension and textbook learning for CBSE and ICSE boards. Book a free trial today."
+    }
+  },
+  "/subjects/class-6/science": {
+    "in": {
+      "title": "Class 6 Science EVS Tuition India | CBSE & ICSE",
+      "description": "Live Class 6 Science and EVS tuition in India. Explore organisms, materials, motion, magnets and electricity for CBSE and ICSE. Book your free trial class now."
+    }
+  },
+  "/subjects/class-7": {
+    "in": {
+      "title": "Class 7 Tuition India | CBSE & ICSE Online Classes",
+      "description": "Online Class 7 tutoring in India for Maths, Science and English. Interactive sessions for rational numbers, algebra and science. Book a free trial class today."
+    }
+  },
+  "/subjects/class-7/maths": {
+    "in": {
+      "title": "Class 7 Maths Tuition India | CBSE & ICSE | TutorExel",
+      "description": "Live online Class 7 Maths tuition in India. Master rational numbers, algebraic expressions, percentages and geometry for CBSE and ICSE. Book a free trial now."
+    }
+  },
+  "/subjects/class-7/english": {
+    "in": {
+      "title": "Class 7 English Tuition India | CBSE & ICSE Online",
+      "description": "Online Class 7 English tutoring in India. Master literature, formal letters, functional grammar and comprehension for CBSE and ICSE. Book your free trial today."
+    }
+  },
+  "/subjects/class-7/science": {
+    "in": {
+      "title": "Class 7 Science EVS Tuition India | CBSE & ICSE",
+      "description": "Online Class 7 Science and EVS tuition in India. Master nutrition, heat transfer, physical changes, motion and electricity. Book your free trial class today."
+    }
+  },
+  "/subjects/class-8": {
+    "in": {
+      "title": "Class 8 Tuition India | CBSE & ICSE Online Classes",
+      "description": "Online Class 8 tutoring in India for Maths, Science and English. Live interactive classes for equations and mensuration. Book your free trial lesson today."
+    }
+  },
+  "/subjects/class-8/maths": {
+    "in": {
+      "title": "Class 8 Maths Tuition India | CBSE & ICSE | TutorExel",
+      "description": "Live online Class 8 Maths tuition in India. Master exponents, identities, linear equations and mensuration for CBSE and ICSE. Book your free trial lesson now."
+    }
+  },
+  "/subjects/class-8/english": {
+    "in": {
+      "title": "Class 8 English Tuition India | CBSE & ICSE Online",
+      "description": "Online Class 8 English tutoring in India. Master literature analysis, writing formats and unseen reading passages for CBSE and ICSE. Book your free trial now."
+    }
+  },
+  "/subjects/class-8/science": {
+    "in": {
+      "title": "Class 8 Science EVS Tuition India | CBSE & ICSE",
+      "description": "Live online Class 8 Science and EVS tuition in India. Master microbes, reproduction, force, sound and light with CBSE and ICSE. Book your free trial class now."
+    }
+  },
+  "/subjects/class-9": {
+    "in": {
+      "title": "Class 9 Tuition India | CBSE & ICSE Online Classes",
+      "description": "Online Class 9 tutoring in India for Maths, Science and English. Strong Class 10 board foundations aligned with CBSE and ICSE. Book your free trial class today."
+    }
+  },
+  "/subjects/class-9/maths": {
+    "in": {
+      "title": "Class 9 Maths Tuition India | CBSE & ICSE | TutorExel",
+      "description": "Live online Class 9 Maths tuition in India. Master number systems, polynomials, geometry and statistics for CBSE and ICSE. Book your free trial class today."
+    }
+  },
+  "/subjects/class-9/english": {
+    "in": {
+      "title": "Class 9 English Tuition India | CBSE & ICSE Online",
+      "description": "Online Class 9 English tuition in India. Master board-specific literature, advanced grammar and formal composition with CBSE and ICSE. Book a free trial today."
+    }
+  },
+  "/subjects/class-9/science": {
+    "in": {
+      "title": "Class 9 Science EVS Tuition India | CBSE & ICSE",
+      "description": "Live Class 9 Science and EVS tuition in India. Master matter, cell biology, motion, gravitation and acoustics for CBSE and ICSE. Book your free trial class now."
+    }
+  },
+  "/subjects/class-10": {
+    "in": {
+      "title": "Class 10 Tuition India | CBSE & ICSE Board Classes",
+      "description": "Online Class 10 tuition in India for CBSE and ICSE board exams. Comprehensive revision, mock tests and subject learning in Maths, Science and English. Book now."
+    }
+  },
+  "/subjects/class-10/maths": {
+    "in": {
+      "title": "Class 10 Maths Tuition India | CBSE & ICSE Boards",
+      "description": "Live online Class 10 Maths tuition in India for CBSE and ICSE. Master quadratics, AP, trigonometry, geometry and probability. Book a free trial class today."
+    }
+  },
+  "/subjects/class-10/english": {
+    "in": {
+      "title": "Class 10 English Tuition India | CBSE & ICSE Board",
+      "description": "Online Class 10 English tutoring in India for CBSE and ICSE boards. Master board literature, formal writing formats and reading practice. Book a free trial now."
+    }
+  },
+  "/subjects/class-10/science": {
+    "in": {
+      "title": "Class 10 Science EVS Tuition India | CBSE & ICSE",
+      "description": "Live Class 10 Science and EVS tuition in India for CBSE and ICSE. Master chemical reactions, life processes, light and electricity. Book your free trial class."
+    }
+  },
+  "/exam-prep/school-exams": {
+    "in": {
+      "title": "School Exam Preparation India | Classes 2 to 10 | TutorExel",
+      "description": "Prepare for CBSE and ICSE school periodic tests, half-yearly and annual examinations across Classes 2 to 10 with structured practice. Book your free trial."
+    }
+  },
+  "/exam-prep/olympiad": {
+    "in": {
+      "title": "Olympiad Preparation India | Classes 2 to 10 | TutorExel",
+      "description": "Online Olympiad preparation in Maths, Science, English and logical reasoning for Classes 2 to 10. Strengthen concept clarity and problem skills. Book a trial."
+    }
+  },
+  "/exam-prep/school-entrance": {
+    "in": {
+      "title": "School Entrance Exam Prep India | Classes 2-10 | TutorExel",
+      "description": "Prepare for selective school admission tests across India in Maths, English and reasoning for Classes 2 to 10. Diagnostic practice. Book a free trial today."
+    }
+  },
+  "/exam-prep/competitive-foundation": {
+    "in": {
+      "title": "Competitive Foundation India | Classes 5 to 10 | TutorExel",
+      "description": "Build competitive exam foundations with advanced Maths, Science and analytical logic for Classes 5 to 10 across CBSE and ICSE. Book your free trial session."
+    }
+  },
+  "/exam-prep/scholarship": {
+    "in": {
+      "title": "Scholarship Exam Prep India | Classes 3 to 10 | TutorExel",
+      "description": "Online preparation for school scholarship exams and merit assessments across Classes 3 to 10 in India. Topic mock tests and feedback. Book a free trial class."
+    }
+  },
+  "/online-tutoring/delhi-ncr": {
+    "in": {
+      "title": "Online Tutoring Delhi NCR | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Delhi NCR. Personalised CBSE and ICSE tuition in Maths, Science and English. Book a free trial assessment today."
+    }
+  },
+  "/online-tutoring/mumbai": {
+    "in": {
+      "title": "Online Tutoring Mumbai | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Mumbai. Personalised CBSE and ICSE tuition in Maths, Science and English. Book your free trial assessment today."
+    }
+  },
+  "/online-tutoring/bengaluru": {
+    "in": {
+      "title": "Online Tutoring Bengaluru | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Bengaluru. Personalised CBSE and ICSE tuition in Maths, Science and English. Book a free trial assessment class."
+    }
+  },
+  "/online-tutoring/hyderabad": {
+    "in": {
+      "title": "Online Tutoring Hyderabad | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Hyderabad. Personalised CBSE and ICSE tuition in Maths, Science and English. Book your free trial lesson today."
+    }
+  },
+  "/online-tutoring/chandigarh": {
+    "in": {
+      "title": "Online Tutoring Chandigarh | Classes 2-10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Chandigarh. Personalised CBSE and ICSE tuition in Maths, Science and English. Book a free diagnostic class now."
+    }
+  },
+  "/online-tutoring/mohali": {
+    "in": {
+      "title": "Online Tutoring Mohali | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Mohali. Personalised CBSE and ICSE tuition in Maths, Science and English. Book your free diagnostic trial today."
+    }
+  },
+  "/online-tutoring/pune": {
+    "in": {
+      "title": "Online Tutoring Pune | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Pune. Personalised CBSE and ICSE board tuition in Maths, Science and English. Book a free trial assessment today."
+    }
+  },
+  "/online-tutoring/chennai": {
+    "in": {
+      "title": "Online Tutoring Chennai | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Chennai. Personalised CBSE and ICSE tuition in Maths, Science and English. Book a free trial assessment session."
+    }
+  },
+  "/online-tutoring/kolkata": {
+    "in": {
+      "title": "Online Tutoring Kolkata | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Kolkata. Personalised CBSE and ICSE tuition in Maths, Science and English. Book your free trial session with us."
+    }
+  },
+  "/online-tutoring/ahmedabad": {
+    "in": {
+      "title": "Online Tutoring Ahmedabad | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Ahmedabad. Personalised CBSE and ICSE tuition in Maths, Science and English. Book your free trial session today."
+    }
+  },
+  "/online-tutoring/jaipur": {
+    "in": {
+      "title": "Online Tutoring Jaipur | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Jaipur. Personalised CBSE and ICSE tuition in Maths, Science and English. Book your free trial assessment class."
+    }
+  },
+  "/online-tutoring/lucknow": {
+    "in": {
+      "title": "Online Tutoring Lucknow | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Lucknow. Personalised CBSE and ICSE tuition in Maths, Science and English. Book a free trial lesson with us now."
+    }
+  },
+  "/online-tutoring/surat": {
+    "in": {
+      "title": "Online Tutoring Surat | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Surat. Personalised CBSE and ICSE tuition in Maths, Science and English. Book your free trial assessment online."
+    }
+  },
+  "/online-tutoring/indore": {
+    "in": {
+      "title": "Online Tutoring Indore | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Indore. Personalised CBSE and ICSE tuition in Maths, Science and English. Free diagnostic assessment session today."
+    }
+  },
+  "/online-tutoring/ludhiana": {
+    "in": {
+      "title": "Online Tutoring Ludhiana | Classes 2 to 10 | TutorExel",
+      "description": "Live online tutoring for Classes 2 to 10 in Ludhiana. Personalised CBSE and ICSE tuition in Maths, Science and English. Book a free trial assessment today."
+    }
   }
 };
 
@@ -1651,7 +2085,7 @@ export const AU_MARKET_UNIQUE_META: Record<string, PageMetaItem> = {
   },
   "/online-tutoring": {
     "title": "Online Tutoring Services | TutorExel Australia",
-    "description": "Personalized online tutoring across all Australian states. Tailored primary and middle school support in Maths and English from qualified Australian educators."
+    "description": "Personalised online tutoring across all Australian states. Tailored primary and middle school support in Maths and English from qualified Australian educators."
   },
   "/online-tutoring/sydney": {
     "title": "Online Tutoring Sydney | NSW Curriculum | TutorExel",
@@ -1697,7 +2131,7 @@ export function getPageMetadataItem(rawPath: string, region: RegionCode = "au"):
       cleanPath = cleanPath.replace(/^https?:\/\/[^\/]+/, "");
     }
   }
-  cleanPath = cleanPath.replace(/^\/(au|us|ca|nz)(\/|$)/i, "$2") || "/";
+  cleanPath = cleanPath.replace(/^\/(au|us|ca|nz|in)(\/|$)/i, "$2") || "/";
   if (!cleanPath.startsWith("/")) cleanPath = "/" + cleanPath;
   if (cleanPath.endsWith("/") && cleanPath.length > 1) cleanPath = cleanPath.slice(0, -1);
 

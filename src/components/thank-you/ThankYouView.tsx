@@ -22,7 +22,7 @@ export default function ThankYouView({ region }: { region: RegionCode }) {
           <>
             <p className="thank-you__message">
               We have received your enquiry and a member of our team will get back
-              to you within <strong>24 hours</strong>. If it is urgent, feel free
+              to you {region === "in" ? "with IST support" : <>within <strong>24 hours</strong></>}. If it is urgent, feel free
               to WhatsApp us at:
             </p>
 

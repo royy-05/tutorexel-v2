@@ -69,7 +69,14 @@ export function mapWordPressPostToSanity(
 
   // Extract category from _embedded['wp:term']
   let categoryName = 'General';
-  let postRegion: 'au' | 'us' | 'ca' | 'nz' = (regionHint as any) || 'au';
+  let postRegion: 'au' | 'us' | 'ca' | 'nz' | 'in' = (regionHint as any) || 'au';
+
+  const envInId = process.env.WP_REGION_ID_IN ? parseInt(process.env.WP_REGION_ID_IN, 10) : undefined;
+  const inId = typeof envInId === 'number' && !isNaN(envInId) && envInId > 0 ? envInId : undefined;
+
+  if (inId && Array.isArray(wp.region) && wp.region.includes(inId)) {
+    postRegion = 'in';
+  }
 
   if (wp._embedded && Array.isArray(wp._embedded['wp:term'])) {
     const allTerms = wp._embedded['wp:term'].flat();
@@ -79,8 +86,8 @@ export function mapWordPressPostToSanity(
     }
 
     const regTerm = allTerms.find((t) => t.taxonomy === 'region');
-    if (regTerm && ['au', 'us', 'ca', 'nz'].includes(regTerm.slug.toLowerCase())) {
-      postRegion = regTerm.slug.toLowerCase() as 'au' | 'us' | 'ca' | 'nz';
+    if (regTerm && ['au', 'us', 'ca', 'nz', 'in'].includes(regTerm.slug.toLowerCase())) {
+      postRegion = regTerm.slug.toLowerCase() as 'au' | 'us' | 'ca' | 'nz' | 'in';
     }
   }
 

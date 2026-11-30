@@ -18,6 +18,7 @@ const copyByRegion: Record<RegionCode, MusicPageCopy> = {
   ca: CA_PIANO_COPY,
   nz: NZ_PIANO_COPY,
   us: US_PIANO_COPY,
+  in: AU_PIANO_COPY,
 };
 
 function EducationIcon({ type }: { type: string }) {

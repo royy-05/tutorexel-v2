@@ -18,11 +18,42 @@ export async function GET(request: NextRequest) {
     revalidateTag("blog", "max");
 
     // Invalidate blog listing and single page routes across regions
-    revalidatePath("/blog");
-    revalidatePath("/(au)/blog");
-    revalidatePath("/us/blog");
-    revalidatePath("/ca/blog");
-    revalidatePath("/nz/blog");
+    const slug = searchParams.get("slug");
+    const region = searchParams.get("region")?.toLowerCase();
+
+    if (region === "in") {
+      revalidatePath("/in/blog");
+      if (slug) {
+        revalidatePath(`/in/blog/${slug}`);
+      }
+    } else if (region === "au") {
+      revalidatePath("/blog");
+      revalidatePath("/(au)/blog");
+      if (slug) {
+        revalidatePath(`/blog/${slug}`);
+        revalidatePath(`/(au)/blog/${slug}`);
+      }
+    } else if (region === "us" || region === "ca" || region === "nz") {
+      revalidatePath(`/${region}/blog`);
+      if (slug) {
+        revalidatePath(`/${region}/blog/${slug}`);
+      }
+    } else {
+      revalidatePath("/blog");
+      revalidatePath("/(au)/blog");
+      revalidatePath("/us/blog");
+      revalidatePath("/ca/blog");
+      revalidatePath("/nz/blog");
+      revalidatePath("/in/blog");
+      if (slug) {
+        revalidatePath(`/blog/${slug}`);
+        revalidatePath(`/(au)/blog/${slug}`);
+        revalidatePath(`/us/blog/${slug}`);
+        revalidatePath(`/ca/blog/${slug}`);
+        revalidatePath(`/nz/blog/${slug}`);
+        revalidatePath(`/in/blog/${slug}`);
+      }
+    }
 
     return NextResponse.json({
       revalidated: true,

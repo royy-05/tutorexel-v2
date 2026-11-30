@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { trackPhoneClick, trackEnrollClick } from "@/utils/analytics";
 import { LOGIN_URL } from "@/utils/externalLinks";
-import { getRegionalHref, getCurrentRegion, getSubjectHref, getYearHubHref } from "@/utils/regionalLinks";
+import { getRegionalHref, getCurrentRegion, getSubjectHref, getYearHubHref, type RegionCode } from "@/utils/regionalLinks";
 import { REGIONS_CONFIG } from "@/data/regions";
 import "./Header.css";
 
@@ -16,16 +16,16 @@ interface NavLinkItem {
   hasMegaMenu?: boolean;
   hasDropdown?: boolean;
   auOnly?: boolean;
-  regions?: ("au" | "ca" | "us" | "nz")[];
+  regions?: RegionCode[];
 }
 
 const navLinks: NavLinkItem[] = [
   { label: "About Us", href: "/about" },
   { label: "Subjects", href: "/subjects", hasMegaMenu: true },
-  { label: "Exam Prep", href: "/exam-prep", regions: ["au", "ca", "nz", "us"], hasDropdown: true },
+  { label: "Exam Prep", href: "/exam-prep", regions: ["au", "ca", "nz", "us", "in"], hasDropdown: true },
   { label: "Mock Test", href: "/mock-test/naplan", regions: ["au"], hasDropdown: true },
   { label: "Co-Curricular", href: "/co-curricular", hasDropdown: true },
-  { label: "Online Tutoring", href: "/online-tutoring", regions: ["au", "ca", "nz", "us"], hasDropdown: true },
+  { label: "Online Tutoring", href: "/online-tutoring", regions: ["au", "ca", "nz", "us", "in"], hasDropdown: true },
   { label: "Pricing", href: "/pricing" },
   { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
@@ -61,6 +61,14 @@ const usExamPrepItems = [
   { label: "FAST (Florida)", href: "/exam-prep/fast" },
   { label: "CogAT (Gifted and Talented)", href: "/exam-prep/cogat" },
   { label: "MAP Growth", href: "/exam-prep/map-growth" },
+];
+
+const inExamPrepItems = [
+  { label: "School Exams", href: "/exam-prep/school-exams" },
+  { label: "Olympiad Prep", href: "/exam-prep/olympiad" },
+  { label: "School Entrance", href: "/exam-prep/school-entrance" },
+  { label: "Competitive Foundation", href: "/exam-prep/competitive-foundation" },
+  { label: "Scholarship Tests", href: "/exam-prep/scholarship" },
 ];
 
 const auOnlineTutoringItems = [
@@ -103,6 +111,24 @@ const usOnlineTutoringItems = [
   { label: "Miami", href: "/online-tutoring/miami" },
 ];
 
+const inOnlineTutoringItems = [
+  { label: "Delhi NCR", href: "/online-tutoring/delhi-ncr" },
+  { label: "Mumbai", href: "/online-tutoring/mumbai" },
+  { label: "Bengaluru", href: "/online-tutoring/bengaluru" },
+  { label: "Hyderabad", href: "/online-tutoring/hyderabad" },
+  { label: "Chandigarh", href: "/online-tutoring/chandigarh" },
+  { label: "Mohali", href: "/online-tutoring/mohali" },
+  { label: "Pune", href: "/online-tutoring/pune" },
+  { label: "Chennai", href: "/online-tutoring/chennai" },
+  { label: "Kolkata", href: "/online-tutoring/kolkata" },
+  { label: "Ahmedabad", href: "/online-tutoring/ahmedabad" },
+  { label: "Jaipur", href: "/online-tutoring/jaipur" },
+  { label: "Lucknow", href: "/online-tutoring/lucknow" },
+  { label: "Surat", href: "/online-tutoring/surat" },
+  { label: "Indore", href: "/online-tutoring/indore" },
+  { label: "Ludhiana", href: "/online-tutoring/ludhiana" },
+];
+
 const coCurricularItems = [
   { label: "Piano", href: "/co-curricular/piano" },
   { label: "Guitar", href: "/co-curricular/guitar" },
@@ -136,7 +162,8 @@ export default function Header() {
       regionalTarget === "/" ||
       regionalTarget === "/us" ||
       regionalTarget === "/ca" ||
-      regionalTarget === "/nz"
+      regionalTarget === "/nz" ||
+      regionalTarget === "/in"
     ) {
       return pathname === regionalTarget || pathname === `${regionalTarget}/`;
     }
@@ -192,7 +219,7 @@ export default function Header() {
               return true;
             })
             .map((link) => {
-              const isDropdown = Boolean(link.hasDropdown);
+              const isDropdown = Boolean(link.hasDropdown) && (link.href !== "/co-curricular" || currentRegion === "au");
               return (
               <li
                 key={link.label}
@@ -259,11 +286,11 @@ export default function Header() {
                 {isDropdown && (
                   <div className="navbar__dropdown">
                     {(link.href === "/exam-prep"
-                      ? (currentRegion === "us" ? usExamPrepItems : currentRegion === "ca" ? caExamPrepItems : currentRegion === "nz" ? nzExamPrepItems : auExamPrepItems)
+                      ? (currentRegion === "in" ? inExamPrepItems : currentRegion === "us" ? usExamPrepItems : currentRegion === "ca" ? caExamPrepItems : currentRegion === "nz" ? nzExamPrepItems : auExamPrepItems)
                       : link.href === "/mock-test/naplan"
                       ? mockTestItems
                       : link.href === "/online-tutoring"
-                      ? (currentRegion === "us" ? usOnlineTutoringItems : currentRegion === "ca" ? caOnlineTutoringItems : currentRegion === "nz" ? nzOnlineTutoringItems : auOnlineTutoringItems)
+                      ? (currentRegion === "in" ? inOnlineTutoringItems : currentRegion === "us" ? usOnlineTutoringItems : currentRegion === "ca" ? caOnlineTutoringItems : currentRegion === "nz" ? nzOnlineTutoringItems : auOnlineTutoringItems)
                       : coCurricularItems
                     ).map((item) => (
                       <Link

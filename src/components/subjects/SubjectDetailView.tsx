@@ -15,6 +15,8 @@ import { createCourseSchema, createBreadcrumbSchema } from "@/utils/schema";
 import { type RegionCode, getSubjectHref, getYearSlug, getSubjectSlug, getYearHubHref } from "@/utils/regionalLinks";
 import { getRegionConfig } from "@/data/regions";
 import { getSubjectCopy } from "@/data/copy/au-subject-copy";
+import InSubjectDetailView from "@/components/subjects/InSubjectDetailView";
+import { IN_SUBJECT_PAGES_DATA } from "@/data/in-subject-pages";
 import "@/app/subjects/[yearId]/[subjectId]/subject-detail.css";
 
 /* ------------------------------------------------------------------ */
@@ -221,13 +223,31 @@ export interface SubjectDetailViewProps {
 }
 
 export default function SubjectDetailView({ region }: SubjectDetailViewProps) {
-  const params = useParams<{ yearId: string; subjectId: string }>();
+  const params = useParams<{ yearId?: string; classId?: string; subjectId: string }>();
   const router = useRegionalRouter();
   const { getHref, region: currentRegion } = useRegion();
-  const yearId = params.yearId;
-  const subjectId = params.subjectId;
-
   const effectiveRegion = region || currentRegion || "au";
+
+  if (effectiveRegion === "in") {
+    const rawLevel = params.classId || params.yearId || "";
+    const classNum = parseInt(rawLevel.replace(/^(year|grade|class)-/, ""), 10);
+    const classKey = `class-${classNum}`;
+    const subjectKey = (params.subjectId === "math" || params.subjectId === "maths")
+      ? "maths"
+      : params.subjectId === "science"
+      ? "science"
+      : "english";
+
+    const inSubjectData = IN_SUBJECT_PAGES_DATA[classKey]?.[subjectKey];
+    if (!inSubjectData) {
+      notFound();
+    }
+
+    return <InSubjectDetailView data={inSubjectData} />;
+  }
+
+  const yearId = params.yearId || "";
+  const subjectId = params.subjectId;
   const isAu = effectiveRegion === "au";
 
   const yearNum = parseInt(yearId.replace(/^(year|grade)-/, ""), 10);

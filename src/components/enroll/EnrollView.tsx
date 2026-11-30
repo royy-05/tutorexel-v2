@@ -8,6 +8,7 @@ import Image from "next/image";
 import { trackEnrollment } from "@/utils/analytics";
 import { pushUTMToGHL } from "@/utils/utm";
 import { computePricing, type ClassType, type Offering } from "@/lib/pricing";
+import { isValidIndianMobile } from "@/lib/form-validation";
 import { COUNTRIES, type Country } from "@/components/shared/CountryTabs";
 import "@/app/enroll/enroll.css";
 
@@ -93,14 +94,16 @@ const defaultCallingCodes: Record<RegionCode, string> = {
   us: "+1 ",
   ca: "+1 ",
   nz: "+64 ",
+  in: "+91 ",
 };
 
 function EnrollForm({ region }: { region?: RegionCode }) {
   const currentRegion: RegionCode = region || "au";
+  const isIndia = currentRegion === "in";
   const regConfig = REGIONS_CONFIG[currentRegion] || REGIONS_CONFIG.au;
   const isYearRegion = currentRegion === "au" || currentRegion === "nz";
-  const yearLabel = isYearRegion ? "Year" : "Grade";
-  const mathLabel = isYearRegion ? "Maths" : "Math";
+  const yearLabel = regConfig.yearLabel || (isYearRegion ? "Year" : "Grade");
+  const mathLabel = regConfig.mathLabel || (isYearRegion ? "Maths" : "Math");
   const yearGroupOptions = Array.from({ length: 9 }, (_, i) => `${yearLabel} ${i + 2}`);
   const helpWithOptions = [
     mathLabel,
@@ -112,6 +115,13 @@ function EnrollForm({ region }: { region?: RegionCode }) {
     "Free Trial Lesson or Assessment",
     "Not Sure Yet",
   ];
+
+  const activeOfferingOptions = isIndia
+    ? [
+        { value: "live-online-coaching", label: "Live Online Coaching (Group or 1:1)" },
+        { value: "premium-plan", label: "Premium Plan (3 Subjects - Save 10%)" },
+      ]
+    : offeringOptions;
 
   const [couponParam, setCouponParam] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -142,6 +152,8 @@ function EnrollForm({ region }: { region?: RegionCode }) {
     phone: defaultCallingCodes[currentRegion] || "+61 ",
     studentName: "",
     yearGroup: "",
+    board: isIndia ? "CBSE" : "",
+    whatsappOptIn: false,
     helpWith: "",
     offering: "",
     classType: "",
@@ -227,13 +239,27 @@ function EnrollForm({ region }: { region?: RegionCode }) {
 
   // Dedicated handler for subject checkboxes
   const handleSubjectChange = (subject: "Mathematics" | "English" | "Science") => {
-    setFormData((prev) => ({
-      ...prev,
-      subjects: {
-        ...prev.subjects,
-        [subject]: !prev.subjects[subject],
-      },
-    }));
+    setFormData((prev) => {
+      const willBeChecked = !prev.subjects[subject];
+      if (isIndia && willBeChecked && prev.classType === "group") {
+        // Block 2-subject selection in group class for India: only 1 subject allowed
+        return {
+          ...prev,
+          subjects: {
+            Mathematics: subject === "Mathematics",
+            English: subject === "English",
+            Science: subject === "Science",
+          },
+        };
+      }
+      return {
+        ...prev,
+        subjects: {
+          ...prev.subjects,
+          [subject]: willBeChecked,
+        },
+      };
+    });
   };
 
   // Calculate total amount via shared pricing lib (server can use the same fn
@@ -352,6 +378,11 @@ function EnrollForm({ region }: { region?: RegionCode }) {
     // Prevent double submission
     if (submitting) return;
 
+    if (isIndia && !isValidIndianMobile(formData.phone)) {
+      setSubmitError("Please enter a valid 10-digit Indian mobile number (+91).");
+      return;
+    }
+
     setSubmitting(true);
     setSubmitError("");
 
@@ -366,7 +397,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
     let planDetails = "";
 
     if (formData.offering === "live-online-coaching") {
-      const classTypeLabel = formData.classType === "one-to-one" ? "One-to-One Session" : "Group Class (3:1)";
+      const classTypeLabel = formData.classType === "one-to-one" ? "One-to-One Session" : (isIndia ? "Group Class (4-6)" : "Group Class (3:1)");
       planDetails = `Class Type: ${classTypeLabel}\nSubjects: ${subjects.join(", ")}`;
     } else if (formData.offering === "co-curricular") {
       const activityLabels = activities.map(a => a.charAt(0).toUpperCase() + a.slice(1)).join(", ");
@@ -389,6 +420,8 @@ function EnrollForm({ region }: { region?: RegionCode }) {
       phone: formData.phone,
       studentName: formData.studentName,
       yearGroup: formData.yearGroup,
+      board: formData.board,
+      whatsappOptIn: formData.whatsappOptIn,
       offering: offeringLabels[formData.offering] || formData.offering,
       planDetails: planDetails,
       totalAmount: totalAmount,
@@ -647,21 +680,38 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                     </select>
                   </div>
 
-                  <div className="enroll-form__field">
-                    <label className="enroll-form__label">Country</label>
-                    <select
-                      name="country"
-                      value={selectedCountry.code}
-                      onChange={handleCountryChange}
-                      className="enroll-form__select"
-                    >
-                      {COUNTRIES.map((country) => (
-                        <option key={country.code} value={country.code}>
-                          {country.name} ({country.currency})
-                        </option>
-                      ))}
-                    </select>
-                  </div>
+                  {isIndia ? (
+                    <div className="enroll-form__field">
+                      <label className="enroll-form__label">Curriculum Board *</label>
+                      <select
+                        name="board"
+                        required
+                        value={formData.board}
+                        onChange={handleChange}
+                        className="enroll-form__select"
+                      >
+                        <option value="" disabled>Select Board</option>
+                        <option value="CBSE">CBSE</option>
+                        <option value="ICSE">ICSE</option>
+                      </select>
+                    </div>
+                  ) : (
+                    <div className="enroll-form__field">
+                      <label className="enroll-form__label">Country</label>
+                      <select
+                        name="country"
+                        value={selectedCountry.code}
+                        onChange={handleCountryChange}
+                        className="enroll-form__select"
+                      >
+                        {COUNTRIES.map((country) => (
+                          <option key={country.code} value={country.code}>
+                            {country.name} ({country.currency})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                 </div>
 
                 {/* What Would You Like Help With */}
@@ -700,7 +750,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                       <option value="" disabled>
                         Select an Offering
                       </option>
-                      {offeringOptions.map((opt) => (
+                      {activeOfferingOptions.map((opt) => (
                         <option key={opt.value} value={opt.value}>
                           {opt.label}
                         </option>
@@ -739,10 +789,15 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                             onChange={handleChange}
                           />
                           <span className="enroll-form__radio-label">
-                            Group Class (3:1)
+                            {isIndia ? "Group Class (4 to 6)" : "Group Class (3:1)"}
                           </span>
                         </label>
                       </div>
+                      {isIndia && formData.classType === "group" && (
+                        <p style={{ fontSize: "13px", color: "#6b7280", marginTop: "6px" }}>
+                          Group tuition covers 1 subject (₹5,600/month). For all 3 subjects (Maths, English &amp; Science), please select the Premium Plan (Save 10%). 2-subject packages are not offered.
+                        </p>
+                      )}
                     </div>
 
                     <div className="enroll-form__group">
@@ -839,7 +894,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                       <div className="enroll-form__breakdown">
                         <div className="enroll-form__breakdown-row">
                           <span>Original Price</span>
-                          <span>{selectedCountry.currency} ${formatPrice(totalAmount)}</span>
+                          <span>{isIndia ? `₹${formatPrice(totalAmount)}` : `${selectedCountry.currency} $${formatPrice(totalAmount)}`}</span>
                         </div>
                         <div className="enroll-form__breakdown-row enroll-form__breakdown-row--discount">
                           <span>
@@ -853,27 +908,39 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                               ×
                             </button>
                           </span>
-                          <span>-{selectedCountry.currency} ${appliedCoupon.discountAmount.toFixed(2)}</span>
+                          <span>-{isIndia ? `₹${appliedCoupon.discountAmount.toFixed(2)}` : `${selectedCountry.currency} $${appliedCoupon.discountAmount.toFixed(2)}`}</span>
                         </div>
                         <div className="enroll-form__total enroll-form__total--final">
                           <span className="enroll-form__total-label">Final Amount:</span>
                           <span className="enroll-form__total-amount">
-                            {selectedCountry.currency} ${appliedCoupon.finalAmount.toFixed(2)}
+                            {isIndia ? `₹${appliedCoupon.finalAmount.toFixed(2)}` : `${selectedCountry.currency} $${appliedCoupon.finalAmount.toFixed(2)}`}
                             <span className="enroll-form__total-period">
                               {pricing.period}
                             </span>
                           </span>
                         </div>
+                        {isIndia && (
+                          <p style={{ fontSize: "12px", color: "#6b7280", marginTop: "4px" }}>
+                            Pricing excludes any taxes unless otherwise specified.
+                          </p>
+                        )}
                       </div>
                     ) : (
-                      <div className="enroll-form__total">
-                        <span className="enroll-form__total-label">Total Amount:</span>
-                        <span className="enroll-form__total-amount">
-                          {selectedCountry.currency} ${formatPrice(totalAmount)}
-                          <span className="enroll-form__total-period">
-                            {pricing.period}
+                      <div className="enroll-form__total" style={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "baseline" }}>
+                          <span className="enroll-form__total-label">Total Amount:</span>
+                          <span className="enroll-form__total-amount">
+                            {isIndia ? `₹${formatPrice(totalAmount)}` : `${selectedCountry.currency} $${formatPrice(totalAmount)}`}
+                            <span className="enroll-form__total-period">
+                              {pricing.period}
+                            </span>
                           </span>
-                        </span>
+                        </div>
+                        {isIndia && (
+                          <p style={{ fontSize: "12px", color: "#6b7280", marginTop: "4px" }}>
+                            Pricing excludes any taxes unless otherwise specified.
+                          </p>
+                        )}
                       </div>
                     )}
 
@@ -927,6 +994,22 @@ function EnrollForm({ region }: { region?: RegionCode }) {
 
               {submitError && (
                 <p className="enroll-form__error">{submitError}</p>
+              )}
+
+              {isIndia && (
+                <div className="enroll-form__checkbox-field" style={{ marginBottom: "14px" }}>
+                  <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", cursor: "pointer", color: "#4b5563" }}>
+                    <input
+                      type="checkbox"
+                      checked={formData.whatsappOptIn}
+                      onChange={(e) =>
+                        setFormData({ ...formData, whatsappOptIn: e.target.checked })
+                      }
+                      style={{ width: "16px", height: "16px", cursor: "pointer" }}
+                    />
+                    <span>Receive updates on WhatsApp</span>
+                  </label>
+                </div>
               )}
 
               <div className="enroll-form__terms">

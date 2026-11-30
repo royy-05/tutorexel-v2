@@ -9,7 +9,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import { createFaqSchema } from "@/utils/schema";
 import CountryTabs, { COUNTRIES, type Country } from "@/components/shared/CountryTabs";
 import { REGIONS_CONFIG, type RegionCode } from "@/data/regions";
-import { PRICING_DATA, getRegionalPricing, US_PRICING_DATA, AU_PRICING_DATA, NZ_PRICING_DATA, CA_PRICING_DATA } from "@/data/pricing";
+import { PRICING_DATA, getRegionalPricing, US_PRICING_DATA, AU_PRICING_DATA, NZ_PRICING_DATA, CA_PRICING_DATA, IN_PRICING_DATA } from "@/data/pricing";
 import { AU_PRICING_COPY } from "@/data/copy/au-pricing";
 import { US_PRICING_COPY } from "@/data/copy/us-pricing";
 import { CA_PRICING_COPY } from "@/data/copy/ca-pricing";
@@ -67,6 +67,74 @@ const usPricingPlans: PricingPlan[] = [
     popular: false,
     borderColor: "dark",
     features: US_PRICING_COPY.plansSection.plans[2].features,
+  },
+];
+
+const inPricingPlans: PricingPlan[] = [
+  {
+    id: "live-online-coaching",
+    name: "Group Classes",
+    subtitle: "Any 1 subject",
+    currency: "₹",
+    amount: "5,600",
+    period: "per month (8 classes)",
+    popular: true,
+    borderColor: "orange",
+    features: [
+      "Small-group instruction (4 to 6 students)",
+      "8 live classes per month (2 per week)",
+      "60-minute interactive sessions",
+      "CBSE & ICSE curriculum aligned",
+      "Diagnostic assessment & learning gap report",
+      "Regular progress tests & reports",
+      "Live doubt solving during class",
+      "Weekly practice worksheets",
+    ],
+    buttonText: "Enrol in Group Class",
+  },
+  {
+    id: "one-to-one",
+    name: "One-to-One Classes",
+    subtitle: "Any subject",
+    currency: "₹",
+    amount: "1,500",
+    period: "per class",
+    popular: false,
+    borderColor: "dark",
+    features: [
+      "Fully personalised 1:1 instruction",
+      "Flexible scheduling as required",
+      "Pay per class with no fixed commitment",
+      "60-minute dedicated sessions",
+      "CBSE & ICSE curriculum aligned",
+      "Customised pacing & individual attention",
+      "Comprehensive progress tracking",
+      "Live doubt clearing & homework help",
+    ],
+    buttonText: "Book 1:1 Class",
+  },
+  {
+    id: "premium-plan",
+    name: "Premium Plan (Group)",
+    subtitle: "Maths + English + Science",
+    currency: "₹",
+    amount: "15,120",
+    originalAmount: "16,800",
+    discountBadge: "Save 10% (Save ₹1,680)",
+    period: "per month (24 classes)",
+    popular: false,
+    borderColor: "dark",
+    features: [
+      "All 3 subjects: Maths, English & Science",
+      "24 live classes per month (8 per subject)",
+      "Small-group instruction (4 to 6 students)",
+      "60-minute interactive sessions",
+      "CBSE & ICSE board-aligned learning",
+      "10% package discount (save ₹1,680/month)",
+      "Diagnostic assessments for all 3 subjects",
+      "Comprehensive progress reports & test tracking",
+    ],
+    buttonText: "Enrol in Premium Plan",
   },
 ];
 
@@ -265,6 +333,7 @@ function PricingContent({ region }: { region: RegionCode }) {
   const isUs = region === "us";
   const isCa = region === "ca";
   const isNz = region === "nz";
+  const isIn = region === "in";
 
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
   const [selectedOffering, setSelectedOffering] = useState<string | null>(null);
@@ -327,6 +396,8 @@ function PricingContent({ region }: { region: RegionCode }) {
     ? usPricingPlans
     : isNz
     ? nzPlans
+    : isIn
+    ? inPricingPlans
     : pricingPlans;
 
   const activeIncludedFeatures = isAu
@@ -468,6 +539,12 @@ function PricingContent({ region }: { region: RegionCode }) {
                     <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
                   </span>
                 </>
+              ) : isIn ? (
+                <>
+                  Clear, Fair{" "}
+                  <span className="pricing-banner__title-highlight">Pricing</span>{" "}
+                  for Indian Families
+                </>
               ) : (
                 <>
                   Clear, Affordable{" "}
@@ -485,6 +562,8 @@ function PricingContent({ region }: { region: RegionCode }) {
                 ? CA_PRICING_COPY.hero.subtitle
                 : isNz
                 ? NZ_PRICING_COPY.hero.subtitle
+                : isIn
+                ? "Transparent INR pricing for Classes 2 to 10 across CBSE and ICSE. No contracts. Cancel anytime."
                 : "No contracts. No hidden fees. Cancel anytime with 2 weeks notice."}
             </p>
           </div>
@@ -498,7 +577,64 @@ function PricingContent({ region }: { region: RegionCode }) {
           </div>
 
           <div className="pricing__grid">
-            {isCa
+            {isIn
+              ? inPricingPlans.map((plan) => (
+                  <div
+                    key={plan.name}
+                    className={`pricing-card pricing-card--${plan.borderColor}`}
+                  >
+                    {plan.popular && (
+                      <span className="pricing-card__badge">{plan.badge || "Most Popular"}</span>
+                    )}
+
+                    <div className="pricing-card__header">
+                      <div className="pricing-card__name">{plan.name}</div>
+                      <div className="pricing-card__subtitle">{plan.subtitle}</div>
+                    </div>
+
+                    <div className="pricing-card__price-wrapper">
+                      {plan.originalAmount && (
+                        <div className="pricing-card__original-price">
+                          <span className="original-price">₹{plan.originalAmount}</span>
+                          {plan.discountBadge && (
+                            <span className="discount-badge">{plan.discountBadge}</span>
+                          )}
+                        </div>
+                      )}
+                      <div className="pricing-card__price">
+                        <span className="currency">{plan.currency}</span>
+                        <span className="amount">{plan.amount}</span>
+                        <span className="period">{plan.period}</span>
+                      </div>
+                    </div>
+
+                    <div className="pricing-card__features">
+                      {plan.features.map((feature) => (
+                        <div className="pricing-card__feature" key={feature}>
+                          <span className="feature-check">
+                            <CheckIcon />
+                          </span>
+                          {feature}
+                        </div>
+                      ))}
+                    </div>
+
+                    <RegionLink
+                      href={
+                        plan.id === "premium-plan"
+                          ? "/enroll?offering=premium-plan&currency=INR"
+                          : plan.id === "one-to-one"
+                          ? "/enroll?offering=live-online-coaching&type=one-to-one&currency=INR"
+                          : "/enroll?offering=live-online-coaching&type=group&currency=INR"
+                      }
+                      region={region}
+                      className="pricing-card__button"
+                    >
+                      {plan.buttonText || "Get Started"}
+                    </RegionLink>
+                  </div>
+                ))
+              : isCa
               ? CA_PRICING_COPY.plans.map((plan) => (
                   <div
                     key={plan.name}
@@ -604,7 +740,13 @@ function PricingContent({ region }: { region: RegionCode }) {
                 ))}
           </div>
 
-          {!isCa && selectedOffering && (
+          {isIn && (
+            <p className="pricing__footnote" style={{ textAlign: "center", marginTop: "1.5rem", color: "#6b7280", fontSize: "0.875rem" }}>
+              Pricing excludes any taxes unless otherwise specified.
+            </p>
+          )}
+
+          {!isCa && !isIn && selectedOffering && (
             <div ref={subOptionsRef} className="pricing-suboptions">
               <div className="pricing-suboptions__header">
                 <h2 className="pricing-suboptions__title">
@@ -863,7 +1005,7 @@ function PricingContent({ region }: { region: RegionCode }) {
         </div>
       </section>
 
-      {!isAu && !isUs && !isCa && !isNz && <JsonLd data={createFaqSchema(faqItems)} />}
+      {!isAu && !isUs && !isCa && !isNz && !isIn && <JsonLd data={createFaqSchema(faqItems)} />}
 
       <CTA
         region={region}
@@ -876,6 +1018,8 @@ function PricingContent({ region }: { region: RegionCode }) {
             ? CA_PRICING_COPY.cta.title
             : isNz
             ? NZ_PRICING_COPY.cta.title
+            : isIn
+            ? "Ready to See Your Child Excel?"
             : undefined
         }
         description={
@@ -887,6 +1031,8 @@ function PricingContent({ region }: { region: RegionCode }) {
             ? CA_PRICING_COPY.cta.description
             : isNz
             ? NZ_PRICING_COPY.cta.description
+            : isIn
+            ? "Join Indian families who trust TutorExel for CBSE and ICSE success. Book your free trial class today."
             : undefined
         }
         buttonText={
@@ -898,6 +1044,8 @@ function PricingContent({ region }: { region: RegionCode }) {
             ? CA_PRICING_COPY.cta.buttonText
             : isNz
             ? NZ_PRICING_COPY.cta.buttonText
+            : isIn
+            ? "Book a Free Trial"
             : undefined
         }
       />

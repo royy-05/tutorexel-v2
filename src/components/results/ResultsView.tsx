@@ -20,6 +20,67 @@ const stats = [
 ];
 
 export default function ResultsView({ region }: { region: RegionCode }) {
+  if (region === "in") {
+    // needs verified India results
+    return (
+      <>
+        <section className="results-hero">
+          <div className="container">
+            <div className="results-hero__content">
+              <h1 className="results-hero__title">
+                Student Growth &amp;{" "}
+                <span className="results-hero__title-highlight">Verified Results</span>
+              </h1>
+              <p className="results-hero__subtitle">
+                Academic progress reports and verified board results for our CBSE and ICSE cohorts in India are coming soon.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="results-stats">
+          <div className="container" style={{ textAlign: "center", padding: "4rem 1rem" }}>
+            <div style={{ maxWidth: "600px", margin: "0 auto", background: "#f8fafc", padding: "2.5rem", borderRadius: "16px", border: "1px solid #e2e8f0" }}>
+              <h2 style={{ fontSize: "1.5rem", marginBottom: "1rem", color: "#1e293b" }}>
+                India Cohort Results Coming Soon
+              </h2>
+              <p style={{ color: "#64748b", lineHeight: "1.6", marginBottom: "1.5rem" }}>
+                We believe in publishing only genuine, verified academic outcomes. As our Indian students progress through their CBSE and ICSE school terms and diagnostic benchmarks, their verified case studies and progress updates will be published here.
+              </p>
+              <RegionLink href="/free-assessment" region={region} className="btn btn-primary">
+                Book a Free Diagnostic Assessment
+              </RegionLink>
+            </div>
+          </div>
+        </section>
+
+        <section className="results-cta">
+          <div className="container">
+            <h2 className="results-cta__title">
+              Start Your Child&apos;s Learning Journey
+            </h2>
+            <div className="results-cta__actions">
+              <RegionLink
+                href="/free-trial"
+                region={region}
+                className="btn btn-primary btn-lg"
+              >
+                Book a Free Trial
+              </RegionLink>
+              <RegionLink
+                href="/free-assessment"
+                region={region}
+                className="btn btn-outline-white btn-lg"
+              >
+                Get a Free Assessment
+              </RegionLink>
+            </div>
+          </div>
+        </section>
+      </>
+    );
+  }
+
   return (
     <>
       <section className="results-hero">

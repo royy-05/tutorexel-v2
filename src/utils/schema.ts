@@ -20,9 +20,12 @@ export function createCourseSchema(
   yearLevel: string,
   subject: string,
   description: string,
-  region: RegionCode = "au"
+  region: RegionCode = "au",
+  price?: number | string
 ): Record<string, unknown> {
   const config = REGIONS_CONFIG[region] || REGIONS_CONFIG.au;
+  const hasPrice = price !== undefined && price !== null && price !== "";
+  const includeOffers = region === "in" ? hasPrice : region !== "us";
 
   return {
     "@context": "https://schema.org",
@@ -33,11 +36,12 @@ export function createCourseSchema(
     educationalLevel: yearLevel,
     inLanguage: config.locale,
     courseMode: "online",
-    ...(region !== "us" && {
+    ...(includeOffers && {
       offers: {
         "@type": "Offer",
         category: "Online Tutoring",
         priceCurrency: config.currency,
+        ...(hasPrice && { price: String(price) }),
         eligibleRegion: {
           "@type": "Country",
           name: config.countryName,

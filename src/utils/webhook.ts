@@ -137,9 +137,20 @@ async function sendWebhook(webhookUrl: string | undefined, data: WebhookPayload,
  * Sends enrollment data to webhook
  */
 export async function sendEnrollmentWebhook(data: WebhookPayload): Promise<boolean> {
+  const isIndia = data?.region === 'in';
+  const webhookUrl = (isIndia && process.env.NEXT_PUBLIC_ENROLL_WEBHOOK_URL_IN)
+    ? process.env.NEXT_PUBLIC_ENROLL_WEBHOOK_URL_IN
+    : process.env.NEXT_PUBLIC_ENROLL_WEBHOOK_URL;
+
+  const payload = isIndia ? {
+    ...data,
+    marketTag: 'Market: India',
+    ...(data?.board ? { boardTag: `Board: ${data.board}` } : {}),
+  } : data;
+
   return sendWebhook(
-    process.env.NEXT_PUBLIC_ENROLL_WEBHOOK_URL,
-    data,
+    webhookUrl,
+    payload,
     'tutorexel-website-enroll'
   );
 }

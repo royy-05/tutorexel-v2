@@ -10,12 +10,14 @@ import {
   type EnrollmentEmailParams,
 } from "@/utils/enrollment-emails";
 import { sendEnrollmentWebhook } from "@/utils/webhook";
+import { processEnrollment } from "@/utils/ghl-automation";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 import {
   isHoneypotTriggered,
   isValidEmail,
   isValidLength,
   isValidPhone,
+  isValidPhoneForRegion,
 } from "@/lib/form-validation";
 
 /**
@@ -32,6 +34,7 @@ function formatPhoneForRazorpay(phone: string, region: RegionCode): string {
       us: "+1",
       ca: "+1",
       nz: "+64",
+      in: "+91",
     };
     const prefix = regionCallingCodes[region] || "+61";
     if (cleaned.startsWith("0")) {
@@ -135,7 +138,6 @@ async function createRazorpayPaymentLink(params: {
       region: params.region,
       currency: params.currency,
       displayAmount: `${params.currency} ${params.amount % 1 !== 0 ? params.amount.toFixed(2) : params.amount}`,
-      displayAmountAUD: String(params.amount % 1 !== 0 ? params.amount.toFixed(2) : params.amount),
     },
     callback_url: callbackUrl,
     callback_method: "get",
@@ -202,6 +204,8 @@ export async function POST(request: NextRequest) {
       phone,
       studentName,
       yearGroup,
+      board: rawBoard,
+      whatsappOptIn: rawWhatsappOptIn,
       offering,
       planDetails,
       totalAmount: clientTotal,
@@ -214,6 +218,8 @@ export async function POST(request: NextRequest) {
       phone?: string;
       studentName?: string;
       yearGroup?: string;
+      board?: string;
+      whatsappOptIn?: boolean;
       offering?: string;
       planDetails?: string;
       totalAmount?: number;
@@ -226,6 +232,9 @@ export async function POST(request: NextRequest) {
         activities?: { piano?: boolean; guitar?: boolean };
       };
     };
+
+    const board = typeof rawBoard === "string" && rawBoard.trim() ? rawBoard.trim() : undefined;
+    const whatsappOptIn = Boolean(rawWhatsappOptIn);
 
     // Server-side validation
     if (
@@ -242,8 +251,9 @@ export async function POST(request: NextRequest) {
     }
     const cleanEmail: string = (email as string).trim();
 
-    if (phone && !isValidPhone(phone)) {
-      return NextResponse.json({ error: "Phone number format is invalid (7 to 20 digits or symbols)" }, { status: 400 });
+    const targetRegion = ((rawRegion || "").toLowerCase()) as RegionCode;
+    if (phone && !isValidPhoneForRegion(phone, targetRegion)) {
+      return NextResponse.json({ error: "Phone number format is invalid" }, { status: 400 });
     }
 
     if (
@@ -282,12 +292,21 @@ export async function POST(request: NextRequest) {
     }
 
     // Validate region strictly server-side
-    const validRegions: RegionCode[] = ["au", "us", "ca", "nz"];
+    const validRegions: RegionCode[] = ["au", "us", "ca", "nz", "in"];
     const region: RegionCode = validRegions.includes((rawRegion || "").toLowerCase() as RegionCode)
       ? ((rawRegion || "").toLowerCase() as RegionCode)
       : "au";
     const regConfig = getRegionConfig(region);
     const currency = regConfig.currency;
+
+    if (region === "in") {
+      if (!board || (board !== "CBSE" && board !== "ICSE")) {
+        return NextResponse.json(
+          { error: "Curriculum board must be CBSE or ICSE" },
+          { status: 400 }
+        );
+      }
+    }
 
     // Derive authoritative price server-side from user selection
     let serverTotal: number | null = null;
@@ -352,6 +371,7 @@ export async function POST(request: NextRequest) {
           .join(", ")
       : null;
 
+    const isIndia = region === "in";
     const enrollData: Record<string, string | number | boolean | null | undefined> = {
       region,
       currency,
@@ -361,13 +381,17 @@ export async function POST(request: NextRequest) {
       studentName: studentName.trim(),
       yearGroup: yearGroup.trim(),
       offering: offering.trim(),
+      ...(board ? { board: String(board).trim() } : {}),
+      ...(whatsappOptIn != null ? { whatsappOptIn: Boolean(whatsappOptIn) } : {}),
+      ...(isIndia ? { marketTag: "Market: India" } : {}),
+      ...(isIndia && board ? { boardTag: `Board: ${board}` } : {}),
       ...(planDetails ? { planDetails: planDetails.trim() } : {}),
       ...(subjectList ? { subjects: subjectList } : {}),
       ...(activityList ? { activities: activityList } : {}),
       ...(validatedCouponCode ? { couponCode: validatedCouponCode } : couponCode ? { couponCode: String(couponCode).trim() } : {}),
-      ...(serverTotal != null ? { originalPrice: `${currency} $${serverTotal % 1 !== 0 ? serverTotal.toFixed(2) : serverTotal}` } : {}),
-      ...(discountAmount > 0 ? { discount: `-${currency} $${discountAmount.toFixed(2)}` } : {}),
-      ...(chargeAmount != null ? { finalPrice: `${currency} $${chargeAmount % 1 !== 0 ? chargeAmount.toFixed(2) : chargeAmount}` } : {}),
+      ...(serverTotal != null ? { originalPrice: isIndia ? `₹${serverTotal}` : `${currency} $${serverTotal % 1 !== 0 ? serverTotal.toFixed(2) : serverTotal}` } : {}),
+      ...(discountAmount > 0 ? { discount: isIndia ? `-₹${discountAmount.toFixed(2)}` : `-${currency} $${discountAmount.toFixed(2)}` } : {}),
+      ...(chargeAmount != null ? { finalPrice: isIndia ? `₹${chargeAmount}` : `${currency} $${chargeAmount % 1 !== 0 ? chargeAmount.toFixed(2) : chargeAmount}` } : {}),
     };
 
     // Create Razorpay Payment Link (with customer notification disabled)
@@ -478,6 +502,17 @@ export async function POST(request: NextRequest) {
     } catch (err) {
       console.error(`[enroll ${region.toUpperCase()}] Failed to call webhook:`, err);
     }
+
+    // 4. Trigger GHL automation
+    processEnrollment({
+      parentName: parentName.trim(),
+      email: cleanEmail,
+      offering: offering.trim(),
+      amount: String(chargeAmount || serverTotal || 0),
+      region,
+      board: board ? String(board).trim() : undefined,
+      whatsappOptIn: Boolean(whatsappOptIn),
+    }).catch((err) => console.error(`[enroll ${region.toUpperCase()}] Failed GHL automation:`, err));
 
     // Return success only if stored OR team email sent
     if (!storedOk && !teamEmailOk) {

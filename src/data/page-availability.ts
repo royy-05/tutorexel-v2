@@ -1,4 +1,4 @@
-export type RegionCode = "au" | "us" | "ca" | "nz";
+export type RegionCode = "au" | "us" | "ca" | "nz" | "in";
 
 export const INDEX_YEAR_8_10 = true;
 
@@ -21,7 +21,7 @@ export function normalizeCleanPath(rawPath: string): string {
     }
   }
   // Strip regional prefix
-  path = path.replace(/^\/(au|us|ca|nz)(\/|$)/i, "$2");
+  path = path.replace(/^\/(au|us|ca|nz|in)(\/|$)/i, "$2");
   if (path === "" || path === "/") return "/";
   if (!path.startsWith("/")) path = `/${path}`;
   if (path.endsWith("/") && path.length > 1) path = path.slice(0, -1);
@@ -29,30 +29,30 @@ export function normalizeCleanPath(rawPath: string): string {
 }
 
 export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
-  // Shared Core Pages (all 4 regions)
-  { path: "/", regions: ["au", "us", "ca", "nz"] },
-  { path: "/about", regions: ["au", "us", "ca", "nz"] },
-  { path: "/pricing", regions: ["au", "us", "ca", "nz"] },
-  { path: "/contact", regions: ["au", "us", "ca", "nz"] },
-  { path: "/careers", regions: ["au", "us", "ca", "nz"] },
-  { path: "/careers/apply", regions: ["au", "us", "ca", "nz"] },
-  { path: "/enroll", regions: ["au", "us", "ca", "nz"] },
-  { path: "/free-assessment", regions: ["au", "us", "ca", "nz"] },
-  { path: "/free-trial", regions: ["au", "us", "ca", "nz"] },
-  { path: "/free-trial-booking", regions: ["au", "us", "ca", "nz"] },
-  { path: "/free-trial-booking/thank-you", regions: ["au", "us", "ca", "nz"] },
-  { path: "/thank-you", regions: ["au", "us", "ca", "nz"] },
+  // Shared Core Pages (all 5 regions)
+  { path: "/", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/about", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/pricing", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/contact", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/careers", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/careers/apply", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/enroll", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/free-assessment", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/free-trial", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/free-trial-booking", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/free-trial-booking/thank-you", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/thank-you", regions: ["au", "us", "ca", "nz", "in"] },
   { path: "/login", regions: ["au", "us", "ca", "nz"] },
   { path: "/links", regions: ["au", "us", "ca", "nz"] },
-  { path: "/privacy", regions: ["au", "us", "ca", "nz"] },
-  { path: "/terms", regions: ["au", "us", "ca", "nz"] },
-  { path: "/refund", regions: ["au", "us", "ca", "nz"] },
-  { path: "/cookies", regions: ["au", "us", "ca", "nz"] },
-  { path: "/results", regions: ["au", "us", "ca", "nz"] },
-  { path: "/subscription", regions: ["au", "us", "ca", "nz"] },
-  { path: "/blog", regions: ["au", "us", "ca", "nz"] },
-  { path: "/subjects", regions: ["au", "us", "ca", "nz"] },
-  { path: "/co-curricular", regions: ["au", "us", "ca", "nz"] },
+  { path: "/privacy", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/terms", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/refund", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/cookies", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/results", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/subscription", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/blog", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/subjects", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/co-curricular", regions: ["au", "us", "ca", "nz", "in"] },
   { path: "/co-curricular/guitar", regions: ["au", "us", "ca", "nz"] },
   { path: "/co-curricular/guitar/enquire", regions: ["au", "us", "ca", "nz"] },
   { path: "/co-curricular/piano", regions: ["au", "us", "ca", "nz"] },
@@ -73,6 +73,13 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
     { path: `/subjects/grade-${y}/science`, regions: ["ca", "us"] as RegionCode[] },
   ]),
 
+  // Subject detail pages: Classes 2-10 across English, Maths, Science for India
+  ...[2, 3, 4, 5, 6, 7, 8, 9, 10].flatMap((y) => [
+    { path: `/subjects/class-${y}/english`, regions: ["in"] as RegionCode[] },
+    { path: `/subjects/class-${y}/maths`, regions: ["in"] as RegionCode[] },
+    { path: `/subjects/class-${y}/science`, regions: ["in"] as RegionCode[] },
+  ]),
+
   // US & CA Grade Landing Pages: Grades 2-10
   ...[2, 3, 4, 5, 6, 7, 8, 9, 10].map((y) => ({
     path: `/subjects/grade-${y}`,
@@ -85,9 +92,15 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
     regions: ["au", "nz"] as RegionCode[],
   })),
 
-  // Exam Prep & Tutoring Hubs (AU, US, CA, NZ)
-  { path: "/exam-prep", regions: ["au", "us", "ca", "nz"] },
-  { path: "/online-tutoring", regions: ["au", "us", "ca", "nz"] },
+  // India Class Landing Pages: Classes 2-10
+  ...[2, 3, 4, 5, 6, 7, 8, 9, 10].map((y) => ({
+    path: `/subjects/class-${y}`,
+    regions: ["in"] as RegionCode[],
+  })),
+
+  // Exam Prep & Tutoring Hubs (AU, US, CA, NZ, IN)
+  { path: "/exam-prep", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/online-tutoring", regions: ["au", "us", "ca", "nz", "in"] },
 
   // US Pages
   { path: "/exam-prep/state-tests", regions: ["us"], isMarketUnique: true },
@@ -109,7 +122,7 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
   { path: "/exam-prep/icas", regions: ["au", "nz"] },
   { path: "/exam-prep/oc-test", regions: ["au"], isMarketUnique: true },
   { path: "/exam-prep/selective", regions: ["au"], isMarketUnique: true },
-  { path: "/exam-prep/scholarship", regions: ["au"], isMarketUnique: true },
+  { path: "/exam-prep/scholarship", regions: ["au", "in"], isMarketUnique: true },
   { path: "/exam-prep/naplan", regions: ["au"], isMarketUnique: true },
   { path: "/mock-test/naplan", regions: ["au"], isMarketUnique: true },
   { path: "/online-tutoring/sydney", regions: ["au"], isMarketUnique: true },
@@ -119,7 +132,7 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
   { path: "/online-tutoring/adelaide", regions: ["au"], isMarketUnique: true },
   { path: "/online-tutoring/gold-coast", regions: ["au"], isMarketUnique: true },
   { path: "/online-tutoring/canberra", regions: ["au"], isMarketUnique: true },
-  { path: "/research", regions: ["au", "us", "ca", "nz"] },
+  { path: "/research", regions: ["au", "us", "ca", "nz", "in"] },
   { path: "/research/australian-tutoring-report-2026", regions: ["au"], isMarketUnique: true },
 
   // Canadian Pages
@@ -145,6 +158,27 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
   { path: "/online-tutoring/hamilton", regions: ["nz"], isMarketUnique: true },
   { path: "/online-tutoring/tauranga", regions: ["nz"], isMarketUnique: true },
   { path: "/online-tutoring/dunedin", regions: ["nz"], isMarketUnique: true },
+
+  // India Pages
+  { path: "/exam-prep/school-exams", regions: ["in"], isMarketUnique: true },
+  { path: "/exam-prep/olympiad", regions: ["in"], isMarketUnique: true },
+  { path: "/exam-prep/school-entrance", regions: ["in"], isMarketUnique: true },
+  { path: "/exam-prep/competitive-foundation", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/delhi-ncr", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/mumbai", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/bengaluru", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/hyderabad", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/chandigarh", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/mohali", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/pune", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/chennai", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/kolkata", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/ahmedabad", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/jaipur", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/lucknow", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/surat", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/indore", regions: ["in"], isMarketUnique: true },
+  { path: "/online-tutoring/ludhiana", regions: ["in"], isMarketUnique: true },
 ];
 
 export function getPageAvailability(rawPath: string): RegionCode[] {

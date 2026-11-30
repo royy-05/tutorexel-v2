@@ -27,7 +27,11 @@ export default function FreeTrialThankYouView({ region }: { region: RegionCode }
           <h3>What Happens Next?</h3>
           <ul>
             <li>We will confirm your session time via email or WhatsApp</li>
-            <li>Your child will attend a <strong>30-minute live session</strong></li>
+            {region === "in" ? (
+              <li>Your child will attend <strong>your free trial</strong></li>
+            ) : (
+              <li>Your child will attend a <strong>30-minute live session</strong></li>
+            )}
             <li>Absolutely <strong>no obligation</strong> to continue</li>
           </ul>
         </div>

@@ -11,6 +11,7 @@ import { AU_HOME_COPY } from '@/data/copy/au-home';
 import { CA_HOME_COPY } from '@/data/copy/ca-home';
 import { NZ_HOME_COPY } from '@/data/copy/nz-home';
 import { US_HOME_COPY } from '@/data/copy/us-home';
+import { IN_HOME_COPY } from '@/data/copy/in-home';
 import { PRICING_DATA } from '@/data/pricing';
 import { COUNTRIES, type Country } from '@/components/shared/CountryTabs';
 import './Pricing.css';
@@ -19,7 +20,9 @@ interface PricingProps {
   region?: RegionCode;
 }
 
-type PricingPlan = {
+export type PricingPlan = {
+  ctaText?: string;
+  ctaHref?: string;
   id: string;
   name: string;
   subtitle: string;
@@ -31,6 +34,16 @@ type PricingPlan = {
   popular: boolean;
   borderColor: string;
   features: string[];
+};
+
+export type HomePricingCopy = {
+  eyebrow: string;
+  title: string;
+  line1: string;
+  line2: string;
+  footnote?: string;
+  plans: PricingPlan[];
+  countryTabs?: any[];
 };
 
 const pricingPlans: PricingPlan[] = [
@@ -114,6 +127,7 @@ export default function Pricing({ region }: PricingProps = {}) {
   const isCa = currentRegion === 'ca';
   const isNz = currentRegion === 'nz';
   const isUs = currentRegion === 'us';
+  const isIn = currentRegion === 'in';
   const initialCountry = COUNTRIES.find((c) => c.code === currentRegion) || COUNTRIES[0];
   const [selectedCountry, setSelectedCountry] = useState<Country>(initialCountry);
 
@@ -121,6 +135,108 @@ export default function Pricing({ region }: PricingProps = {}) {
     const current = COUNTRIES.find((c) => c.code === currentRegion) || COUNTRIES[0];
     setSelectedCountry(current);
   }, [currentRegion]);
+
+  if (isIn) {
+    return (
+      <section className="pricing section" id="pricing">
+        <div className="pricing__bg"></div>
+        <div className="container">
+          <div className="section-header section-header--center">
+            <p className="section-header__label section-header__label--no-before">
+              <Image src="/images/icons/circle_icon.webp" alt="" className="section-header__label-icon" width={20} height={20} />
+              {IN_HOME_COPY.pricing.eyebrow}
+            </p>
+            <h2 className="section-header__title">{IN_HOME_COPY.pricing.title}</h2>
+            <div className="pricing__discount-badge">
+              <span className="pricing__discount-pulse" aria-hidden="true"></span>
+              {IN_HOME_COPY.pricing.line1}
+            </div>
+            <p className="section-header__subtitle">
+              {IN_HOME_COPY.pricing.line2}
+            </p>
+          </div>
+
+          <div className="pricing__grid">
+            {IN_HOME_COPY.pricing.plans.map((plan) => (
+              <div
+                key={plan.name}
+                className={`pricing-card pricing-card--${plan.borderColor}`}
+              >
+                {plan.popular && (
+                  <span className="pricing-card__badge">Most Popular</span>
+                )}
+
+                <div className="pricing-card__header">
+                  <div className="pricing-card__name">{plan.name}</div>
+                  <div className="pricing-card__subtitle">{plan.subtitle}</div>
+                </div>
+
+                <div className="pricing-card__price-wrapper">
+                  <div className="pricing-card__price">
+                    <span className="pricing-card__currency">{plan.currency}</span>
+                    <span className="pricing-card__amount">{plan.amount}</span>
+                  </div>
+                  {plan.originalAmount && (
+                    <div className="pricing-card__original-price">
+                      <span className="pricing-card__original-amount">
+                        {plan.currency}{plan.originalAmount}
+                      </span>
+                      {plan.discountBadge && (
+                        <span className="pricing-card__discount-badge">
+                          {plan.discountBadge}
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  <span className="pricing-card__period">{plan.period}</span>
+                </div>
+
+                <ul className="pricing-card__features">
+                  {plan.features.map((feature, i) => (
+                    <li key={i} className="pricing-card__feature">
+                      <svg
+                        className="pricing-card__feature-icon"
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                      >
+                        <circle cx="10" cy="10" r="10" fill="#E56031" />
+                        <path
+                          d="M6 10L9 13L14 7"
+                          stroke="white"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="pricing-card__cta">
+                  <RegionLink
+                    href={plan.ctaHref}
+                    region="in"
+                    className="pricing-card__btn btn btn-primary"
+                  >
+                    {plan.ctaText}
+                  </RegionLink>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {IN_HOME_COPY.pricing.footnote && (
+            <div style={{ textAlign: "center", marginTop: "1.5rem", color: "#64748b", fontSize: "0.875rem" }}>
+              {IN_HOME_COPY.pricing.footnote}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
 
   if (isUs) {
     return (

@@ -8,6 +8,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import { CALENDLY_URL } from "@/utils/externalLinks";
+import IndiaFreeTrialForm from "@/components/free-trial/IndiaFreeTrialForm";
 import { type RegionCode } from "@/data/regions";
 import "@/app/free-trial/free-trial.css";
 
@@ -90,13 +91,17 @@ export default function FreeTrialView({ region }: { region: RegionCode }) {
           </div>
 
           <div className="trial-hero__widget">
-            <iframe
-              src={CALENDLY_URL}
-              className="trial-hero__iframe"
-              title="Book a free trial class"
-              loading="lazy"
-              scrolling="no"
-            />
+            {region === "in" && !process.env.NEXT_PUBLIC_IN_CALENDLY_URL ? (
+              <IndiaFreeTrialForm />
+            ) : (
+              <iframe
+                src={region === "in" ? (process.env.NEXT_PUBLIC_IN_CALENDLY_URL || CALENDLY_URL) : CALENDLY_URL}
+                className="trial-hero__iframe"
+                title="Book a free trial class"
+                loading="lazy"
+                scrolling="no"
+              />
+            )}
           </div>
         </div>
       </section>

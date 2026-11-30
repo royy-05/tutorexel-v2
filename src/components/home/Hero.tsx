@@ -9,6 +9,7 @@ import { AU_HOME_COPY } from '@/data/copy/au-home';
 import { CA_HOME_COPY } from '@/data/copy/ca-home';
 import { NZ_HOME_COPY } from '@/data/copy/nz-home';
 import { US_HOME_COPY } from '@/data/copy/us-home';
+import { IN_HOME_COPY } from '@/data/copy/in-home';
 import BookTrialButton from './BookTrialButton';
 import ProvinceChips from '@/components/shared/ProvinceChips';
 import './Hero.css';
@@ -25,6 +26,7 @@ export default function Hero({ region }: HeroProps = {}) {
   const isCa = currentRegionCode === 'ca';
   const isNz = currentRegionCode === 'nz';
   const isUs = currentRegionCode === 'us';
+  const isIn = currentRegionCode === 'in';
 
   return (
     <section className="hero">
@@ -46,12 +48,50 @@ export default function Hero({ region }: HeroProps = {}) {
           {/* Left Content */}
           <div className="hero__content">
             <p className="hero__countries-label">
-              {isUs ? US_HOME_COPY.hero.eyebrow : isCa ? CA_HOME_COPY.hero.eyebrow : isNz ? NZ_HOME_COPY.hero.eyebrow : "Now teaching families in"}
+              {isIn ? IN_HOME_COPY.hero.eyebrow : isUs ? US_HOME_COPY.hero.eyebrow : isCa ? CA_HOME_COPY.hero.eyebrow : isNz ? NZ_HOME_COPY.hero.eyebrow : "Now teaching families in"}
             </p>
             {isCa ? (
               <div className="hero__countries">
                 <ProvinceChips />
               </div>
+            ) : isIn ? (
+              <>
+                <h1 className="hero__title">
+                  {IN_HOME_COPY.hero.titlePrefix}
+                  <span className="hero__title-gradient">{IN_HOME_COPY.hero.titleHighlight}</span>
+                  <span className="hero__title-star">
+                    <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={24} height={24} />
+                  </span>
+                </h1>
+                <p className="hero__description">
+                  {IN_HOME_COPY.hero.subtext}
+                </p>
+                <div className="hero__cta">
+                  <BookTrialButton className="hero__btn-primary">
+                    {IN_HOME_COPY.hero.primaryCta}
+                  </BookTrialButton>
+                  <RegionLink href={IN_HOME_COPY.hero.secondaryCtaHref} region="in" className="hero__btn-secondary">
+                    {IN_HOME_COPY.hero.secondaryCta}
+                  </RegionLink>
+                </div>
+                <div className="hero__social-proof">
+                  <div className="hero__avatars">
+                    <div className="hero__avatar">
+                      <Image src="/avatar-priya.png" alt="Student Priya" width={40} height={40} />
+                    </div>
+                    <div className="hero__avatar">
+                      <Image src="/avatar-rohit.png" alt="Student Rohit" width={40} height={40} />
+                    </div>
+                    <div className="hero__avatar">
+                      <Image src="/avatar-sarah.png" alt="Student Sarah" width={40} height={40} />
+                    </div>
+                    <div className="hero__avatar">
+                      <Image src="/avatar-michael.png" alt="Student Michael" width={40} height={40} />
+                    </div>
+                    <div className="hero__avatar hero__avatar--count"><span>+9k</span></div>
+                  </div>
+                </div>
+              </>
             ) : isNz ? (
               <div className="hero__countries">
                 <div className="hero__nz-chips">

@@ -1,0 +1,93 @@
+.curriculum-tabs {
+  width: 100%;
+  margin: 1.5rem 0;
+}
+
+.curriculum-tabs__nav {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.375rem;
+  background: #f1f5f9;
+  border-radius: 9999px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 1.5rem;
+  border: 1px solid #e2e8f0;
+}
+
+.curriculum-tabs__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  outline: none;
+  white-space: nowrap;
+}
+
+.curriculum-tabs__button:hover {
+  color: #1e293b;
+}
+
+.curriculum-tabs__button:focus-visible {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px #e56031;
+}
+
+.curriculum-tabs__button--active {
+  background: #ffffff;
+  color: #e56031;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.curriculum-tabs__badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 4px;
+  background: #fed7aa;
+  color: #9a3412;
+}
+
+.curriculum-tabs__button--active .curriculum-tabs__badge {
+  background: #e56031;
+  color: #ffffff;
+}
+
+.curriculum-tabs__panel {
+  width: 100%;
+  animation: fadeIn 0.2s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .curriculum-tabs__nav {
+    width: 100%;
+    border-radius: 12px;
+  }
+
+  .curriculum-tabs__button {
+    flex: 1;
+    justify-content: center;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+}

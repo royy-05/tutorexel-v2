@@ -10,10 +10,19 @@ function getWpBaseUrl(): string {
 // In-memory cache for region terms
 let regionTermsCache: Record<string, number> | null = null;
 
+function getIndiaTermId(): number | undefined {
+  const envVal = process.env.WP_REGION_ID_IN;
+  if (!envVal) return undefined;
+  const parsed = parseInt(envVal.trim(), 10);
+  return !isNaN(parsed) && parsed > 0 ? parsed : undefined;
+}
+
 export async function getRegionTermsMap(): Promise<Record<string, number>> {
   if (regionTermsCache) {
     return regionTermsCache;
   }
+
+  const inId = getIndiaTermId();
 
   const baseUrl = getWpBaseUrl();
   const fallbackMap: Record<string, number> = {
@@ -21,6 +30,7 @@ export async function getRegionTermsMap(): Promise<Record<string, number>> {
     us: 12,
     ca: 13,
     nz: 14,
+    ...(inId ? { in: inId } : {}),
   };
 
   if (!baseUrl) {
@@ -41,7 +51,13 @@ export async function getRegionTermsMap(): Promise<Record<string, number>> {
             map[term.slug.toLowerCase()] = term.id;
           }
         }
-        regionTermsCache = { ...fallbackMap, ...map };
+        const merged: Record<string, number> = { ...fallbackMap, ...map };
+        if (inId) {
+          merged.in = inId;
+        } else {
+          delete merged.in;
+        }
+        regionTermsCache = merged;
         return regionTermsCache;
       }
     }
@@ -51,6 +67,23 @@ export async function getRegionTermsMap(): Promise<Record<string, number>> {
 
   regionTermsCache = fallbackMap;
   return regionTermsCache;
+}
+
+function isPostInRegion(
+  post: WordPressRawPost,
+  regionId: number | undefined,
+  cleanRegion: string
+): boolean {
+  if (regionId && Array.isArray(post.region) && post.region.includes(regionId)) {
+    return true;
+  }
+  if (post._embedded && Array.isArray(post._embedded['wp:term'])) {
+    const regTerm = post._embedded['wp:term'].flat().find((t) => t && t.taxonomy === 'region');
+    if (regTerm && regTerm.slug && regTerm.slug.toLowerCase() === cleanRegion) {
+      return true;
+    }
+  }
+  return false;
 }
 
 export async function fetchAllWordPressPosts(queryFilter: string = ''): Promise<WordPressRawPost[]> {
@@ -105,6 +138,16 @@ export async function getWpPostsByRegion(region: string): Promise<SanityPost[]> 
   const regionMap = await getRegionTermsMap();
   const regionId = regionMap[cleanRegion];
 
+  if (cleanRegion === 'in') {
+    if (!regionId) {
+      return [];
+    }
+    const rawPosts = await fetchAllWordPressPosts(`?region=${regionId}`);
+    return rawPosts
+      .filter((post) => isPostInRegion(post, regionId, 'in'))
+      .map((post) => mapWordPressPostToSanity(post, 'in'));
+  }
+
   const query = regionId ? `?region=${regionId}` : '';
   const rawPosts = await fetchAllWordPressPosts(query);
 
@@ -124,6 +167,10 @@ export async function getWpPostBySlugAndRegion(
   const regionMap = await getRegionTermsMap();
   const regionId = regionMap[cleanRegion];
 
+  if (cleanRegion === 'in' && !regionId) {
+    return null;
+  }
+
   try {
     const url = `${baseUrl}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed=1`;
     const res = await fetch(url, {
@@ -141,22 +188,18 @@ export async function getWpPostBySlugAndRegion(
 
     // If regionId is known, try to find matching post by region first
     if (regionId) {
-      const match = posts.find((p) => {
-        if (Array.isArray(p.region) && p.region.includes(regionId)) {
-          return true;
-        }
-        if (p._embedded && Array.isArray(p._embedded['wp:term'])) {
-          const regTerm = p._embedded['wp:term'].flat().find((t) => t.taxonomy === 'region');
-          return regTerm && regTerm.slug.toLowerCase() === cleanRegion;
-        }
-        return false;
-      });
+      const match = posts.find((p) => isPostInRegion(p, regionId, cleanRegion));
       if (match) {
         return mapWordPressPostToSanity(match, cleanRegion);
       }
+      if (cleanRegion === 'in') {
+        return null;
+      }
+    } else if (cleanRegion === 'in') {
+      return null;
     }
 
-    // Default to first match if no region-specific variant
+    // Default to first match if no region-specific variant (non-India regions)
     return mapWordPressPostToSanity(posts[0], cleanRegion);
   } catch (err) {
     console.warn(`[WordPress] Failed to fetch post by slug "${slug}":`, err);

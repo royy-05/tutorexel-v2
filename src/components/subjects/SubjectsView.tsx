@@ -9,6 +9,7 @@ import { AU_HOME_COPY } from "@/data/copy/au-home";
 import { CA_HOME_COPY } from "@/data/copy/ca-home";
 import { NZ_HOME_COPY } from "@/data/copy/nz-home";
 import { US_HOME_COPY } from "@/data/copy/us-home";
+import { IN_HOME_COPY } from "@/data/copy/in-home";
 import "@/app/subjects/subjects.css";
 
 const defaultYearLevels = [
@@ -53,6 +54,7 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
   const isCa = region === "ca";
   const isNz = region === "nz";
   const isUs = region === "us";
+  const isIn = region === "in";
 
   const displayedYearLevels = isUs
     ? US_HOME_COPY.yearLevels.years
@@ -60,6 +62,8 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
     ? NZ_HOME_COPY.yearLevels.years
     : isCa
     ? CA_HOME_COPY.yearLevels.years
+    : isIn
+    ? IN_HOME_COPY.yearLevels.years
     : isAu
     ? AU_HOME_COPY.yearLevels.years
     : defaultYearLevels;
@@ -75,6 +79,8 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
     ? "Math, English and Science programs built to match what your child is learning at school, delivered as 40 live sessions across 4 terms."
     : isNz
     ? "Maths, English and Science programmes built to match what your child is learning at school, delivered as 40 live sessions across 4 terms."
+    : isIn
+    ? "Maths, English and Science programmes built to match CBSE and ICSE school curricula, delivered as live interactive online classes."
     : "Maths, English and Science programs built to match what your child is learning at school, delivered as 40 live sessions across 4 terms.";
 
   const curriculumCardDesc = isUs
@@ -83,6 +89,8 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
     ? "Every lesson follows your provincial curriculum, matched to your child's grade level"
     : isNz
     ? "Every lesson follows the New Zealand Curriculum, matched to your child's Year level"
+    : isIn
+    ? "Every lesson follows CBSE and ICSE curricula, matched to your child's Class level"
     : "Every lesson follows the Australian Curriculum, matched to your child's Year level";
 
   const structuredSteps = isUs
@@ -259,7 +267,15 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
         <div className="container">
           <div className="subject-banner__content">
             <h1 className="subject-banner__title">
-              {isUs || isCa ? (
+              {isIn ? (
+                <>
+                  Complete{" "}
+                  <span className="subject-banner__title-highlight">
+                    Curriculum Tutoring
+                  </span>{" "}
+                  for Classes 2 to 10
+                </>
+              ) : isUs || isCa ? (
                 <>
                   Complete{" "}
                   <span className="subject-banner__title-highlight">

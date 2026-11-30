@@ -81,6 +81,10 @@ export function getRegionalUrl(path: string, region: RegionCode): string {
 }
 
 export async function getRegionSitemapUrls(region: RegionCode): Promise<SitemapUrlEntry[]> {
+  if (region === "in" && process.env.NEXT_PUBLIC_IN_LIVE !== "true") {
+    return [];
+  }
+
   const result: SitemapUrlEntry[] = [];
 
   // Fetch Redis exclusions and custom URLs safely
@@ -109,12 +113,12 @@ export async function getRegionSitemapUrls(region: RegionCode): Promise<SitemapU
       continue;
     }
 
-    const isYear8to10 = /^\/subjects\/(year|grade)-(8|9|10)(\/|$)/.test(entry.path);
+    const isYear8to10 = /^\/subjects\/(year|grade|class)-(8|9|10)(\/|$)/.test(entry.path);
     if (!INDEX_YEAR_8_10 && isYear8to10) {
       continue;
     }
 
-    const isUnique = entry.regions.length <= 1;
+    const isUnique = entry.regions.length <= 1 || Boolean(entry.isMarketUnique);
     const clusterLanguages: Record<string, string> = {};
     if (isUnique) {
       const locale = REGION_LOCALE_MAP[region as Region];
@@ -155,7 +159,7 @@ export async function getRegionSitemapUrls(region: RegionCode): Promise<SitemapU
       if (/^\d+$/.test(post.slug)) return false;
 
       const rawRegion = (post.region?.toLowerCase() || "au") as RegionCode;
-      const normalizedRegion: RegionCode = (["au", "us", "ca", "nz"].includes(rawRegion)
+      const normalizedRegion: RegionCode = (["au", "us", "ca", "nz", "in"].includes(rawRegion)
         ? rawRegion
         : "au") as RegionCode;
       return normalizedRegion === region;

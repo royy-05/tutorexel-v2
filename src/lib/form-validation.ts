@@ -28,6 +28,28 @@ export function isValidPhone(phone: unknown): phone is string {
 }
 
 /**
+ * Validates Indian 10-digit mobile number, optionally prefixed with +91 or 0.
+ * Indian mobile numbers start with 6, 7, 8, or 9.
+ */
+export function isValidIndianMobile(phone: unknown): phone is string {
+  if (typeof phone !== "string") return false;
+  const cleaned = phone.replace(/[\s\-.()]/g, "");
+  // Matches +91XXXXXXXXXX, 91XXXXXXXXXX, 0XXXXXXXXXX, or XXXXXXXXXX where XXXXXXXXXX starts with 6-9
+  return /^(\+91|91|0)?[6-9]\d{9}$/.test(cleaned);
+}
+
+/**
+ * Validates phone number for a specific region.
+ * For India ("in"), enforces 10-digit mobile validation (+91 and starting with 6-9).
+ */
+export function isValidPhoneForRegion(phone: unknown, region?: string): boolean {
+  if (region === "in") {
+    return isValidIndianMobile(phone);
+  }
+  return isValidPhone(phone);
+}
+
+/**
  * Checks that a string does not exceed the specified maximum length.
  * Null and undefined values are considered valid (optional fields).
  */

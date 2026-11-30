@@ -1,6 +1,6 @@
-import { AU_PRICING_DATA, US_PRICING_DATA, CA_PRICING_DATA, NZ_PRICING_DATA } from "@/data/pricing";
+import { AU_PRICING_DATA, US_PRICING_DATA, CA_PRICING_DATA, NZ_PRICING_DATA, IN_PRICING_DATA } from "@/data/pricing";
 
-export type RegionCode = "au" | "us" | "ca" | "nz";
+export type RegionCode = "au" | "us" | "ca" | "nz" | "in";
 
 export const COMPANY_ADDRESS = "17 Statham View, Cranbourne West, Victoria 3977, Australia";
 
@@ -42,6 +42,10 @@ export const REGIONAL_REFUND_WHATSAPP: Record<RegionCode, { number: string; href
   nz: {
     number: "+61 469 833 028",
     href: "https://wa.me/61469833028",
+  },
+  in: {
+    number: process.env.NEXT_PUBLIC_IN_PHONE || "",
+    href: process.env.NEXT_PUBLIC_IN_WHATSAPP || (process.env.NEXT_PUBLIC_IN_PHONE ? `https://wa.me/${process.env.NEXT_PUBLIC_IN_PHONE.replace(/[^0-9]/g, "")}` : ""),
   },
 };
 
@@ -776,6 +780,155 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
       btnHref: "/enroll",
       phoneText: "+61 469 833 028",
       phoneHref: "https://wa.me/61469833028",
+    },
+  },
+  in: {
+    code: "in",
+    basePath: "/in",
+    label: "India",
+    flag: "in",
+    flagUrl: "https://flagcdn.com/80x60/in.png",
+    locale: "en-IN",
+    phone: process.env.NEXT_PUBLIC_IN_PHONE || null,
+    phoneText: process.env.NEXT_PUBLIC_IN_PHONE || "",
+    phoneHref: process.env.NEXT_PUBLIC_IN_WHATSAPP || (process.env.NEXT_PUBLIC_IN_PHONE ? `https://wa.me/${process.env.NEXT_PUBLIC_IN_PHONE.replace(/[^0-9]/g, "")}` : ""),
+    phoneE164: process.env.NEXT_PUBLIC_IN_PHONE ? process.env.NEXT_PUBLIC_IN_PHONE.replace(/[^0-9+]/g, "") : null,
+    curriculumLabel: "CBSE & ICSE",
+    testNames: ["School Exams", "Olympiads", "Entrance Exams", "Competitive Foundation", "Scholarship Tests"],
+    name: "India",
+    countryName: "India",
+    demonym: "Indian",
+    currency: "INR",
+    currencySymbol: "₹",
+    yearLabel: "Class",
+    mathLabel: "Maths",
+    spellingPersonalised: "Personalised",
+    spellingEnrol: "Enrol",
+    showTestimonials: true,
+    yearLevels: [2, 3, 4, 5, 6, 7, 8, 9, 10],
+    homePricing: {
+      tutoring: { amount: "5600", currency: "₹", period: "month" },
+      music: { amount: "1500", currency: "₹", period: "class" },
+      premium: { amount: "15120", originalAmount: "16800", discountBadge: "Save 10%", currency: "₹", period: "month" },
+    },
+    hero: {
+      title: "Online Tutoring for",
+      titleHighlight: "Classes 2 to 10",
+      subtitle: "Live online Maths, English and Science tutoring aligned with CBSE and ICSE curricula. Small groups and personalised 1-on-1 classes with expert teachers.",
+      searchPlaceholder: "Search by Class or Subject...",
+      popularTags: ["Class 10 CBSE", "Class 10 ICSE", "Class 9 Maths", "Class 8 Science", "Olympiad Prep"],
+    },
+    spotlight: {
+      title: "Personalised Learning Matched to Your Child's Board",
+      lede: "Structured syllabus coverage, diagnostic assessments and regular feedback across CBSE and ICSE.",
+      assessmentBtnText: "Book Free Assessment",
+      assessmentBtnHref: "/free-assessment",
+      programBtnText: "Explore Classes",
+      programBtnHref: "/subjects",
+      subTitle: "Select a Class",
+      practiceLinks: [
+        { label: "Class 10 Board Prep", href: "/subjects/class-10" },
+        { label: "Class 9 Curriculum", href: "/subjects/class-9" },
+        { label: "Class 8 Foundations", href: "/subjects/class-8" },
+        { label: "Middle School Maths", href: "/subjects/class-7/maths" },
+        { label: "Olympiad Prep", href: "/exam-prep/olympiad" },
+      ],
+      railTitle: "Our 3-Step Success Path",
+      railSteps: [
+        {
+          step: "01",
+          title: "Diagnostic Test",
+          desc: "Pinpoint learning gaps and foundational concepts across CBSE and ICSE.",
+        },
+        {
+          step: "02",
+          title: "Live Interactive Classes",
+          desc: "Small groups of 4 to 6 students or 1-on-1 sessions led by expert educators.",
+        },
+        {
+          step: "03",
+          title: "Continuous Tracking",
+          desc: "Regular chapter tests, mock exams and monthly parent progress reports.",
+        },
+      ],
+    },
+    pricing: {
+      title: "Simple, Transparent Pricing",
+      discountText: "Save 10% on Premium Group Plan",
+      subtitle: "Live online classes for Classes 2 to 10. Pricing excludes any taxes unless otherwise specified.",
+      plans: [
+        {
+          id: IN_PRICING_DATA.tutoring.id,
+          name: IN_PRICING_DATA.tutoring.name,
+          subtitle: IN_PRICING_DATA.tutoring.subtitle,
+          featured: false,
+          themeCategory: "inside",
+          amount: IN_PRICING_DATA.tutoring.amountNumber,
+          periodText: "₹/month",
+          features: [
+            "8 live classes per month",
+            "Any 1 subject (Maths, English or Science)",
+            "Small groups of 4 to 6 students",
+            "60 minutes per class",
+            "CBSE and ICSE curriculum",
+          ],
+          moreFeatures: [
+            "Chapter tests and revision sets",
+            "Monthly parent progress reports",
+          ],
+        },
+        {
+          id: IN_PRICING_DATA.music.id,
+          name: IN_PRICING_DATA.music.name,
+          subtitle: IN_PRICING_DATA.music.subtitle,
+          featured: false,
+          themeCategory: "study",
+          amount: IN_PRICING_DATA.music.amountNumber,
+          periodText: "₹/class",
+          features: [
+            "Flexible pay-per-class booking",
+            "Any subject: Maths, English or Science",
+            "1-on-1 personalised attention",
+            "60 minutes per class",
+            "CBSE and ICSE curriculum",
+          ],
+          moreFeatures: [
+            "Dedicated educator matching",
+            "Flexible scheduling as required",
+          ],
+        },
+        {
+          id: IN_PRICING_DATA.premium.id,
+          name: IN_PRICING_DATA.premium.name,
+          subtitle: IN_PRICING_DATA.premium.subtitle,
+          featured: true,
+          themeCategory: "parents",
+          amount: IN_PRICING_DATA.premium.amountNumber,
+          originalAmount: IN_PRICING_DATA.premium.originalAmountNumber,
+          discountBadge: IN_PRICING_DATA.premium.discountBadge,
+          periodText: "₹/month",
+          features: [
+            "24 live classes per month (8 per subject)",
+            "All 3 subjects: Maths + English + Science",
+            "Small groups of 4 to 6 students",
+            "60 minutes per class",
+            "10% savings (Save ₹1,680)",
+          ],
+          moreFeatures: [
+            "Comprehensive board revision and mock tests",
+            "Monthly parent progress reports",
+          ],
+        },
+      ],
+      footnote: "Pricing excludes any taxes unless otherwise specified.",
+    },
+    finalCta: {
+      heading: "Ready to See Your Child Excel?",
+      lede: "Join Indian families who trust TutorExel for structured CBSE and ICSE learning. Book your FREE trial class today, no credit card required.",
+      btnText: "Book Online Now",
+      btnHref: "/enroll",
+      phoneText: process.env.NEXT_PUBLIC_IN_PHONE || "",
+      phoneHref: process.env.NEXT_PUBLIC_IN_WHATSAPP || "",
     },
   },
 };

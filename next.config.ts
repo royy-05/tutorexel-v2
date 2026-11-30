@@ -228,10 +228,60 @@ const nextConfig: NextConfig = {
         destination: "/us/grade-:year",
         permanent: true,
       },
+      // India Year & Grade redirects to Class
+      {
+        source: "/in/year-:year/:subject(maths|math|english|science)",
+        destination: "/in/subjects/class-:year/:subject",
+        permanent: true,
+      },
+      {
+        source: "/in/year-:year",
+        destination: "/in/subjects/class-:year",
+        permanent: true,
+      },
+      {
+        source: "/in/grade-:year/:subject(maths|math|english|science)",
+        destination: "/in/subjects/class-:year/:subject",
+        permanent: true,
+      },
+      {
+        source: "/in/grade-:year",
+        destination: "/in/subjects/class-:year",
+        permanent: true,
+      },
+      {
+        source: "/in/subjects/year-:year/:subject(maths|math|english|science)",
+        destination: "/in/subjects/class-:year/:subject",
+        permanent: true,
+      },
+      {
+        source: "/in/subjects/year-:year",
+        destination: "/in/subjects/class-:year",
+        permanent: true,
+      },
+      {
+        source: "/in/subjects/grade-:year/:subject(maths|math|english|science)",
+        destination: "/in/subjects/class-:year/:subject",
+        permanent: true,
+      },
+      {
+        source: "/in/subjects/grade-:year",
+        destination: "/in/subjects/class-:year",
+        permanent: true,
+      },
     ];
   },
   async rewrites() {
     return [
+      // India Class rewrites
+      {
+        source: "/in/class-:class/:subject(maths|english|science)",
+        destination: "/in/subjects/class-:class/:subject",
+      },
+      {
+        source: "/in/class-:class",
+        destination: "/in/subjects/class-:class",
+      },
       // US Grade rewrites
       {
         source: "/us/grade-:grade/:subject(math|english|science)",

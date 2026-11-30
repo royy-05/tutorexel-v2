@@ -111,6 +111,32 @@ const auOnlineTutoringFooterItems = [
   { label: "Gold Coast", href: "/online-tutoring/gold-coast" },
   { label: "Canberra", href: "/online-tutoring/canberra" },
 ];
+const inExamPrepFooterItems = [
+  { label: "School Exams", href: "/exam-prep/school-exams" },
+  { label: "Olympiad Prep", href: "/exam-prep/olympiad" },
+  { label: "School Entrance", href: "/exam-prep/school-entrance" },
+  { label: "Competitive Foundation", href: "/exam-prep/competitive-foundation" },
+  { label: "Scholarship Tests", href: "/exam-prep/scholarship" },
+];
+
+const inOnlineTutoringFooterItems = [
+  { label: "Delhi NCR", href: "/online-tutoring/delhi-ncr" },
+  { label: "Mumbai", href: "/online-tutoring/mumbai" },
+  { label: "Bengaluru", href: "/online-tutoring/bengaluru" },
+  { label: "Hyderabad", href: "/online-tutoring/hyderabad" },
+  { label: "Chandigarh", href: "/online-tutoring/chandigarh" },
+  { label: "Mohali", href: "/online-tutoring/mohali" },
+  { label: "Pune", href: "/online-tutoring/pune" },
+  { label: "Chennai", href: "/online-tutoring/chennai" },
+  { label: "Kolkata", href: "/online-tutoring/kolkata" },
+  { label: "Ahmedabad", href: "/online-tutoring/ahmedabad" },
+  { label: "Jaipur", href: "/online-tutoring/jaipur" },
+  { label: "Lucknow", href: "/online-tutoring/lucknow" },
+  { label: "Surat", href: "/online-tutoring/surat" },
+  { label: "Indore", href: "/online-tutoring/indore" },
+  { label: "Ludhiana", href: "/online-tutoring/ludhiana" },
+];
+
 
 export default function Footer() {
   const { open: openTrialModal } = useFreeTrialModal();
@@ -125,7 +151,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer__main">
         <div className="container">
-          <div className={`footer__grid${currentRegionCode === "us" ? " footer__grid--us" : currentRegionCode === "ca" ? " footer__grid--ca" : currentRegionCode === "nz" ? " footer__grid--nz" : " footer__grid--au"}`}>
+          <div className={`footer__grid${currentRegionCode === "us" ? " footer__grid--us" : currentRegionCode === "ca" ? " footer__grid--ca" : currentRegionCode === "nz" ? " footer__grid--nz" : currentRegionCode === "in" ? " footer__grid--in" : " footer__grid--au"}`}>
             {/* Brand Column */}
             <div className="footer__brand">
               <Link href={toHref("/")} className="footer__logo">
@@ -269,6 +295,34 @@ export default function Footer() {
               </>
             )}
 
+            
+            {/* IN: Exam Prep & Online Tutoring */}
+            {currentRegionCode === "in" && (
+              <>
+                <div className="footer__links">
+                  <h4 className="footer__links-title">Exam Prep</h4>
+                  <div className="footer__links-list">
+                    {inExamPrepFooterItems.map((item) => (
+                      <Link key={item.href} href={toHref(item.href)}>
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="footer__links">
+                  <h4 className="footer__links-title">Online Tutoring</h4>
+                  <div className="footer__links-list">
+                    {inOnlineTutoringFooterItems.map((item) => (
+                      <Link key={item.href} href={toHref(item.href)}>
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
             {/* AU: Exam Prep & Online Tutoring */}
             {currentRegionCode === "au" && (
               <>
@@ -340,7 +394,7 @@ export default function Footer() {
           {config.yearLevels && config.yearLevels.length > 0 && (
             <div className="footer__grades-row">
               <span className="footer__grades-label">
-                {config.yearLabel === "Grade" ? "Grades:" : "Years:"}
+                {config.yearLabel === "Grade" ? "Grades:" : config.yearLabel === "Class" ? "Classes:" : "Years:"}
               </span>
               <div className="footer__grades-links">
                 {config.yearLevels.map((lvl) => (
@@ -361,15 +415,17 @@ export default function Footer() {
       {/* Copyright - Outside container for full width background */}
       <div className="footer__bottom">
         <div className="container">
-          <address className="footer__address">
-            {COMPANY_ADDRESS}
-          </address>
+          {currentRegionCode !== "in" && (
+            <address className="footer__address">
+              {COMPANY_ADDRESS}
+            </address>
+          )}
           <p className="footer__copyright">
             &copy; {new Date().getFullYear()} TutorExel. All rights reserved.{" "}
             <span className="footer__sitemap-wrap">
               <span className="footer__copyright-separator" aria-hidden="true">|</span>
               <a
-                href={`/sitemap-${currentRegionCode}.xml`}
+                href={currentRegionCode === "au" ? "/sitemap.xml" : `/sitemap-${currentRegionCode}.xml`}
                 target="_blank"
                 rel="noopener"
                 className="footer__sitemap-link"

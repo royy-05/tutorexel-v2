@@ -8,6 +8,7 @@ import { AU_HOME_COPY } from '@/data/copy/au-home';
 import { CA_HOME_COPY } from '@/data/copy/ca-home';
 import { NZ_HOME_COPY } from '@/data/copy/nz-home';
 import { US_HOME_COPY } from '@/data/copy/us-home';
+import { IN_HOME_COPY } from '@/data/copy/in-home';
 import BookTrialButton from './BookTrialButton';
 import './CTA.css';
 
@@ -32,6 +33,7 @@ export default function CTA({ region, title, description, buttonText }: CTAProps
   const isCaHome = currentRegion === 'ca' && (pathname === '/ca' || pathname === '/ca/');
   const isNzHome = currentRegion === 'nz' && (pathname === '/nz' || pathname === '/nz/');
   const isUsHome = currentRegion === 'us' && (pathname === '/us' || pathname === '/us/');
+  const isInHome = currentRegion === 'in' && (pathname === '/in' || pathname === '/in/');
 
   const resolvedTitle = title || (isUsHome
     ? US_HOME_COPY.cta.title

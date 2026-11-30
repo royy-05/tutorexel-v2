@@ -70,7 +70,7 @@ export function middleware(request: NextRequest) {
   }
 
   // Sample articles redirect to their region's blog index
-  const sampleArticleMatch = cleanPath.match(/^\/(?:(au|nz|ca|us)\/)?blog\/sample-article.*$/);
+  const sampleArticleMatch = cleanPath.match(/^\/(?:(au|nz|ca|us|in)\/)?blog\/sample-article.*$/);
   if (sampleArticleMatch) {
     const reg = sampleArticleMatch[1]?.toLowerCase();
     const target = reg && reg !== "au" ? `/${reg}/blog` : "/blog";
@@ -144,7 +144,7 @@ export function middleware(request: NextRequest) {
     response = NextResponse.redirect(new URL(cleanPath + search, request.url), 308);
   } else {
     // Check if region-prefixed URL is not registered for that region (307 redirect to region homepage)
-    const regionMatch = pathname.match(/^\/(us|ca|nz)(\/.*)?$/i);
+    const regionMatch = pathname.match(/^\/(us|ca|nz|in)(\/.*)?$/i);
     if (regionMatch) {
       const region = regionMatch[1].toLowerCase() as RegionCode;
       const rest = regionMatch[2] || "/";

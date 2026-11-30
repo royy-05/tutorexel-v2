@@ -8,7 +8,7 @@
  */
 import { PAGE_AVAILABILITY } from "@/data/page-availability";
 
-export type RegionCode = "au" | "us" | "ca" | "nz";
+export type RegionCode = "au" | "us" | "ca" | "nz" | "in";
 
 /**
  * Root routes known to exist across all regions (AU, US, CA, NZ).
@@ -65,6 +65,9 @@ export function getRegionFromPathname(pathname: string = ""): RegionCode {
   if (clean === "nz" || clean === "/nz" || clean.startsWith("/nz/") || clean.startsWith("/nz?")) {
     return "nz";
   }
+  if (clean === "in" || clean === "/in" || clean.startsWith("/in/") || clean.startsWith("/in?")) {
+    return "in";
+  }
   return "au";
 }
 
@@ -101,8 +104,8 @@ export function getEquivalentRegionalUrl(
   const target = (targetRegion || "au").toLowerCase() as RegionCode;
   let cleanPath = (pathname || "/").trim();
 
-  // Strip existing regional prefixes: /us, /ca, /nz, /au
-  cleanPath = cleanPath.replace(/^\/(us|ca|nz|au)(\/|$)/i, "$2");
+  // Strip existing regional prefixes: /us, /ca, /nz, /au, /in
+  cleanPath = cleanPath.replace(/^\/(us|ca|nz|au|in)(\/|$)/i, "$2");
   if (!cleanPath.startsWith("/")) {
     cleanPath = `/${cleanPath}`;
   }
@@ -110,21 +113,27 @@ export function getEquivalentRegionalUrl(
     cleanPath = cleanPath.slice(0, -1);
   }
 
-  // Convert year/grade slugs between regions:
-  if (target === "ca" || target === "us") {
+  // Convert year/grade/class slugs between regions:
+  if (target === "in") {
     cleanPath = cleanPath
-      .replace(/\/subjects\/year-(\d+)\/(maths|math)/i, "/subjects/grade-$1/math")
-      .replace(/\/subjects\/year-(\d+)\/([^/?#]+)/i, "/subjects/grade-$1/$2")
+      .replace(/\/subjects\/(year|grade)-(\d+)\/(maths|math)/i, "/subjects/class-$2/maths")
+      .replace(/\/subjects\/(year|grade)-(\d+)\/([^/?#]+)/i, "/subjects/class-$2/$3")
+      .replace(/\/subjects\/(year|grade)-(\d+)/i, "/subjects/class-$2")
+      .replace(/\/(year|grade)-(\d+)/i, "/subjects/class-$2");
+  } else if (target === "ca" || target === "us") {
+    cleanPath = cleanPath
+      .replace(/\/subjects\/(year|class)-(\d+)\/(maths|math)/i, "/subjects/grade-$2/math")
+      .replace(/\/subjects\/(year|class)-(\d+)\/([^/?#]+)/i, "/subjects/grade-$2/$3")
       .replace(/\/subjects\/grade-(\d+)\/maths/i, "/subjects/grade-$1/math")
-      .replace(/\/subjects\/year-(\d+)/i, "/subjects/grade-$1")
-      .replace(/\/year-(\d+)/i, "/grade-$1");
+      .replace(/\/subjects\/(year|class)-(\d+)/i, "/subjects/grade-$2")
+      .replace(/\/(year|class)-(\d+)/i, "/grade-$2");
   } else {
     cleanPath = cleanPath
-      .replace(/\/subjects\/grade-(\d+)\/(math|maths)/i, "/subjects/year-$1/maths")
-      .replace(/\/subjects\/grade-(\d+)\/([^/?#]+)/i, "/subjects/year-$1/$2")
+      .replace(/\/subjects\/(grade|class)-(\d+)\/(math|maths)/i, "/subjects/year-$2/maths")
+      .replace(/\/subjects\/(grade|class)-(\d+)\/([^/?#]+)/i, "/subjects/year-$2/$3")
       .replace(/\/subjects\/year-(\d+)\/math\b/i, "/subjects/year-$1/maths")
-      .replace(/\/subjects\/grade-(\d+)/i, "/subjects/year-$1")
-      .replace(/\/grade-(\d+)/i, "/year-$1");
+      .replace(/\/subjects\/(grade|class)-(\d+)/i, "/subjects/year-$2")
+      .replace(/\/(grade|class)-(\d+)/i, "/year-$2");
   }
 
   const homeUrl = target === "au" ? "/" : `/${target}`;
@@ -153,7 +162,7 @@ export function isRouteSupportedInRegion(
   if (!path || path === "/" || path === "") return true;
   const reg = getRegionFromPathname(region);
   let cleanPath = (path || "/").trim();
-  cleanPath = cleanPath.replace(/^\/(us|ca|nz|au)(\/|$)/i, "$2");
+  cleanPath = cleanPath.replace(/^\/(us|ca|nz|au|in)(\/|$)/i, "$2");
   if (!cleanPath.startsWith("/")) cleanPath = `/${cleanPath}`;
   if (cleanPath.endsWith("/") && cleanPath.length > 1) cleanPath = cleanPath.slice(0, -1);
   const entry = PAGE_AVAILABILITY.find((p) => p.path === cleanPath);
@@ -230,8 +239,8 @@ export function getRegionalHref(
     cleanPath = `/${cleanPath}`;
   }
 
-  // Strip existing regional prefixes (/us, /ca, /nz, /au) to prevent double-prefixing
-  let strippedPath = cleanPath.replace(/^\/(us|ca|nz|au)(\/|$)/i, "$2");
+  // Strip existing regional prefixes (/us, /ca, /nz, /au, /in) to prevent double-prefixing
+  let strippedPath = cleanPath.replace(/^\/(us|ca|nz|au|in)(\/|$)/i, "$2");
   if (!strippedPath.startsWith("/")) {
     strippedPath = `/${strippedPath}`;
   }
@@ -247,21 +256,27 @@ export function getRegionalHref(
   }
 
   // Region-aware slug normalization on internal path
-  if (region === "ca" || region === "us") {
+  if (region === "in") {
     normalizedPath = normalizedPath
-      .replace(/\/subjects\/year-(\d+)\/(maths|math)/i, "/subjects/grade-$1/math")
-      .replace(/\/subjects\/year-(\d+)\/([^/?#]+)/i, "/subjects/grade-$1/$2")
+      .replace(/\/subjects\/(year|grade)-(\d+)\/(maths|math)/i, "/subjects/class-$2/maths")
+      .replace(/\/subjects\/(year|grade)-(\d+)\/([^/?#]+)/i, "/subjects/class-$2/$3")
+      .replace(/\/subjects\/(year|grade)-(\d+)/i, "/subjects/class-$2")
+      .replace(/^\/(year|grade|class)-(\d+)/i, "/subjects/class-$2");
+  } else if (region === "ca" || region === "us") {
+    normalizedPath = normalizedPath
+      .replace(/\/subjects\/(year|class)-(\d+)\/(maths|math)/i, "/subjects/grade-$2/math")
+      .replace(/\/subjects\/(year|class)-(\d+)\/([^/?#]+)/i, "/subjects/grade-$2/$3")
       .replace(/\/subjects\/grade-(\d+)\/maths/i, "/subjects/grade-$1/math")
-      .replace(/\/subjects\/year-(\d+)/i, "/subjects/grade-$1")
-      .replace(/^\/year-(\d+)/i, region === "us" ? "/subjects/grade-$1" : "/grade-$1")
+      .replace(/\/subjects\/(year|class)-(\d+)/i, "/subjects/grade-$2")
+      .replace(/^\/(year|class)-(\d+)/i, region === "us" ? "/subjects/grade-$2" : "/grade-$2")
       .replace(/^\/grade-(\d+)/i, region === "us" ? "/subjects/grade-$1" : "/grade-$1");
   } else {
     normalizedPath = normalizedPath
-      .replace(/\/subjects\/grade-(\d+)\/(math|maths)/i, "/subjects/year-$1/maths")
-      .replace(/\/subjects\/grade-(\d+)\/([^/?#]+)/i, "/subjects/year-$1/$2")
+      .replace(/\/subjects\/(grade|class)-(\d+)\/(math|maths)/i, "/subjects/year-$2/maths")
+      .replace(/\/subjects\/(grade|class)-(\d+)\/([^/?#]+)/i, "/subjects/year-$2/$3")
       .replace(/\/subjects\/year-(\d+)\/math\b/i, "/subjects/year-$1/maths")
-      .replace(/\/subjects\/grade-(\d+)/i, "/subjects/year-$1")
-      .replace(/^\/grade-(\d+)/i, "/year-$1");
+      .replace(/\/subjects\/(grade|class)-(\d+)/i, "/subjects/year-$2")
+      .replace(/^\/(grade|class)-(\d+)/i, "/year-$2");
   }
 
   // Market-unique AU routes only exist at root
@@ -282,6 +297,7 @@ export function getRegionalHref(
     us: "/us",
     ca: "/ca",
     nz: "/nz",
+    in: "/in",
   };
   const basePath = basePathMap[region] ?? "";
 
@@ -306,14 +322,16 @@ export function getRegionalHref(
 }
 
 /**
- * Slug helpers for region-aware Grade / Year and Math / Maths slugs.
+ * Slug helpers for region-aware Grade / Year / Class and Math / Maths slugs.
  * - AU and NZ use "year-N" and "maths"
  * - CA and US use "grade-N" and "math"
+ * - IN uses "class-N" and "maths"
  */
 export function getYearSlug(year: number | string, regionOrPathname: RegionCode | string = "au"): string {
   const reg = getRegionFromPathname(regionOrPathname);
   const match = String(year).match(/\d+/);
   const num = match ? match[0] : year;
+  if (reg === "in") return `class-${num}`;
   return (reg === "ca" || reg === "us") ? `grade-${num}` : `year-${num}`;
 }
 
@@ -341,6 +359,9 @@ export function getYearHubHref(year: number | string, regionOrPathname: RegionCo
   const reg = getRegionFromPathname(regionOrPathname);
   const match = String(year).match(/\d+/);
   const num = match ? match[0] : year;
+  if (reg === "in") {
+    return `/subjects/class-${num}`;
+  }
   if (reg === "us" || reg === "ca") {
     return `/subjects/grade-${num}`;
   }

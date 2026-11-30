@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getPageAvailability, isPathMarketUnique, INDEX_YEAR_8_10, HREFLANG_MODE, type RegionCode } from "@/data/page-availability";
 import { getPageMetadataItem } from "@/data/page-metadata";
 
-export type Region = "au" | "us" | "ca" | "nz";
+export type Region = "au" | "us" | "ca" | "nz" | "in";
 
 const BASE_URL = "https://www.tutorexel.com";
 
@@ -11,6 +11,7 @@ export const REGION_LOCALE_MAP: Record<Region, string> = {
   au: "en-AU",
   ca: "en-CA",
   nz: "en-NZ",
+  in: "en-IN",
 };
 
 export const REGION_OG_LOCALE_MAP: Record<Region, string> = {
@@ -18,6 +19,7 @@ export const REGION_OG_LOCALE_MAP: Record<Region, string> = {
   au: "en_AU",
   ca: "en_CA",
   nz: "en_NZ",
+  in: "en_IN",
 };
 
 /**
@@ -38,8 +40,8 @@ export function normalizePath(rawPath: string): string {
     }
   }
 
-  // Remove regional prefixes if already present in path (/au, /us, /ca, /nz)
-  path = path.replace(/^\/(au|us|ca|nz)(\/|$)/i, "$2");
+  // Remove regional prefixes if already present in path (/au, /us, /ca, /nz, /in)
+  path = path.replace(/^\/(au|us|ca|nz|in)(\/|$)/i, "$2");
 
   // Normalize leading/trailing slashes
   if (path === "/" || path === "") {
@@ -91,12 +93,14 @@ export function getRegionalAlternates(
   const usUrl = isRoot ? `${BASE_URL}/us` : `${BASE_URL}/us${path}`;
   const caUrl = isRoot ? `${BASE_URL}/ca` : `${BASE_URL}/ca${path}`;
   const nzUrl = isRoot ? `${BASE_URL}/nz` : `${BASE_URL}/nz${path}`;
+  const inUrl = isRoot ? `${BASE_URL}/in` : `${BASE_URL}/in${path}`;
 
   const urlMap: Record<Region, string> = {
     au: auUrl,
     us: usUrl,
     ca: caUrl,
     nz: nzUrl,
+    in: inUrl,
   };
 
   const selfUrl = urlMap[region];
@@ -166,6 +170,15 @@ export const NOINDEX_ROBOTS = {
   follow: true,
 };
 
+export const NOINDEX_NOFOLLOW_ROBOTS = {
+  index: false,
+  follow: false,
+  googleBot: {
+    index: false,
+    follow: false,
+  },
+};
+
 export function buildMetadata({
   title,
   description,
@@ -215,7 +228,12 @@ export function buildMetadata({
   const isYear8to10Subject = /^\/subjects\/(year|grade)-(8|9|10)\/(maths|math|english|science)$/.test(normalized);
   const shouldNoindex = noindex || (!INDEX_YEAR_8_10 && isYear8to10Subject);
 
-  if (shouldNoindex) {
+  const isIndiaLive = process.env.NEXT_PUBLIC_IN_LIVE === "true";
+  const isIndiaTarget = region === "in" || path === "/in" || path.startsWith("/in/");
+
+  if (isIndiaTarget && !isIndiaLive) {
+    metadata.robots = NOINDEX_NOFOLLOW_ROBOTS;
+  } else if (shouldNoindex) {
     metadata.robots = NOINDEX_ROBOTS;
   } else {
     metadata.robots = INDEXABLE_ROBOTS;

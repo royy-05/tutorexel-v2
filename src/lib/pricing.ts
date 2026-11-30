@@ -29,6 +29,35 @@ export function computePricing(input: PricingInput, regionCode?: string): Pricin
   const pricingData = getRegionalPricing(region);
   const { offering, classType, subjects, activities } = input;
 
+  if (region === "in") {
+    if (offering === "premium-plan") {
+      return { total: 15120, period: "/month" };
+    }
+    if (offering === "live-online-coaching") {
+      if (!classType) return { total: null, period: "/month" };
+      const subjectCount = [subjects?.Mathematics, subjects?.English, subjects?.Science].filter(Boolean).length;
+      if (subjectCount === 0) return { total: null, period: "/month" };
+
+      if (classType === "one-to-one") {
+        // One-to-One is 1,500 INR per class, no monthly bundle
+        return { total: 1500, period: "/session" };
+      }
+
+      if (classType === "group") {
+        // Group: 1 subject = 5600 INR, 3 subjects = 15120 INR. No 2-subject option for India.
+        if (subjectCount === 1) {
+          return { total: 5600, period: "/month" };
+        }
+        if (subjectCount === 3) {
+          return { total: 15120, period: "/month" };
+        }
+        return { total: null, period: "/month" };
+      }
+      return { total: null, period: "/month" };
+    }
+    return { total: null, period: "" };
+  }
+
   if (offering === "live-online-coaching") {
     if (!classType) return { total: null, period: "/month" };
     const subjectCount = [subjects?.Mathematics, subjects?.English, subjects?.Science].filter(Boolean).length;

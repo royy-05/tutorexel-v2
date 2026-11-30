@@ -11,12 +11,14 @@ export type Country = {
   code: string; // ISO 3166-1 alpha-2, lowercase, used for flagcdn.com
   name: string;
   currency: string; // ISO 4217 currency code
+  symbol?: string;
 };
 
 export const COUNTRIES: Country[] = REGIONS.map((r) => ({
   code: r.code,
   name: r.label,
   currency: r.currency,
+  symbol: r.currencySymbol,
 }));
 
 export default function CountryTabs({
@@ -39,6 +41,7 @@ export default function CountryTabs({
         code: activeRegion.code,
         name: activeRegion.label,
         currency: activeRegion.currency,
+        symbol: activeRegion.currencySymbol,
       });
     }
   }, [activeRegion, onChange, selected.code]);

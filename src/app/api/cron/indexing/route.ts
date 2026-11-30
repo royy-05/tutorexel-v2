@@ -16,7 +16,17 @@ export async function GET(req: Request) {
     return Response.json({ error: "Unauthorised" }, { status: 401 });
   }
 
-  const items = await readSitemap();
+  let items = await readSitemap();
+  if (process.env.NEXT_PUBLIC_IN_LIVE !== "true") {
+    items = items.filter((item) => {
+      try {
+        const urlObj = new URL(item.url);
+        return urlObj.pathname !== "/in" && !urlObj.pathname.startsWith("/in/");
+      } catch {
+        return item.url !== "/in" && !item.url.startsWith("/in/");
+      }
+    });
+  }
   const summary = await submit(items);
   console.log("[indexing-cron]", JSON.stringify({ ...summary, google: { ...summary.google, failed: summary.google.failed.slice(0, 10) } }));
   return Response.json(summary);

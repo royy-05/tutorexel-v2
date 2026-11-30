@@ -17,7 +17,8 @@
   .footer__grid--us,
   .footer__grid--ca,
   .footer__grid--nz,
-  .footer__grid--au {
+  .footer__grid--au,
+  .footer__grid--in {
     grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr 1fr;
     gap: var(--spacing-8);
   }

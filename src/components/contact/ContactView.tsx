@@ -7,6 +7,7 @@ import RegionLink from "@/components/shared/RegionLink";
 import { pushUTMToGHL } from "@/utils/utm";
 import { trackContactSubmit } from "@/utils/analytics";
 import { getRegionConfig, COMPANY_ADDRESS, type RegionCode } from "@/data/regions";
+import { isValidIndianMobile } from "@/lib/form-validation";
 import { AU_CONTACT_COPY } from "@/data/copy/au-contact";
 import { US_CONTACT_COPY } from "@/data/copy/us-contact";
 import { CA_CONTACT_COPY } from "@/data/copy/ca-contact";
@@ -18,6 +19,7 @@ const phonePrefixes: Record<RegionCode, string> = {
   us: "+1 ",
   ca: "+1 ",
   nz: "+64 ",
+  in: "+91 ",
 };
 
 const hearAboutOptions = [
@@ -50,6 +52,7 @@ export default function ContactView({ region }: { region: RegionCode }) {
   const isUs = region === "us";
   const isCa = region === "ca";
   const isNz = region === "nz";
+  const isIn = region === "in";
   const regConfig = getRegionConfig(region);
 
   const yearLevels = isAu
@@ -96,6 +99,8 @@ export default function ContactView({ region }: { region: RegionCode }) {
     phone: isUs || isCa || isNz ? "" : (phonePrefixes[region] || "+61 "),
     childName: "",
     yearLevel: "",
+    board: isIn ? "CBSE" : "",
+    whatsappOptIn: false,
     interests: [] as string[],
     hearAbout: "",
     message: "",
@@ -118,6 +123,11 @@ export default function ContactView({ region }: { region: RegionCode }) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
+
+    if (isIn && !isValidIndianMobile(formData.phone)) {
+      alert("Please enter a valid 10-digit Indian mobile number (+91).");
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -496,6 +506,28 @@ export default function ContactView({ region }: { region: RegionCode }) {
                       </div>
                     </div>
 
+                    {isIn && (
+                      <div className="contact-form__field contact-form__field--full">
+                        <label className="contact-form__label">
+                          Curriculum Board *
+                        </label>
+                        <select
+                          required
+                          value={formData.board}
+                          onChange={(e) =>
+                            setFormData({ ...formData, board: e.target.value })
+                          }
+                          className="contact-form__select"
+                        >
+                          <option value="" disabled>
+                            Select Board
+                          </option>
+                          <option value="CBSE">CBSE</option>
+                          <option value="ICSE">ICSE</option>
+                        </select>
+                      </div>
+                    )}
+
                     <div className="contact-form__field contact-form__field--full">
                       <label className="contact-form__label">
                         {isAu
@@ -572,6 +604,22 @@ export default function ContactView({ region }: { region: RegionCode }) {
                         }
                       />
                     </div>
+
+                    {isIn && (
+                      <div className="contact-form__field contact-form__field--full" style={{ marginBottom: "16px" }}>
+                        <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", cursor: "pointer", color: "#4b5563" }}>
+                          <input
+                            type="checkbox"
+                            checked={formData.whatsappOptIn}
+                            onChange={(e) =>
+                              setFormData({ ...formData, whatsappOptIn: e.target.checked })
+                            }
+                            style={{ width: "16px", height: "16px", cursor: "pointer" }}
+                          />
+                          <span>Receive updates on WhatsApp</span>
+                        </label>
+                      </div>
+                    )}
 
                     <button type="submit" className="contact-form__submit" disabled={submitting}>
                       {submitting

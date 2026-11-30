@@ -9,6 +9,7 @@ import { AU_HOME_COPY } from '@/data/copy/au-home';
 import { CA_HOME_COPY } from '@/data/copy/ca-home';
 import { NZ_HOME_COPY } from '@/data/copy/nz-home';
 import { US_HOME_COPY } from '@/data/copy/us-home';
+import { IN_HOME_COPY } from '@/data/copy/in-home';
 import '@/app/subjects/subjects.css';
 
 interface YearLevelsProps {
@@ -23,6 +24,7 @@ export default function YearLevels({ region }: YearLevelsProps) {
   const isCa = currentRegion === 'ca';
   const isNz = currentRegion === 'nz';
   const isUs = currentRegion === 'us';
+  const isIn = currentRegion === 'in';
 
   const levelWord = config.yearLabel;
   const mathLabel = config.mathLabel;
