@@ -22,11 +22,12 @@ export default function InExamPrepDetailView({ data }: Props) {
   const faqSchema = createFaqSchema(data.faqs);
 
   return (
-    <div className="xp xp-naplan">
+    <>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
 
-      {/* Hero Section */}
+      <div className="xp xp-naplan">
+        {/* Hero Section */}
       <section className="xd-hero">
         <svg
           aria-hidden="true"
@@ -216,11 +217,13 @@ export default function InExamPrepDetailView({ data }: Props) {
           </ul>
         </div>
       </section>
+      </div>
 
-      {/* INR Pricing Section */}
+      {/* INR Pricing Section (outside .xp-naplan so Pricing.css styles stay isolated) */}
       <Pricing region="in" />
 
-      {/* FAQs Section */}
+      <div className="xp xp-naplan">
+        {/* FAQs Section */}
       <section aria-labelledby="faqH" className="sec">
         <div className="wrap faq-wrap">
           <div>
@@ -252,6 +255,8 @@ export default function InExamPrepDetailView({ data }: Props) {
               <img
                 alt={`Student preparing for ${data.title} online with TutorExel`}
                 src="/images/cta/lady_image.webp"
+                width={600}
+                height={500}
                 loading="lazy"
               />
             </div>
@@ -274,6 +279,7 @@ export default function InExamPrepDetailView({ data }: Props) {
       </section>
 
       <ExamPrepInteractions />
-    </div>
+      </div>
+    </>
   );
 }

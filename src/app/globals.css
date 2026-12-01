@@ -210,9 +210,9 @@ p {
 }
 
 .section-header__label-icon {
+  width: 20px;
+  height: 20px;
   max-width: 25px;
-  width: 100%;
-  height: auto;
   flex-shrink: 0;
 }
 
