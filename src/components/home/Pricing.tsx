@@ -13,7 +13,7 @@ import { NZ_HOME_COPY } from '@/data/copy/nz-home';
 import { US_HOME_COPY } from '@/data/copy/us-home';
 import { IN_HOME_COPY } from '@/data/copy/in-home';
 import { PRICING_DATA } from '@/data/pricing';
-import { COUNTRIES, type Country } from '@/components/shared/CountryTabs';
+import { getCountries, type Country } from '@/components/shared/CountryTabs';
 import './Pricing.css';
 
 interface PricingProps {
@@ -128,11 +128,12 @@ export default function Pricing({ region }: PricingProps = {}) {
   const isNz = currentRegion === 'nz';
   const isUs = currentRegion === 'us';
   const isIn = currentRegion === 'in';
-  const initialCountry = COUNTRIES.find((c) => c.code === currentRegion) || COUNTRIES[0];
+  const regionCountries = getCountries(currentRegion);
+  const initialCountry = regionCountries.find((c) => c.code === currentRegion) || regionCountries[0];
   const [selectedCountry, setSelectedCountry] = useState<Country>(initialCountry);
 
   useEffect(() => {
-    const current = COUNTRIES.find((c) => c.code === currentRegion) || COUNTRIES[0];
+    const current = regionCountries.find((c) => c.code === currentRegion) || regionCountries[0];
     setSelectedCountry(current);
   }, [currentRegion]);
 

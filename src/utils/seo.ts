@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getPageAvailability, isPathMarketUnique, INDEX_YEAR_8_10, HREFLANG_MODE, type RegionCode } from "@/data/page-availability";
 import { getPageMetadataItem } from "@/data/page-metadata";
+import { isIndiaLive, isRegionPublic } from "@/data/regions";
 
 export type Region = "au" | "us" | "ca" | "nz" | "in";
 
@@ -115,9 +116,12 @@ export function getRegionalAlternates(
     };
   }
 
-  const availableRegions = (customAvailableRegions && customAvailableRegions.length > 0)
+  const rawAvailableRegions = (customAvailableRegions && customAvailableRegions.length > 0)
     ? customAvailableRegions
     : (getPageAvailability(path) as Region[]);
+  const availableRegions = rawAvailableRegions.filter(
+    (r) => isRegionPublic(r) || r === region
+  );
 
   const isUnique = isPathMarketUnique(path) || availableRegions.length <= 1;
 
@@ -232,10 +236,10 @@ export function buildMetadata({
   const isYear8to10Subject = /^\/subjects\/(year|grade)-(8|9|10)\/(maths|math|english|science)$/.test(normalized);
   const shouldNoindex = noindex || (!INDEX_YEAR_8_10 && isYear8to10Subject);
 
-  const isIndiaLive = process.env.NEXT_PUBLIC_IN_LIVE === "true";
+  const indiaLive = isIndiaLive();
   const isIndiaTarget = region === "in" || path === "/in" || path.startsWith("/in/");
 
-  if (isIndiaTarget && !isIndiaLive) {
+  if (isIndiaTarget && !indiaLive) {
     metadata.robots = NOINDEX_NOFOLLOW_ROBOTS;
   } else if (shouldNoindex) {
     metadata.robots = NOINDEX_ROBOTS;

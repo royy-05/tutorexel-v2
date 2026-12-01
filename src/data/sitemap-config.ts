@@ -1,4 +1,5 @@
 import { PAGE_AVAILABILITY, INDEX_YEAR_8_10, type RegionCode } from "@/data/page-availability";
+import { isRegionPublic } from "@/data/regions";
 import { REGION_LOCALE_MAP, type Region } from "@/utils/seo";
 import { getAllSlugsForSitemap } from "@/lib/blog-data";
 import { safeRedisGet } from "@/lib/admin-redis";
@@ -81,7 +82,7 @@ export function getRegionalUrl(path: string, region: RegionCode): string {
 }
 
 export async function getRegionSitemapUrls(region: RegionCode): Promise<SitemapUrlEntry[]> {
-  if (region === "in" && process.env.NEXT_PUBLIC_IN_LIVE !== "true") {
+  if (!isRegionPublic(region)) {
     return [];
   }
 
@@ -118,17 +119,18 @@ export async function getRegionSitemapUrls(region: RegionCode): Promise<SitemapU
       continue;
     }
 
-    const isUnique = entry.regions.length <= 1 || Boolean(entry.isMarketUnique);
+    const publicRegions = entry.regions.filter((r) => isRegionPublic(r));
+    const isUnique = publicRegions.length <= 1 || Boolean(entry.isMarketUnique);
     const clusterLanguages: Record<string, string> = {};
     if (isUnique) {
       const locale = REGION_LOCALE_MAP[region as Region];
       clusterLanguages[locale] = pageUrl;
     } else {
-      for (const reg of entry.regions) {
+      for (const reg of publicRegions) {
         const locale = REGION_LOCALE_MAP[reg as Region];
         clusterLanguages[locale] = getRegionalUrl(entry.path, reg);
       }
-      const defaultRegion = entry.regions.includes("au") ? "au" : entry.regions[0] || "au";
+      const defaultRegion = publicRegions.includes("au") ? "au" : publicRegions[0] || "au";
       clusterLanguages["x-default"] = getRegionalUrl(entry.path, defaultRegion);
     }
 

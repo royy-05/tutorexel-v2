@@ -935,6 +935,24 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
 
 export const REGIONS: RegionConfig[] = Object.values(REGIONS_CONFIG);
 
+export function isIndiaLive(): boolean {
+  return process.env.NEXT_PUBLIC_IN_LIVE === "true";
+}
+
+export function isRegionPublic(region: RegionCode | string): boolean {
+  const code = region.toLowerCase();
+  if (code === "in") return isIndiaLive();
+  return code === "au" || code === "us" || code === "ca" || code === "nz";
+}
+
+export function getPublicRegions(currentRegion?: RegionCode | string): RegionConfig[] {
+  return REGIONS.filter(
+    (r) =>
+      isRegionPublic(r.code) ||
+      (Boolean(currentRegion) && r.code.toLowerCase() === currentRegion!.toLowerCase())
+  );
+}
+
 export function getRegionConfig(regionCode: string = "au"): RegionConfig {
   const code = (regionCode.toLowerCase() as RegionCode);
   return REGIONS_CONFIG[code] || REGIONS_CONFIG.au;

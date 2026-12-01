@@ -1,11 +1,20 @@
 import { safeRedisGet } from "@/lib/admin-redis";
 import { DEFAULT_ROBOTS_TXT } from "@/lib/seo-defaults";
+import { isRegionPublic } from "@/data/regions";
 
 export const dynamic = "force-dynamic";
 
 function sanitizeRobotsTxt(text: string): string {
   const lines = text.split(/\r?\n/);
-  const filtered = lines.filter((l) => !/^Disallow:\s*\/_next\/?\s*$/i.test(l.trim()));
+  const hideIndia = !isRegionPublic("in");
+  const filtered = lines.filter((l) => {
+    const trimmed = l.trim();
+    if (/^Disallow:\s*\/_next\/?\s*$/i.test(trimmed)) return false;
+    if (hideIndia && /sitemap-in\.xml|^Disallow:\s*\/in(?:\/|$)|^Allow:\s*\/in(?:\/|$)/i.test(trimmed)) {
+      return false;
+    }
+    return true;
+  });
   const output: string[] = [];
 
   for (let i = 0; i < filtered.length; i++) {

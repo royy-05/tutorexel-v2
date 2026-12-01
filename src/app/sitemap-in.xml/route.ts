@@ -3,11 +3,12 @@ import {
   getRegionSitemapUrls,
   renderUrlSetXml,
 } from "@/data/sitemap-config";
+import { isRegionPublic } from "@/data/regions";
 
 export const revalidate = 300;
 
 export async function GET() {
-  if (process.env.NEXT_PUBLIC_IN_LIVE !== "true") {
+  if (!isRegionPublic("in")) {
     const emptyXml = renderUrlSetXml([]);
     return new Response(emptyXml, {
       status: 200,

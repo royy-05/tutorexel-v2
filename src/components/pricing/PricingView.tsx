@@ -7,7 +7,7 @@ import RegionLink from "@/components/shared/RegionLink";
 import CTA from "@/components/home/CTA";
 import JsonLd from "@/components/seo/JsonLd";
 import { createFaqSchema } from "@/utils/schema";
-import CountryTabs, { COUNTRIES, type Country } from "@/components/shared/CountryTabs";
+import CountryTabs, { getCountries, type Country } from "@/components/shared/CountryTabs";
 import { REGIONS_CONFIG, type RegionCode } from "@/data/regions";
 import { PRICING_DATA, getRegionalPricing, US_PRICING_DATA, AU_PRICING_DATA, NZ_PRICING_DATA, CA_PRICING_DATA, IN_PRICING_DATA } from "@/data/pricing";
 import { AU_PRICING_COPY } from "@/data/copy/au-pricing";
@@ -380,12 +380,13 @@ function PricingContent({ region }: { region: RegionCode }) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number>(0);
   const [selectedOffering, setSelectedOffering] = useState<string | null>(null);
 
-  const initialCountry = COUNTRIES.find((c) => c.code === region) || COUNTRIES[0];
+  const regionCountries = getCountries(region);
+  const initialCountry = regionCountries.find((c) => c.code === region) || regionCountries[0];
   const [selectedCountry, setSelectedCountry] = useState<Country>(initialCountry);
   const subOptionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const matched = COUNTRIES.find((c) => c.code === region);
+    const matched = regionCountries.find((c) => c.code === region);
     if (matched) {
       setSelectedCountry(matched);
     }
@@ -494,7 +495,7 @@ function PricingContent({ region }: { region: RegionCode }) {
   };
 
   const handleCurrencyParam = (currencyParam: string) => {
-    const matchedCountry = COUNTRIES.find((c) => c.currency === currencyParam);
+    const matchedCountry = regionCountries.find((c) => c.currency === currencyParam);
     if (matchedCountry) {
       setSelectedCountry(matchedCountry);
     }

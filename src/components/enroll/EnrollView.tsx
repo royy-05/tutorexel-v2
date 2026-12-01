@@ -9,7 +9,7 @@ import { trackEnrollment } from "@/utils/analytics";
 import { pushUTMToGHL } from "@/utils/utm";
 import { computePricing, type ClassType, type Offering } from "@/lib/pricing";
 import { isValidIndianMobile } from "@/lib/form-validation";
-import { COUNTRIES, type Country } from "@/components/shared/CountryTabs";
+import { COUNTRIES, getCountries, type Country } from "@/components/shared/CountryTabs";
 import "@/app/enroll/enroll.css";
 
 interface AppliedCoupon {
@@ -130,13 +130,15 @@ function EnrollForm({ region }: { region?: RegionCode }) {
   const [submitError, setSubmitError] = useState("");
 
   // Country / currency selection defaults to current region
+  const regionCountries = getCountries(currentRegion);
   const initialCountry =
-    COUNTRIES.find((c) => c.code.toLowerCase() === currentRegion.toLowerCase()) ||
+    regionCountries.find((c) => c.code.toLowerCase() === currentRegion.toLowerCase()) ||
+    regionCountries[0] ||
     COUNTRIES[0];
   const [selectedCountry, setSelectedCountry] = useState<Country>(initialCountry);
 
   const handleCountryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    const country = COUNTRIES.find((c) => c.code === e.target.value);
+    const country = regionCountries.find((c) => c.code === e.target.value);
     if (country) setSelectedCountry(country);
   };
 
@@ -179,7 +181,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
       coupon: string;
     }) => {
       if (params.currency) {
-        const country = COUNTRIES.find((c) => c.currency === params.currency);
+        const country = regionCountries.find((c) => c.currency === params.currency);
         if (country) setSelectedCountry(country);
       }
       if (params.coupon) {
@@ -707,7 +709,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                         onChange={handleCountryChange}
                         className="enroll-form__select"
                       >
-                        {COUNTRIES.map((country) => (
+                        {regionCountries.map((country) => (
                           <option key={country.code} value={country.code}>
                             {country.name} ({country.currency})
                           </option>

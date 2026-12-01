@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { REGIONS } from "@/data/regions";
+import { getPublicRegions } from "@/data/regions";
 import {
   getCurrentRegion,
   getEquivalentRegionalUrl,
@@ -155,12 +155,6 @@ const FLAG_BY_CODE: Record<string, React.ReactNode> = {
   in: <FlagIN />,
 };
 
-const COUNTRIES: CountryConfig[] = REGIONS.map((r) => ({
-  code: r.code as RegionCode,
-  name: r.label,
-  flag: FLAG_BY_CODE[r.code] || <FlagAU />,
-}));
-
 /**
  * Derives the target URL for a region given the current pathname.
  * Returns the equivalent page in the target region if it exists, else that region's home.
@@ -207,15 +201,20 @@ export default function CountrySwitcher() {
   }
 
   const currentRegion = getCurrentRegion(pathname);
+  const countries: CountryConfig[] = getPublicRegions(currentRegion).map((r) => ({
+    code: r.code as RegionCode,
+    name: r.label,
+    flag: FLAG_BY_CODE[r.code] || <FlagAU />,
+  }));
   const activeCountry =
-    COUNTRIES.find((c) => c.code.toLowerCase() === currentRegion.toLowerCase()) || COUNTRIES[0];
+    countries.find((c) => c.code.toLowerCase() === currentRegion.toLowerCase()) || countries[0];
 
   return (
     <div className="country-switcher" ref={containerRef}>
       {/* Expanded Dropdown Options */}
       {isOpen && (
         <div className="country-switcher__dropdown" role="listbox" aria-label="Select Country">
-          {COUNTRIES.map((country) => {
+          {countries.map((country) => {
             const isActive = country.code.toLowerCase() === currentRegion.toLowerCase();
             const targetHref = getRegionalUrl(pathname, country.code);
 

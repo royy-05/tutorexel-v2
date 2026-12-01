@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { REGIONS } from "@/data/regions";
+import { getPublicRegions, REGIONS } from "@/data/regions";
 import { getCurrentRegion } from "@/utils/regionalLinks";
 import "./CountryTabs.css";
 
@@ -14,12 +14,16 @@ export type Country = {
   symbol?: string;
 };
 
-export const COUNTRIES: Country[] = REGIONS.map((r) => ({
-  code: r.code,
-  name: r.label,
-  currency: r.currency,
-  symbol: r.currencySymbol,
-}));
+export function getCountries(currentRegion?: string): Country[] {
+  return getPublicRegions(currentRegion).map((r) => ({
+    code: r.code,
+    name: r.label,
+    currency: r.currency,
+    symbol: r.currencySymbol,
+  }));
+}
+
+export const COUNTRIES: Country[] = getCountries();
 
 export default function CountryTabs({
   selected,

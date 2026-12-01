@@ -6,17 +6,17 @@ import {
   renderSitemapIndexXml,
   type SitemapIndexEntry,
 } from "@/data/sitemap-config";
+import { isRegionPublic } from "@/data/regions";
 
 export const revalidate = 300;
 
 export async function GET() {
-  const isIndiaLive = process.env.NEXT_PUBLIC_IN_LIVE === "true";
   const regions: Array<{ code: "au" | "us" | "ca" | "nz" | "in"; path: string }> = [
     { code: "au", path: "/sitemap-au.xml" },
     { code: "us", path: "/sitemap-us.xml" },
     { code: "ca", path: "/sitemap-ca.xml" },
     { code: "nz", path: "/sitemap-nz.xml" },
-    ...(isIndiaLive ? [{ code: "in" as const, path: "/sitemap-in.xml" }] : []),
+    ...(isRegionPublic("in") ? [{ code: "in" as const, path: "/sitemap-in.xml" }] : []),
   ];
 
   const sitemaps: SitemapIndexEntry[] = [];
