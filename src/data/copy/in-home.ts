@@ -202,13 +202,13 @@ export const IN_HOME_COPY = {
         ctaHref: "/free-trial",
         features: [
           "Small-group instruction (4 to 6 students)",
-          "8 live classes per month (2 per week)",
+          "8 live classes per month (1 subject)",
           "60-minute interactive sessions",
           "CBSE & ICSE curriculum aligned",
           "Diagnostic assessment & learning gap report",
           "Regular progress tests & reports",
           "Live doubt solving during class",
-          "Weekly practice worksheets",
+          "Guided chapter practice & revision",
         ],
       },
       {
@@ -230,7 +230,7 @@ export const IN_HOME_COPY = {
           "CBSE & ICSE curriculum aligned",
           "Customised pacing & individual attention",
           "Comprehensive progress tracking",
-          "Live doubt clearing & homework help",
+          "Live doubt solving during class",
         ],
       },
       {
@@ -270,11 +270,11 @@ export const IN_HOME_COPY = {
       },
       {
         question: "Are your teachers experienced with CBSE and ICSE boards?",
-        answer: "Yes. Our teachers have subject degrees and classroom teaching experience. They understand the nuances between NCERT/CBSE textbooks and ICSE curricula, helping students build strong concept clarity.",
+        answer: "Yes. Our teachers have subject expertise and teach separate pathways tailored to CBSE and ICSE curricula, helping students build strong concept clarity.",
       },
       {
-        question: "What if my child misses a scheduled class?",
-        answer: "Make-up sessions are arranged when informed in advance. We coordinate an alternative slot in IST to ensure your child stays on track with their syllabus.",
+        question: "Which classes and subjects do you cover?",
+        answer: "We cover Classes 2 to 10 in Maths, English and Science, including Science/EVS in Classes 2 to 5, aligned with CBSE and ICSE.",
       },
       {
         question: "How many students are in each group class?",

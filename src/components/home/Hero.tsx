@@ -499,24 +499,20 @@ export default function Hero({ region }: HeroProps = {}) {
           <div className="hero__cards-inner">
             {isIn ? (
               <>
-                <h1 className="hero__title">
-                  {IN_HOME_COPY.hero.titlePrefix}
-                  <span className="hero__title-gradient">{IN_HOME_COPY.hero.titleHighlight}</span>
-                  <span className="hero__title-star">
-                    <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={24} height={24} />
-                  </span>
-                </h1>
-                <p className="hero__description">
-                  {IN_HOME_COPY.hero.subtext}
-                </p>
-                <div className="hero__cta">
-                  <RegionLink href={IN_HOME_COPY.hero.primaryCtaHref} region="in" className="hero__btn-primary">
-                    {IN_HOME_COPY.hero.primaryCta}
-                  </RegionLink>
-                  <RegionLink href={IN_HOME_COPY.hero.secondaryCtaHref} region="in" className="hero__btn-secondary">
-                    {IN_HOME_COPY.hero.secondaryCta}
-                  </RegionLink>
-                </div>
+                {IN_HOME_COPY.hero.serviceCards.map((card) => (
+                  <div key={card.id} className={`hero-card ${card.variantClass}`}>
+                    <div className={`hero-card__icon ${card.iconClass}`}>
+                      <Image src={card.iconSrc} alt="" aria-hidden="true" width={card.iconWidth} height={card.iconHeight} />
+                    </div>
+                    <div className="hero-card__content">
+                      <h3 className="hero-card__title">{card.title}</h3>
+                      <p className="hero-card__subtitle">{card.subtitle}</p>
+                      <RegionLink href={card.href} region="in" className="hero-card__link" aria-label={card.ariaLabel}>
+                        {card.linkText}
+                      </RegionLink>
+                    </div>
+                  </div>
+                ))}
               </>
             ) : isUs ? (
               <>
