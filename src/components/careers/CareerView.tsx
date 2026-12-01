@@ -110,8 +110,9 @@ export interface CareerViewProps {
 
 export default function CareerView({ region = "au" }: CareerViewProps) {
   const isYearRegion = region === "au" || region === "nz";
-  const yearsOrGrades = isYearRegion ? "Years" : "Grades";
-  const yearOrGrade = isYearRegion ? "Year" : "Grade";
+  const isClassRegion = region === "in";
+  const yearsOrGrades = isClassRegion ? "Classes" : isYearRegion ? "Years" : "Grades";
+  const yearOrGrade = isClassRegion ? "Class" : isYearRegion ? "Year" : "Grade";
 
   const openings = [
     {
@@ -152,7 +153,9 @@ export default function CareerView({ region = "au" }: CareerViewProps) {
   ];
 
   const whatYouDo = [
-    "Run engaging online lessons on Zoom, either one-to-one or in small groups of up to 3 students",
+    region === "in"
+      ? "Run engaging online lessons on Zoom, either one-to-one or in small groups of 4 to 6 students"
+      : "Run engaging online lessons on Zoom, either one-to-one or in small groups of up to 3 students",
     `Teach from TutorExel's structured curriculum and lesson plans for your assigned ${yearOrGrade} and subject`,
     "Set and mark weekly worksheets that reinforce what was covered in each lesson",
     "Give constructive feedback and record student progress on our online platform",

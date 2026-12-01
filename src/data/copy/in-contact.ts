@@ -69,7 +69,7 @@ export const IN_CONTACT_COPY = {
       "We schedule a free diagnostic assessment aligned to CBSE or ICSE to evaluate your child's level.",
       "Your child attends a live interactive free trial class.",
       "You receive a detailed diagnostic report and a personalised learning plan.",
-      "Happy with the trial? Choose a monthly or pay-per-class plan. No pressure, no lock-in.",
+      "Happy with the trial? Choose a monthly Group or One-to-One Class plan when you are ready.",
     ],
   },
 };

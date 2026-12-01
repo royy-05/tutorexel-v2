@@ -172,58 +172,43 @@ export default function Pricing({ region }: PricingProps = {}) {
                 </div>
 
                 <div className="pricing-card__price-wrapper">
-                  <div className="pricing-card__price">
-                    <span className="pricing-card__currency">{plan.currency}</span>
-                    <span className="pricing-card__amount">{plan.amount}</span>
-                  </div>
                   {plan.originalAmount && (
                     <div className="pricing-card__original-price">
-                      <span className="pricing-card__original-amount">
+                      <span className="original-price">
                         {plan.currency}{plan.originalAmount}
                       </span>
                       {plan.discountBadge && (
-                        <span className="pricing-card__discount-badge">
+                        <span className="discount-badge">
                           {plan.discountBadge}
                         </span>
                       )}
                     </div>
                   )}
-                  <span className="pricing-card__period">{plan.period}</span>
+                  <div className="pricing-card__price">
+                    <span className="currency">{plan.currency}</span>
+                    <span className="amount">{plan.amount}</span>
+                    <span className="period">&nbsp;{plan.period}</span>
+                  </div>
                 </div>
 
-                <ul className="pricing-card__features">
-                  {plan.features.map((feature, i) => (
-                    <li key={i} className="pricing-card__feature">
-                      <svg
-                        className="pricing-card__feature-icon"
-                        width="20"
-                        height="20"
-                        viewBox="0 0 20 20"
-                        fill="none"
-                      >
-                        <circle cx="10" cy="10" r="10" fill="#E56031" />
-                        <path
-                          d="M6 10L9 13L14 7"
-                          stroke="white"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span>{feature}</span>
-                    </li>
+                <div className="pricing-card__features">
+                  {plan.features.map((feature) => (
+                    <div key={feature} className="pricing-card__feature">
+                      <span className="feature-check">
+                        <CheckIcon />
+                      </span>
+                      {feature}
+                    </div>
                   ))}
-                </ul>
-
-                <div className="pricing-card__cta">
-                  <RegionLink
-                    href={plan.ctaHref}
-                    region="in"
-                    className="pricing-card__btn btn btn-primary"
-                  >
-                    {plan.ctaText}
-                  </RegionLink>
                 </div>
+
+                <RegionLink
+                  href={plan.ctaHref}
+                  region="in"
+                  className="pricing-card__button"
+                >
+                  {plan.ctaText}
+                </RegionLink>
               </div>
             ))}
           </div>

@@ -75,7 +75,6 @@ export function organizationJsonLd(region: Region = "au") {
     ...(!isIn && {
       address: {
         "@type": "PostalAddress",
-        streetAddress: "17 Statham View",
         addressLocality: "Cranbourne West",
         addressRegion: "VIC",
         postalCode: "3977",

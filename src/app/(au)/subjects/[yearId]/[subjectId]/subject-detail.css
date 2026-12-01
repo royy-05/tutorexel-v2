@@ -236,6 +236,10 @@ object-fit: cover;
 }
 
 .detail-curriculum__toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   padding: 14px 40px;
   font-size: 18px;
   font-weight: 600;
@@ -508,6 +512,7 @@ object-fit: cover;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
   padding: 14px 32px;
   background: var(--color-primary);
   color: #ffffff;

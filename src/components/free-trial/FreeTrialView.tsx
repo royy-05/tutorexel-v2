@@ -13,8 +13,9 @@ import { type RegionCode } from "@/data/regions";
 import "@/app/free-trial/free-trial.css";
 
 export default function FreeTrialView({ region }: { region: RegionCode }) {
+  const isIn = region === "in";
   const isGrade = region === "us" || region === "ca";
-  const levelLabel = isGrade ? "grade level" : "year level";
+  const levelLabel = isIn ? "class level" : isGrade ? "grade level" : "year level";
 
   const trialPhases = [
     {
@@ -36,18 +37,26 @@ export default function FreeTrialView({ region }: { region: RegionCode }) {
       icon: MessageSquare,
       title: "Feedback and Plan",
       time: "10 min",
-      description:
-        "The tutor shares what they noticed: strengths, gaps and a suggested plan. You are under no obligation to continue.",
+      description: isIn
+        ? "The tutor shares strengths, learning gaps and suggested focus areas aligned to CBSE or ICSE."
+        : "The tutor shares what they noticed: strengths, gaps and a suggested plan. You are under no obligation to continue.",
       highlight: false,
     },
   ];
 
-  const noRiskPromises = [
-    "We never ask for payment details",
-    "You are never obliged to continue",
-    "No pushy sales calls, ever",
-    "Your child's feedback and plan are yours to keep, free",
-  ];
+  const noRiskPromises = isIn
+    ? [
+        "Meet a TutorExel teacher in a live 60-minute session",
+        "Experience CBSE or ICSE concepts matched to your child's class",
+        "Receive feedback on current strengths and areas to build on",
+        "Scheduled in Indian Standard Time around school hours",
+      ]
+    : [
+        "We never ask for payment details",
+        "You are never obliged to continue",
+        "No pushy sales calls, ever",
+        "Your child's feedback and plan are yours to keep, free",
+      ];
 
   return (
     <>
@@ -84,9 +93,9 @@ export default function FreeTrialView({ region }: { region: RegionCode }) {
               Try TutorExel Free for One Full Hour
             </h1>
             <p className="trial-hero__subtitle">
-              Book a free 1-hour trial. Your child joins a real lesson with a
-              qualified tutor, and you get an honest view of where they are at.
-              No risk, no pressure.
+              {isIn
+                ? "Book a free 60-minute live online trial class. Your child joins a real CBSE or ICSE session with a teacher matched to their class."
+                : "Book a free 1-hour trial. Your child joins a real lesson with a qualified tutor, and you get an honest view of where they are at. No risk, no pressure."}
             </p>
           </div>
 
@@ -154,10 +163,12 @@ export default function FreeTrialView({ region }: { region: RegionCode }) {
 
             <div>
               <h2 className="trial-norisk__title">
-                Zero Risk. Here&apos;s Our Promise.
+                {isIn ? "What to Expect From Your Trial" : "Zero Risk. Here's Our Promise."}
               </h2>
               <p className="trial-norisk__subtitle">
-                We are confident in our tutoring, so there are no tricks and no pressure to sign up.
+                {isIn
+                  ? "Experience live online teaching across Maths, English and Science before selecting a Group or One-to-One plan."
+                  : "We are confident in our tutoring, so there are no tricks and no pressure to sign up."}
               </p>
               <ul className="trial-norisk__list">
                 {noRiskPromises.map((promise, i) => (
@@ -180,7 +191,9 @@ export default function FreeTrialView({ region }: { region: RegionCode }) {
           <div className="trial-cta__content">
             <h2 className="trial-cta__title">Your Child&apos;s First Lesson Is on Us</h2>
             <p className="trial-cta__subtitle">
-              Booking takes about 30 seconds. Pick a time and see what great tutoring feels like.
+              {isIn
+                ? "Pick a convenient IST time slot and book a live trial session for your child."
+                : "Booking takes about 30 seconds. Pick a time and see what great tutoring feels like."}
             </p>
             <a href="#book-trial" className="trial-cta__button">
               Book My Free Trial Lesson

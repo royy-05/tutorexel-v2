@@ -2259,9 +2259,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 6 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 6 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 6 Science",
+            text: "Explore syllabus units and expert tutoring for Class 6 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-6/science",
           },
           {
@@ -2425,9 +2425,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 6 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 6 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 6 Science",
+            text: "Explore syllabus units and expert tutoring for Class 6 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-6/science",
           },
           {
@@ -2449,28 +2449,28 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       classNum: 6,
       classId: "class-6",
       subjectId: "science",
-      subjectLabel: "Science/EVS",
+      subjectLabel: "Science",
       meta: {
         title: "Class 6 Science EVS Tuition India | CBSE & ICSE",
-        description: "Live online Class 6 Science/EVS tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
+        description: "Live online Class 6 Science tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
         canonical: "https://www.tutorexel.com/in/subjects/class-6/science",
       },
       hero: {
-        h1: "Class 6 Science/EVS Online Tuition",
-        subheading: "Live interactive 1-on-1 and small group classes for Class 6 Science/EVS aligned with CBSE and ICSE syllabus.",
+        h1: "Class 6 Science Online Tuition",
+        subheading: "Live interactive 1-on-1 and small group classes for Class 6 Science aligned with CBSE and ICSE syllabus.",
         primaryBtn: "Book Free Trial",
         secondaryBtn: "View Learning Units",
       },
       intro: {
-        text: "Our Class 6 Science/EVS programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
+        text: "Our Class 6 Science programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
         keyTopics: "Living organisms, materials, motion, measurement, magnets and electricity.",
         parentTip: "Encourage consistent weekly application of core concepts and celebrate incremental progress to build academic enthusiasm.",
       },
       outcomes: {
         eyebrow: "Learning Outcomes",
-        h2: "What Your Child Learns in Class 6 Science/EVS",
+        h2: "What Your Child Learns in Class 6 Science",
         items: [
-          "Gains thorough conceptual understanding of every core topic in Class 6 Science/EVS",
+          "Gains thorough conceptual understanding of every core topic in Class 6 Science",
           "Solves complex problems independently using structured step-by-step methodologies",
           "Builds exam readiness with regular chapter tests and personalised teacher feedback",
           "Develops analytical thinking and intellectual curiosity across all learning units",
@@ -2478,7 +2478,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       },
       curriculum: {
         eyebrow: "Subject Curriculum",
-        h2: "Class 6 Science/EVS Learning Units",
+        h2: "Class 6 Science Learning Units",
         // needs teacher verification against current NCERT and CISCE syllabus
         cbse: {
           verified: false,
@@ -2555,7 +2555,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         },
       },
       lockedBox: {
-        h2: "Access All Class 6 Science/EVS Resources",
+        h2: "Access All Class 6 Science Resources",
         text: "Get chapter-wise revision notes, high-yield practice worksheets, doubt-clearing sessions and mock assessments.",
         buttonText: "Book Your Free Trial",
       },
@@ -2616,7 +2616,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         ],
       },
       finalCta: {
-        h2: "Excel in Class 6 Science/EVS with TutorExel",
+        h2: "Excel in Class 6 Science with TutorExel",
         text: "Book your free trial lesson and see how our tailored CBSE and ICSE tutoring transforms your child's confidence.",
         buttonText: "Book Free Trial",
       },
@@ -2779,9 +2779,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 7 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 7 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 7 Science",
+            text: "Explore syllabus units and expert tutoring for Class 7 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-7/science",
           },
           {
@@ -2945,9 +2945,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 7 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 7 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 7 Science",
+            text: "Explore syllabus units and expert tutoring for Class 7 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-7/science",
           },
           {
@@ -2969,28 +2969,28 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       classNum: 7,
       classId: "class-7",
       subjectId: "science",
-      subjectLabel: "Science/EVS",
+      subjectLabel: "Science",
       meta: {
         title: "Class 7 Science EVS Tuition India | CBSE & ICSE",
-        description: "Live online Class 7 Science/EVS tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
+        description: "Live online Class 7 Science tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
         canonical: "https://www.tutorexel.com/in/subjects/class-7/science",
       },
       hero: {
-        h1: "Class 7 Science/EVS Online Tuition",
-        subheading: "Live interactive 1-on-1 and small group classes for Class 7 Science/EVS aligned with CBSE and ICSE syllabus.",
+        h1: "Class 7 Science Online Tuition",
+        subheading: "Live interactive 1-on-1 and small group classes for Class 7 Science aligned with CBSE and ICSE syllabus.",
         primaryBtn: "Book Free Trial",
         secondaryBtn: "View Learning Units",
       },
       intro: {
-        text: "Our Class 7 Science/EVS programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
+        text: "Our Class 7 Science programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
         keyTopics: "Nutrition in plants and animals, heat transfer, physical and chemical changes, motion and electricity.",
         parentTip: "Encourage consistent weekly application of core concepts and celebrate incremental progress to build academic enthusiasm.",
       },
       outcomes: {
         eyebrow: "Learning Outcomes",
-        h2: "What Your Child Learns in Class 7 Science/EVS",
+        h2: "What Your Child Learns in Class 7 Science",
         items: [
-          "Gains thorough conceptual understanding of every core topic in Class 7 Science/EVS",
+          "Gains thorough conceptual understanding of every core topic in Class 7 Science",
           "Solves complex problems independently using structured step-by-step methodologies",
           "Builds exam readiness with regular chapter tests and personalised teacher feedback",
           "Develops analytical thinking and intellectual curiosity across all learning units",
@@ -2998,7 +2998,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       },
       curriculum: {
         eyebrow: "Subject Curriculum",
-        h2: "Class 7 Science/EVS Learning Units",
+        h2: "Class 7 Science Learning Units",
         // needs teacher verification against current NCERT and CISCE syllabus
         cbse: {
           verified: false,
@@ -3075,7 +3075,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         },
       },
       lockedBox: {
-        h2: "Access All Class 7 Science/EVS Resources",
+        h2: "Access All Class 7 Science Resources",
         text: "Get chapter-wise revision notes, high-yield practice worksheets, doubt-clearing sessions and mock assessments.",
         buttonText: "Book Your Free Trial",
       },
@@ -3136,7 +3136,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         ],
       },
       finalCta: {
-        h2: "Excel in Class 7 Science/EVS with TutorExel",
+        h2: "Excel in Class 7 Science with TutorExel",
         text: "Book your free trial lesson and see how our tailored CBSE and ICSE tutoring transforms your child's confidence.",
         buttonText: "Book Free Trial",
       },
@@ -3299,9 +3299,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 8 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 8 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 8 Science",
+            text: "Explore syllabus units and expert tutoring for Class 8 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-8/science",
           },
           {
@@ -3465,9 +3465,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 8 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 8 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 8 Science",
+            text: "Explore syllabus units and expert tutoring for Class 8 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-8/science",
           },
           {
@@ -3489,28 +3489,28 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       classNum: 8,
       classId: "class-8",
       subjectId: "science",
-      subjectLabel: "Science/EVS",
+      subjectLabel: "Science",
       meta: {
         title: "Class 8 Science EVS Tuition India | CBSE & ICSE",
-        description: "Live online Class 8 Science/EVS tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
+        description: "Live online Class 8 Science tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
         canonical: "https://www.tutorexel.com/in/subjects/class-8/science",
       },
       hero: {
-        h1: "Class 8 Science/EVS Online Tuition",
-        subheading: "Live interactive 1-on-1 and small group classes for Class 8 Science/EVS aligned with CBSE and ICSE syllabus.",
+        h1: "Class 8 Science Online Tuition",
+        subheading: "Live interactive 1-on-1 and small group classes for Class 8 Science aligned with CBSE and ICSE syllabus.",
         primaryBtn: "Book Free Trial",
         secondaryBtn: "View Learning Units",
       },
       intro: {
-        text: "Our Class 8 Science/EVS programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
+        text: "Our Class 8 Science programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
         keyTopics: "Microorganisms, cell structure, reproduction, force, friction, sound and light.",
         parentTip: "Encourage consistent weekly application of core concepts and celebrate incremental progress to build academic enthusiasm.",
       },
       outcomes: {
         eyebrow: "Learning Outcomes",
-        h2: "What Your Child Learns in Class 8 Science/EVS",
+        h2: "What Your Child Learns in Class 8 Science",
         items: [
-          "Gains thorough conceptual understanding of every core topic in Class 8 Science/EVS",
+          "Gains thorough conceptual understanding of every core topic in Class 8 Science",
           "Solves complex problems independently using structured step-by-step methodologies",
           "Builds exam readiness with regular chapter tests and personalised teacher feedback",
           "Develops analytical thinking and intellectual curiosity across all learning units",
@@ -3518,7 +3518,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       },
       curriculum: {
         eyebrow: "Subject Curriculum",
-        h2: "Class 8 Science/EVS Learning Units",
+        h2: "Class 8 Science Learning Units",
         // needs teacher verification against current NCERT and CISCE syllabus
         cbse: {
           verified: false,
@@ -3595,7 +3595,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         },
       },
       lockedBox: {
-        h2: "Access All Class 8 Science/EVS Resources",
+        h2: "Access All Class 8 Science Resources",
         text: "Get chapter-wise revision notes, high-yield practice worksheets, doubt-clearing sessions and mock assessments.",
         buttonText: "Book Your Free Trial",
       },
@@ -3656,7 +3656,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         ],
       },
       finalCta: {
-        h2: "Excel in Class 8 Science/EVS with TutorExel",
+        h2: "Excel in Class 8 Science with TutorExel",
         text: "Book your free trial lesson and see how our tailored CBSE and ICSE tutoring transforms your child's confidence.",
         buttonText: "Book Free Trial",
       },
@@ -3819,9 +3819,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 9 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 9 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 9 Science",
+            text: "Explore syllabus units and expert tutoring for Class 9 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-9/science",
           },
           {
@@ -3985,9 +3985,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 9 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 9 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 9 Science",
+            text: "Explore syllabus units and expert tutoring for Class 9 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-9/science",
           },
           {
@@ -4009,28 +4009,28 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       classNum: 9,
       classId: "class-9",
       subjectId: "science",
-      subjectLabel: "Science/EVS",
+      subjectLabel: "Science",
       meta: {
         title: "Class 9 Science EVS Tuition India | CBSE & ICSE",
-        description: "Live online Class 9 Science/EVS tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
+        description: "Live online Class 9 Science tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
         canonical: "https://www.tutorexel.com/in/subjects/class-9/science",
       },
       hero: {
-        h1: "Class 9 Science/EVS Online Tuition",
-        subheading: "Live interactive 1-on-1 and small group classes for Class 9 Science/EVS aligned with CBSE and ICSE syllabus.",
+        h1: "Class 9 Science Online Tuition",
+        subheading: "Live interactive 1-on-1 and small group classes for Class 9 Science aligned with CBSE and ICSE syllabus.",
         primaryBtn: "Book Free Trial",
         secondaryBtn: "View Learning Units",
       },
       intro: {
-        text: "Our Class 9 Science/EVS programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
+        text: "Our Class 9 Science programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
         keyTopics: "Matter, atoms, molecules, cell biology, tissues, motion, gravitation, work and sound.",
         parentTip: "Encourage consistent weekly application of core concepts and celebrate incremental progress to build academic enthusiasm.",
       },
       outcomes: {
         eyebrow: "Learning Outcomes",
-        h2: "What Your Child Learns in Class 9 Science/EVS",
+        h2: "What Your Child Learns in Class 9 Science",
         items: [
-          "Gains thorough conceptual understanding of every core topic in Class 9 Science/EVS",
+          "Gains thorough conceptual understanding of every core topic in Class 9 Science",
           "Solves complex problems independently using structured step-by-step methodologies",
           "Builds exam readiness with regular chapter tests and personalised teacher feedback",
           "Develops analytical thinking and intellectual curiosity across all learning units",
@@ -4038,7 +4038,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       },
       curriculum: {
         eyebrow: "Subject Curriculum",
-        h2: "Class 9 Science/EVS Learning Units",
+        h2: "Class 9 Science Learning Units",
         // needs teacher verification against current NCERT and CISCE syllabus
         cbse: {
           verified: false,
@@ -4115,7 +4115,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         },
       },
       lockedBox: {
-        h2: "Access All Class 9 Science/EVS Resources",
+        h2: "Access All Class 9 Science Resources",
         text: "Get chapter-wise revision notes, high-yield practice worksheets, doubt-clearing sessions and mock assessments.",
         buttonText: "Book Your Free Trial",
       },
@@ -4176,7 +4176,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         ],
       },
       finalCta: {
-        h2: "Excel in Class 9 Science/EVS with TutorExel",
+        h2: "Excel in Class 9 Science with TutorExel",
         text: "Book your free trial lesson and see how our tailored CBSE and ICSE tutoring transforms your child's confidence.",
         buttonText: "Book Free Trial",
       },
@@ -4339,9 +4339,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 10 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 10 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 10 Science",
+            text: "Explore syllabus units and expert tutoring for Class 10 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-10/science",
           },
           {
@@ -4505,9 +4505,9 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
           },
           {
             tag: "Subject",
-            title: "Class 10 Science/EVS",
-            text: "Explore syllabus units and expert tutoring for Class 10 Science/EVS.",
-            buttonText: "Explore Science/EVS",
+            title: "Class 10 Science",
+            text: "Explore syllabus units and expert tutoring for Class 10 Science.",
+            buttonText: "Explore Science",
             href: "/in/subjects/class-10/science",
           },
           {
@@ -4529,28 +4529,28 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       classNum: 10,
       classId: "class-10",
       subjectId: "science",
-      subjectLabel: "Science/EVS",
+      subjectLabel: "Science",
       meta: {
         title: "Class 10 Science EVS Tuition India | CBSE & ICSE",
-        description: "Live online Class 10 Science/EVS tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
+        description: "Live online Class 10 Science tuition in India. Master key topics aligned with CBSE and ICSE curriculum standards. Book your free trial lesson now.",
         canonical: "https://www.tutorexel.com/in/subjects/class-10/science",
       },
       hero: {
-        h1: "Class 10 Science/EVS Online Tuition",
-        subheading: "Live interactive 1-on-1 and small group classes for Class 10 Science/EVS aligned with CBSE and ICSE syllabus.",
+        h1: "Class 10 Science Online Tuition",
+        subheading: "Live interactive 1-on-1 and small group classes for Class 10 Science aligned with CBSE and ICSE syllabus.",
         primaryBtn: "Book Free Trial",
         secondaryBtn: "View Learning Units",
       },
       intro: {
-        text: "Our Class 10 Science/EVS programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
+        text: "Our Class 10 Science programme builds deep conceptual mastery, analytical confidence and consistent exam performance through structured curriculum pathways.",
         keyTopics: "Chemical reactions, acids, metals, life processes, reproduction, genetics, light, electricity and magnetic effects.",
         parentTip: "Encourage consistent weekly application of core concepts and celebrate incremental progress to build academic enthusiasm.",
       },
       outcomes: {
         eyebrow: "Learning Outcomes",
-        h2: "What Your Child Learns in Class 10 Science/EVS",
+        h2: "What Your Child Learns in Class 10 Science",
         items: [
-          "Gains thorough conceptual understanding of every core topic in Class 10 Science/EVS",
+          "Gains thorough conceptual understanding of every core topic in Class 10 Science",
           "Solves complex problems independently using structured step-by-step methodologies",
           "Builds exam readiness with regular chapter tests and personalised teacher feedback",
           "Develops analytical thinking and intellectual curiosity across all learning units",
@@ -4558,7 +4558,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
       },
       curriculum: {
         eyebrow: "Subject Curriculum",
-        h2: "Class 10 Science/EVS Learning Units",
+        h2: "Class 10 Science Learning Units",
         // needs teacher verification against current NCERT and CISCE syllabus
         cbse: {
           verified: false,
@@ -4635,7 +4635,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         },
       },
       lockedBox: {
-        h2: "Access All Class 10 Science/EVS Resources",
+        h2: "Access All Class 10 Science Resources",
         text: "Get chapter-wise revision notes, high-yield practice worksheets, doubt-clearing sessions and mock assessments.",
         buttonText: "Book Your Free Trial",
       },
@@ -4696,7 +4696,7 @@ export const IN_SUBJECT_PAGES_DATA: Record<string, Record<string, InSubjectPageD
         ],
       },
       finalCta: {
-        h2: "Excel in Class 10 Science/EVS with TutorExel",
+        h2: "Excel in Class 10 Science with TutorExel",
         text: "Book your free trial lesson and see how our tailored CBSE and ICSE tutoring transforms your child's confidence.",
         buttonText: "Book Free Trial",
       },

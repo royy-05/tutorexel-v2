@@ -20,7 +20,7 @@ export default function ApplyView({ region: propRegion }: { region?: RegionCode 
   const { region: clientRegion } = useRegion();
   const region: RegionCode = propRegion || clientRegion;
   const isYearRegion = region === "au" || region === "nz";
-  const yearOrGrade = isYearRegion ? "Years" : "Grades";
+  const yearOrGrade = region === "in" ? "Classes" : isYearRegion ? "Years" : "Grades";
 
   const subjectOptions = [
     `Primary Mathematics (${yearOrGrade} 2 to 6)`,

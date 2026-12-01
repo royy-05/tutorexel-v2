@@ -41,9 +41,8 @@ export const IN_LEGAL_PRIVACY_COPY: LegalPageCopy = {
       type: "ul",
       items: [
         "Parent contact details: full name, email address, mobile number and city of residence.",
-        "Student details: student first name, current class (Classes 2 to 10), school curriculum board (CBSE, ICSE or state board) and learning goals.",
-        "Academic records: diagnostic assessment answers, homework submissions, teacher notes, progress reports and attendance history.",
-        "Session records: live class video and audio recordings retained strictly for student safety, teacher mentoring and parent review.",
+        "Student details: student first name, current class (Classes 2 to 10), school curriculum board (CBSE or ICSE) and learning goals.",
+        "Academic records: diagnostic assessment answers, practice submissions, teacher notes, progress updates and attendance history.",
         "Technical and usage data: browser type, IP address, device specifications and platform engagement timestamps.",
       ],
     },
@@ -60,9 +59,9 @@ export const IN_LEGAL_PRIVACY_COPY: LegalPageCopy = {
       items: [
         "Scheduling and conducting live 1-on-1 and small-group interactive classes.",
         "Matching students with qualified subject teachers based on curriculum requirements.",
-        "Generating personalised learning plans, diagnostic reports and progress evaluations.",
-        "Communicating schedule reminders, class links, homework and academic feedback via email and WhatsApp.",
-        "Processing fee payments securely through verified Indian payment gateways.",
+        "Preparing learning plans, diagnostic evaluations and progress updates.",
+        "Communicating schedule updates, class details and academic feedback via email or WhatsApp (when opted in).",
+        "Administering enrolments, fee billing and parent support.",
         "Maintaining academic safety, child welfare standards and service quality.",
       ],
     },
@@ -72,7 +71,7 @@ export const IN_LEGAL_PRIVACY_COPY: LegalPageCopy = {
     },
     {
       type: "p",
-      text: "TutorExel implements reasonable technical, administrative and physical safeguards to protect student and parent personal data from unauthorised access, loss, misuse or alteration. Live sessions are conducted through secure video infrastructure, and access to student academic records is restricted to assigned teachers and academic coordinators.",
+      text: "TutorExel implements reasonable technical, administrative and physical safeguards to protect student and parent personal data from unauthorised access, loss, misuse or alteration. Access to student academic records is restricted to authorised teaching and support personnel.",
     },
     {
       type: "p",
@@ -80,11 +79,11 @@ export const IN_LEGAL_PRIVACY_COPY: LegalPageCopy = {
     },
     {
       type: "h2",
-      text: "Class Recordings and Student Safety",
+      text: "Student Online Safety",
     },
     {
       type: "p",
-      text: "To ensure the highest child safeguarding standards and to allow students to revise difficult topics, live tutoring sessions may be recorded. These recordings are securely stored, accessible only to authorised academic personnel, and made available upon request to the registered parent or guardian.",
+      text: "[Session recording and retention details to be confirmed before publication]",
     },
     {
       type: "h2",
@@ -103,7 +102,6 @@ export const IN_LEGAL_PRIVACY_COPY: LegalPageCopy = {
     email: "info@tutorexel.com",
     hasAddress: false,
     hasWhatsApp: false,
-    responseTime: "We aim to respond to all privacy enquiries within 48 hours.",
   },
 };
 
@@ -158,7 +156,7 @@ export const IN_LEGAL_TERMS_COPY: LegalPageCopy = {
     },
     {
       type: "p",
-      text: "All fees are denominated in Indian Rupees (INR) and are payable in advance prior to the commencement of lessons. Payments may be made online via credit card, debit card, UPI or net banking through our approved payment gateway partners.",
+      text: "Fees are listed in Indian Rupees (INR) and exclude applicable taxes unless otherwise stated.",
     },
     {
       type: "h2",
@@ -169,32 +167,20 @@ export const IN_LEGAL_TERMS_COPY: LegalPageCopy = {
       text: "[To be confirmed before publication]",
     },
     {
-      type: "p",
-      text: "For 1-on-1 classes, notice of cancellation or rescheduling must be given in advance according to our published policy. Missed sessions in group classes cannot be individually rescheduled, but class materials and recordings will be shared for student revision.",
-    },
-    {
       type: "h2",
       text: "6. Student Code of Conduct and Online Safety",
     },
     {
       type: "p",
-      text: "Students are expected to attend classes punctually with cameras enabled and maintain respectful behaviour towards teachers and fellow peers. Any disruptive, abusive or inappropriate conduct will result in immediate removal from the classroom without entitlement to fee credit.",
+      text: "Students are expected to attend classes punctually and maintain respectful behaviour towards teachers and fellow peers during live online sessions.",
     },
     {
       type: "h2",
-      text: "7. Class Recordings",
+      text: "7. Intellectual Property",
     },
     {
       type: "p",
-      text: "Live online classes may be recorded by TutorExel for safeguarding, quality assurance and educational revision. Parents and students may not record, capture or redistribute class sessions or proprietary learning materials without written consent.",
-    },
-    {
-      type: "h2",
-      text: "8. Intellectual Property",
-    },
-    {
-      type: "p",
-      text: "All curriculum worksheets, diagnostic assessments, study notes and digital presentations provided by TutorExel remain the exclusive intellectual property of TutorExel and may only be used for personal educational use.",
+      text: "All curriculum materials, diagnostic assessments and digital presentations provided by TutorExel remain the intellectual property of TutorExel and may only be used for personal educational study.",
     },
   ],
   contactBlock: {
@@ -205,7 +191,6 @@ export const IN_LEGAL_TERMS_COPY: LegalPageCopy = {
     email: "info@tutorexel.com",
     hasAddress: false,
     hasWhatsApp: false,
-    responseTime: "We respond to all student and parent queries within 24 to 48 hours.",
   },
 };
 
@@ -214,7 +199,7 @@ export const IN_LEGAL_REFUND_COPY: LegalPageCopy = {
     titleHighlight: "Refund &",
     titleRest: " Cancellation Policy",
     subtitle:
-      "Clear, transparent guidelines on fee payments, refunds, rescheduling and missed lessons for TutorExel students in India.",
+      "Guidelines on fee payments, cancellations and rescheduling for TutorExel students in India.",
   },
   hasEffectiveDate: false,
   blocks: [
@@ -224,15 +209,15 @@ export const IN_LEGAL_REFUND_COPY: LegalPageCopy = {
     },
     {
       type: "p",
-      text: "TutorExel is dedicated to delivering high-quality live education. We want every parent and student to feel confident in our teaching. This Refund and Cancellation Policy outlines our standards for INR fee payments, cancellations, lesson rescheduling and refund requests.",
+      text: "This page sets out TutorExel guidelines for INR fee payments, cancellations, rescheduling and refund enquiries for India programmes.",
     },
     {
       type: "h2",
-      text: "2. Free Trial Guarantee",
+      text: "2. Free Trial Class",
     },
     {
       type: "p",
-      text: "We invite every new student to attend a free trial class before enrolling in a paid monthly or pay-per-class plan. No credit card or advance payment is required for the trial class, allowing you to experience our teaching approach with zero financial commitment.",
+      text: "New students can book a free trial class or diagnostic assessment before choosing a monthly group plan or one-to-one sessions.",
     },
     {
       type: "h2",
@@ -243,10 +228,6 @@ export const IN_LEGAL_REFUND_COPY: LegalPageCopy = {
       text: "[To be confirmed before publication]",
     },
     {
-      type: "p",
-      text: "Monthly group plan fees cover an agreed schedule of 8 classes per subject per month. Because teacher time and batch seating (limited to 4 to 6 students) are reserved in advance, refund requests must be submitted in writing to info@tutorexel.com.",
-    },
-    {
       type: "h2",
       text: "4. Rescheduling and Missed Lessons",
     },
@@ -255,38 +236,21 @@ export const IN_LEGAL_REFUND_COPY: LegalPageCopy = {
       text: "[To be confirmed before publication]",
     },
     {
-      type: "p",
-      text: "For 1-on-1 lessons, parents may request to reschedule a session by notifying their academic coordinator at least 24 hours prior to the scheduled start time. For small group classes, individual rescheduling is not possible due to peer cohort schedules; however, access to lesson notes and session recordings will be provided.",
-    },
-    {
       type: "h2",
-      text: "5. Teacher Absence or Technical Issues",
-    },
-    {
-      type: "p",
-      text: "In the unlikely event that a class is cancelled due to teacher illness, emergency or technical disruption on the TutorExel platform, a replacement class will be arranged at a mutually suitable time, or a lesson credit will be applied to the following billing cycle.",
-    },
-    {
-      type: "h2",
-      text: "6. Refund Processing and Timelines",
+      text: "5. Refund Processing and Timelines",
     },
     {
       type: "p",
       text: "[To be confirmed before publication]",
     },
-    {
-      type: "p",
-      text: "Approved refunds will be processed back to the original method of payment in Indian Rupees (INR) within 7 to 10 working days, subject to standard bank processing times.",
-    },
   ],
   contactBlock: {
     title: "Refund Enquiries",
     intro:
-      "To request a refund, report a missed lesson or discuss your billing, please contact our support team:",
+      "For billing, cancellation or refund enquiries, please contact our support team:",
     company: "TutorExel",
     email: "info@tutorexel.com",
     hasAddress: false,
     hasWhatsApp: false,
-    responseTime: "Refund and billing requests are reviewed within 2 working days.",
   },
 };

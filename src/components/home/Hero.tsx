@@ -41,7 +41,10 @@ export default function Hero({ region }: HeroProps = {}) {
         <Image src="/images/banner/Vector.webp" alt="" className="decorative-star-img" width={24} height={24} />
       </div>
       {/* Right background image */}
-      <div className="hero__bg-image"></div>
+      <div
+        className="hero__bg-image"
+        {...(isIn ? { role: "img", "aria-label": IN_HOME_COPY.hero.imageAlt } : {})}
+      ></div>
 
       <div className="container">
         <div className="hero__grid">
@@ -55,43 +58,19 @@ export default function Hero({ region }: HeroProps = {}) {
                 <ProvinceChips />
               </div>
             ) : isIn ? (
-              <>
-                <h1 className="hero__title">
-                  {IN_HOME_COPY.hero.titlePrefix}
-                  <span className="hero__title-gradient">{IN_HOME_COPY.hero.titleHighlight}</span>
-                  <span className="hero__title-star">
-                    <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={24} height={24} />
-                  </span>
-                </h1>
-                <p className="hero__description">
-                  {IN_HOME_COPY.hero.subtext}
-                </p>
-                <div className="hero__cta">
-                  <BookTrialButton className="hero__btn-primary">
-                    {IN_HOME_COPY.hero.primaryCta}
-                  </BookTrialButton>
-                  <RegionLink href={IN_HOME_COPY.hero.secondaryCtaHref} region="in" className="hero__btn-secondary">
-                    {IN_HOME_COPY.hero.secondaryCta}
-                  </RegionLink>
+              <div className="hero__countries">
+                <div className="hero__country">
+                  <Image
+                    src={currentRegion.flagUrl}
+                    alt={`${currentRegion.label} flag`}
+                    width={22}
+                    height={15}
+                    className="hero__country-flag"
+                    unoptimized
+                  />
+                  <span className="hero__country-name">{currentRegion.label}</span>
                 </div>
-                <div className="hero__social-proof">
-                  <div className="hero__avatars">
-                    <div className="hero__avatar">
-                      <Image src="/avatar-priya.png" alt="Student Priya" width={40} height={40} />
-                    </div>
-                    <div className="hero__avatar">
-                      <Image src="/avatar-rohit.png" alt="Student Rohit" width={40} height={40} />
-                    </div>
-                    <div className="hero__avatar">
-                      <Image src="/avatar-sarah.png" alt="Student Sarah" width={40} height={40} />
-                    </div>
-                    <div className="hero__avatar">
-                      <Image src="/avatar-michael.png" alt="Student Michael" width={40} height={40} />
-                    </div>
-                    <div className="hero__avatar hero__avatar--count"><span>+9k</span></div>
-                  </div>
-                </div>
-              </>
+              </div>
             ) : isNz ? (
               <div className="hero__countries">
                 <div className="hero__nz-chips">
@@ -118,7 +97,28 @@ export default function Hero({ region }: HeroProps = {}) {
               </div>
             )}
 
-            {isUs ? (
+            {isIn ? (
+              <>
+                <h1 className="hero__title">
+                  {IN_HOME_COPY.hero.titlePrefix}
+                  <span className="hero__title-gradient">{IN_HOME_COPY.hero.titleHighlight}</span>
+                  <span className="hero__title-star">
+                    <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={24} height={24} />
+                  </span>
+                </h1>
+                <p className="hero__description">
+                  {IN_HOME_COPY.hero.subtext}
+                </p>
+                <div className="hero__cta">
+                  <RegionLink href={IN_HOME_COPY.hero.primaryCtaHref} region="in" className="hero__btn-primary">
+                    {IN_HOME_COPY.hero.primaryCta}
+                  </RegionLink>
+                  <RegionLink href={IN_HOME_COPY.hero.secondaryCtaHref} region="in" className="hero__btn-secondary">
+                    {IN_HOME_COPY.hero.secondaryCta}
+                  </RegionLink>
+                </div>
+              </>
+            ) : isUs ? (
               <>
                 <h1 className="hero__title">
                   {US_HOME_COPY.hero.titlePrefix}
@@ -298,7 +298,39 @@ export default function Hero({ region }: HeroProps = {}) {
 
           {/* Right Side - Badges */}
           <div className="hero__image-wrapper">
-            {isUs ? (
+            {isIn ? (
+              <>
+                <div className="hero__badge hero__badge--verified">
+                  <div className="hero__badge-icon">
+                    <Image src="/images/banner/tick_icon.webp" alt="" aria-hidden="true" width={24} height={24} />
+                  </div>
+                  <div className="hero__badge-content">
+                    <span className="hero__badge-title">{IN_HOME_COPY.hero.badges[0].title}</span>
+                    <span className="hero__badge-subtitle">{IN_HOME_COPY.hero.badges[0].subtitle}</span>
+                  </div>
+                </div>
+                <div className="hero__badge hero__badge--prep">
+                  <div className="hero__badge-icon hero__badge-icon--purple">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    </svg>
+                  </div>
+                  <div className="hero__badge-content">
+                    <span className="hero__badge-title">{IN_HOME_COPY.hero.badges[1].title}</span>
+                    <span className="hero__badge-subtitle">{IN_HOME_COPY.hero.badges[1].subtitle}</span>
+                  </div>
+                </div>
+                <div className="hero__badge hero__badge--experience">
+                  <div className="hero__badge-icon hero__badge-icon--orange">
+                    <Image src="/images/banner/book_icon.webp" alt="" aria-hidden="true" width={24} height={24} />
+                  </div>
+                  <div className="hero__badge-content">
+                    <span className="hero__badge-title">{IN_HOME_COPY.hero.badges[2].title}</span>
+                    <span className="hero__badge-subtitle">{IN_HOME_COPY.hero.badges[2].subtitle}</span>
+                  </div>
+                </div>
+              </>
+            ) : isUs ? (
               <>
                 <div className="hero__badge hero__badge--verified">
                   <div className="hero__badge-icon">
@@ -465,7 +497,28 @@ export default function Hero({ region }: HeroProps = {}) {
         {/* Banner Cards Section */}
         <div className="hero__cards">
           <div className="hero__cards-inner">
-            {isUs ? (
+            {isIn ? (
+              <>
+                <h1 className="hero__title">
+                  {IN_HOME_COPY.hero.titlePrefix}
+                  <span className="hero__title-gradient">{IN_HOME_COPY.hero.titleHighlight}</span>
+                  <span className="hero__title-star">
+                    <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={24} height={24} />
+                  </span>
+                </h1>
+                <p className="hero__description">
+                  {IN_HOME_COPY.hero.subtext}
+                </p>
+                <div className="hero__cta">
+                  <RegionLink href={IN_HOME_COPY.hero.primaryCtaHref} region="in" className="hero__btn-primary">
+                    {IN_HOME_COPY.hero.primaryCta}
+                  </RegionLink>
+                  <RegionLink href={IN_HOME_COPY.hero.secondaryCtaHref} region="in" className="hero__btn-secondary">
+                    {IN_HOME_COPY.hero.secondaryCta}
+                  </RegionLink>
+                </div>
+              </>
+            ) : isUs ? (
               <>
                 {US_HOME_COPY.hero.serviceCards.map((card) => (
                   <div key={card.id} className={`hero-card ${card.variantClass}`}>

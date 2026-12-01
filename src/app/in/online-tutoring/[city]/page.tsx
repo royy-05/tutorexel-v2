@@ -1,12 +1,14 @@
-/* eslint-disable @next/next/no-img-element */
-import { buildMetadata } from "@/utils/seo";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import Pricing from "@/components/home/Pricing";
+import CTA from "@/components/home/CTA";
+import CityFaq from "@/app/(au)/online-tutoring/[city]/CityFaq";
 import JsonLd from "@/components/seo/JsonLd";
 import { createBreadcrumbSchema, createFaqSchema } from "@/utils/schema";
-import { IN_CITIES, type InCityData } from "@/data/in-cities";
-import "@/app/(au)/online-tutoring/online-tutoring.css";
+import { IN_CITIES } from "@/data/in-cities";
+import "@/app/(au)/online-tutoring/[city]/city.css";
 
 export async function generateStaticParams() {
   return IN_CITIES.map((c) => ({
@@ -18,12 +20,13 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ city: string }>;
-}) {
+}): Promise<Metadata> {
   const { city: slug } = await params;
   const city = IN_CITIES.find((c) => c.slug === slug);
   if (!city) {
     return {};
   }
+  const { buildMetadata } = await import("@/utils/seo");
   return buildMetadata({
     path: `/online-tutoring/${slug}`,
     region: "in",
@@ -49,192 +52,240 @@ export default async function InCityPage({
   ]);
 
   const faqSchema = createFaqSchema(city.faqs);
-
   const otherCities = IN_CITIES.filter((c) => c.slug !== city.slug);
+
+  const howItWorksSteps = [
+    {
+      number: 1,
+      title: "Book a Free Assessment",
+      description: `Start with a diagnostic check or free trial class for your child in ${city.name}.`,
+    },
+    {
+      number: 2,
+      title: "Select Board & Format",
+      description: "Choose CBSE or ICSE alignment and either Group Classes (4 to 6 students) or One-to-One Classes.",
+    },
+    {
+      number: 3,
+      title: "Join Live 60-Min Classes",
+      description: "Attend scheduled classes in Indian Standard Time with guided concept practice and live doubt solving.",
+    },
+    {
+      number: 4,
+      title: "Track Regular Progress",
+      description: "Follow learning milestones with chapter practice, school exam prep and regular parent feedback.",
+    },
+  ];
 
   return (
     <>
       <JsonLd data={breadcrumbSchema} />
       <JsonLd data={faqSchema} />
 
-      {/* Hero Banner */}
-      <section className="city-banner" style={{ padding: "4rem 1.5rem", background: "linear-gradient(135deg, #f8fafc 0%, #eef2ff 100%)", textAlign: "center" }}>
-        <div className="container" style={{ maxWidth: "850px", margin: "0 auto" }}>
-          <nav aria-label="Breadcrumb" style={{ marginBottom: "1.5rem", fontSize: "0.95rem", color: "#64748b" }}>
-            <Link href="/in" style={{ color: "#3b82f6", textDecoration: "none" }}>Home</Link>
-            <span style={{ margin: "0 0.5rem" }}>/</span>
-            <Link href="/in/online-tutoring" style={{ color: "#3b82f6", textDecoration: "none" }}>Online Tutoring</Link>
-            <span style={{ margin: "0 0.5rem" }}>/</span>
-            <span style={{ color: "#0f172a", fontWeight: 600 }}>{city.name}</span>
-          </nav>
-          <div style={{ display: "inline-block", background: "#e0e7ff", color: "#3730a3", padding: "0.35rem 1rem", borderRadius: "9999px", fontSize: "0.88rem", fontWeight: 700, marginBottom: "1rem" }}>
-            Live Online Classes in {city.name}
-          </div>
-          <h1 style={{ fontSize: "2.5rem", fontWeight: 800, color: "#0f172a", lineHeight: "1.2", marginBottom: "1.25rem" }}>
-            Online Tutoring in <span style={{ color: "#2563eb" }}>{city.name}</span>
-          </h1>
-          <p style={{ fontSize: "1.15rem", color: "#475569", lineHeight: "1.7", marginBottom: "2rem" }}>
-            {city.angleText}
-          </p>
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/in/free-trial" className="btn btn-primary" style={{ padding: "0.9rem 2rem", fontSize: "1.05rem" }}>
-              Book Free Trial
-            </Link>
-            <Link href="/in/free-assessment" className="btn btn-secondary" style={{ padding: "0.9rem 2rem", fontSize: "1.05rem" }}>
-              Free Assessment
-            </Link>
+      <section className="city-banner">
+        <div className="city-banner__decoration city-banner__decoration--left">
+          <Image
+            src="/images/about/left-line.webp"
+            alt=""
+            width={200}
+            height={200}
+            className="city-banner__curve city-banner__curve--1"
+          />
+        </div>
+        <div className="city-banner__decoration city-banner__decoration--right">
+          <Image
+            src="/images/about/star-design.webp"
+            alt=""
+            width={200}
+            height={200}
+            className="city-banner__curve city-banner__curve--4"
+          />
+          <Image
+            src="/images/about/right-line.webp"
+            alt=""
+            width={200}
+            height={200}
+            className="city-banner__curve city-banner__curve--3"
+          />
+        </div>
+
+        <div className="container">
+          <div className="city-banner__content">
+            <h1 className="city-banner__title">
+              Online Tutoring in{" "}
+              <br />
+              <span className="city-banner__title-highlight">{city.name}</span>{" "}
+              <span className="city-banner__title-star">
+                <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
+              </span>
+            </h1>
+            <p className="city-banner__subtitle">{city.angleText}</p>
+            <div className="city-banner__actions">
+              <Link href="/in/free-trial" className="btn btn-primary btn-lg">
+                Book Free Trial
+              </Link>
+              <Link href="/in/free-assessment" className="btn btn-outline btn-lg">
+                Free Assessment
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Why Choose Online Tutoring in City */}
-      <section style={{ padding: "4rem 1.5rem", background: "#ffffff" }}>
-        <div className="container" style={{ maxWidth: "900px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-            <span style={{ textTransform: "uppercase", fontSize: "0.85rem", fontWeight: 700, color: "#2563eb", letterSpacing: "0.05em" }}>Local Focus</span>
-            <h2 style={{ fontSize: "2rem", fontWeight: 800, color: "#0f172a", marginTop: "0.5rem" }}>
-              {city.angleHeading}
-            </h2>
-          </div>
-          <p style={{ fontSize: "1.08rem", color: "#334155", lineHeight: "1.8", marginBottom: "1.5rem" }}>
-            {city.angleText}
-          </p>
-          <div style={{ background: "#f0fdf4", border: "1px solid #bbf7d0", padding: "1.25rem 1.5rem", borderRadius: "10px", color: "#166534", fontSize: "1rem", lineHeight: "1.6" }}>
-            <strong>Local Context:</strong> {city.localFact}
+      <section className="city-why section">
+        <div className="container">
+          <div className="city-why__header">
+            <p className="city-why__label">
+              <Image src="/images/icons/circle_icon.webp" alt="" width={20} height={20} className="city-why__label-icon" />
+              Online Tutoring in {city.name}
+            </p>
+            <h2 className="city-why__title">{city.angleHeading}</h2>
           </div>
 
-          <div style={{ marginTop: "2.5rem", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.25rem" }}>
-            {city.highlights.map((hl, idx) => (
-              <div key={idx} style={{ background: "#f8fafc", padding: "1.25rem", borderRadius: "10px", border: "1px solid #e2e8f0", display: "flex", alignItems: "flex-start", gap: "0.75rem" }}>
-                <span style={{ color: "#2563eb", fontSize: "1.2rem", lineHeight: "1" }}>✓</span>
-                <span style={{ fontSize: "0.98rem", color: "#1e293b", lineHeight: "1.5" }}>{hl}</span>
+          <div className="city-why__content">
+            <p className="city-why__description">{city.angleText}</p>
+            <p className="city-why__fact">
+              <strong>Overview:</strong> {city.localFact}
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="city-offer">
+        <div className="container">
+          <div className="city-offer__header">
+            <p className="city-offer__label">
+              <Image src="/images/icons/circle_icon.webp" alt="" width={20} height={20} className="city-offer__label-icon" />
+              Subject Programmes
+            </p>
+            <h2 className="city-offer__title">What We Offer {city.name} Students</h2>
+            <p className="city-offer__subtitle">
+              Structured live online programmes for Classes 2 to 10 aligned with CBSE and ICSE curricula in {city.state}.
+            </p>
+          </div>
+
+          <div className="city-offer__grid">
+            <div className="city-offer__card">
+              <div className="city-offer__card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M2 17L12 22L22 17" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M2 12L12 17L22 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <h3 className="city-offer__card-title">Maths Tutoring</h3>
+              <p className="city-offer__card-description">
+                Classes 2 to 10 Maths aligned to CBSE and ICSE. Build clear foundations across number work, arithmetic, algebra, geometry and mensuration.
+              </p>
+              <Link href="/in/subjects/class-6/maths" className="city-offer__card-btn">
+                View Maths Curriculum
+              </Link>
+            </div>
+
+            <div className="city-offer__card">
+              <div className="city-offer__card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M6.5 2H20V22H6.5A2.5 2.5 0 0 1 4 19.5V4.5A2.5 2.5 0 0 1 6.5 2Z" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <h3 className="city-offer__card-title">English Tutoring</h3>
+              <p className="city-offer__card-description">
+                Classes 2 to 10 English aligned to CBSE and ICSE, covering reading comprehension, grammar, vocabulary and structured writing skills.
+              </p>
+              <Link href="/in/subjects/class-6/english" className="city-offer__card-btn">
+                View English Curriculum
+              </Link>
+            </div>
+
+            <div className="city-offer__card">
+              <div className="city-offer__card-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                  <path d="M9 11L12 14L22 4" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </div>
+              <h3 className="city-offer__card-title">Science &amp; EVS</h3>
+              <p className="city-offer__card-description">
+                Science/EVS for Classes 2 to 5 and Science for Classes 6 to 10 aligned to CBSE and ICSE, building understanding across core science topics.
+              </p>
+              <Link href="/in/subjects/class-6/science" className="city-offer__card-btn">
+                View Science Curriculum
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="city-how">
+        <div className="container">
+          <div className="city-how__header">
+            <p className="city-how__label">
+              <Image src="/images/icons/circle_icon.webp" alt="" width={20} height={20} className="city-how__label-icon" />
+              Getting Started
+            </p>
+            <h2 className="city-how__title">How It Works</h2>
+            <p className="city-how__subtitle">
+              A clear 4-step process for {city.name} students across Classes 2 to 10.
+            </p>
+          </div>
+
+          <div className="city-how__grid">
+            {howItWorksSteps.map((step) => (
+              <div className="city-how__card" key={step.number}>
+                <div className="city-how__card-number">{step.number}</div>
+                <h3 className="city-how__card-title">{step.title}</h3>
+                <p className="city-how__card-description">{step.description}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Programmes Offered */}
-      <section style={{ padding: "4rem 1.5rem", background: "#f8fafc" }}>
-        <div className="container" style={{ maxWidth: "1000px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
-            <span style={{ textTransform: "uppercase", fontSize: "0.85rem", fontWeight: 700, color: "#2563eb", letterSpacing: "0.05em" }}>Subject Programmes</span>
-            <h2 style={{ fontSize: "2rem", fontWeight: 800, color: "#0f172a", marginTop: "0.5rem" }}>
-              What We Offer {city.name} Students
-            </h2>
-            <p style={{ color: "#64748b", marginTop: "0.5rem" }}>
-              Structured live online tutoring programmes for Classes 2 to 10 aligned with CBSE and ICSE curricula.
-            </p>
-          </div>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "1.5rem" }}>
-            <div style={{ background: "#ffffff", padding: "2rem", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "#0f172a", marginBottom: "0.75rem" }}>Maths Tutoring</h3>
-              <p style={{ color: "#475569", lineHeight: "1.6", fontSize: "0.98rem", marginBottom: "1.25rem" }}>
-                Classes 2 to 10 Maths tutoring covering number systems, arithmetic operations, algebra, geometry and mensuration for CBSE and ICSE.
-              </p>
-              <Link href="/in/subjects" style={{ color: "#2563eb", fontWeight: 600, textDecoration: "none" }}>
-                View Maths Curriculum &rarr;
-              </Link>
-            </div>
-            <div style={{ background: "#ffffff", padding: "2rem", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "#0f172a", marginBottom: "0.75rem" }}>English Tutoring</h3>
-              <p style={{ color: "#475569", lineHeight: "1.6", fontSize: "0.98rem", marginBottom: "1.25rem" }}>
-                Classes 2 to 10 English covering reading comprehension, grammar conventions, vocabulary expansion and structured essay composition.
-              </p>
-              <Link href="/in/subjects" style={{ color: "#2563eb", fontWeight: 600, textDecoration: "none" }}>
-                View English Curriculum &rarr;
-              </Link>
-            </div>
-            <div style={{ background: "#ffffff", padding: "2rem", borderRadius: "12px", border: "1px solid #e2e8f0" }}>
-              <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "#0f172a", marginBottom: "0.75rem" }}>Science &amp; EVS</h3>
-              <p style={{ color: "#475569", lineHeight: "1.6", fontSize: "0.98rem", marginBottom: "1.25rem" }}>
-                Classes 2 to 10 Science covering environmental studies, living organisms, physical phenomena, matter, energy and human physiology.
-              </p>
-              <Link href="/in/subjects" style={{ color: "#2563eb", fontWeight: 600, textDecoration: "none" }}>
-                View Science Curriculum &rarr;
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing Section */}
       <Pricing region="in" />
 
-      {/* FAQs Section */}
-      <section style={{ padding: "4rem 1.5rem", background: "#f8fafc" }}>
-        <div className="container" style={{ maxWidth: "850px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
-            <span style={{ textTransform: "uppercase", fontSize: "0.85rem", fontWeight: 700, color: "#2563eb", letterSpacing: "0.05em" }}>Parent Inquiries</span>
-            <h2 style={{ fontSize: "2rem", fontWeight: 800, color: "#0f172a", marginTop: "0.5rem" }}>
-              Online Tutoring in {city.name} - FAQs
-            </h2>
-            <p style={{ color: "#64748b", marginTop: "0.5rem" }}>
-              Frequently asked questions from parents in {city.name}.
+      <section className="city-faq section">
+        <div className="container">
+          <div className="city-faq__header">
+            <p className="city-faq__label">
+              <Image src="/images/icons/circle_icon.webp" alt="" width={20} height={20} className="city-faq__label-icon" />
+              Common Questions
+            </p>
+            <h2 className="city-faq__title">Online Tutoring in {city.name}: FAQs</h2>
+            <p className="city-faq__subtitle">
+              Answers to common parent questions about live online classes in {city.name}.
             </p>
           </div>
-          <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
-            {city.faqs.map((faq, idx) => (
-              <details key={idx} style={{ background: "#ffffff", padding: "1.25rem 1.5rem", borderRadius: "10px", border: "1px solid #e2e8f0" }}>
-                <summary style={{ fontWeight: 600, fontSize: "1.05rem", color: "#0f172a", cursor: "pointer" }}>
-                  {faq.question}
-                </summary>
-                <p style={{ marginTop: "0.75rem", color: "#475569", lineHeight: "1.6", fontSize: "0.98rem" }}>
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
+
+          <CityFaq faqData={city.faqs} />
+        </div>
+      </section>
+
+      <section className="city-links">
+        <div className="container">
+          <div className="city-links__content">
+            <h2 className="city-links__title">Explore More</h2>
+            <div className="city-links__grid">
+              <Link href="/in/subjects" className="city-links__link">All Subjects</Link>
+              <Link href="/in/pricing" className="city-links__link">Pricing</Link>
+              <Link href="/in/free-assessment" className="city-links__link">Free Assessment</Link>
+              <Link href="/in/exam-prep" className="city-links__link">Exam Preparation</Link>
+              <Link href="/in/online-tutoring" className="city-links__link">All Cities</Link>
+              {otherCities.map((c) => (
+                <Link
+                  key={c.slug}
+                  href={`/in/online-tutoring/${c.slug}`}
+                  className="city-links__link"
+                >
+                  Online Tutoring {c.name}
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Explore Other Cities */}
-      <section style={{ padding: "3.5rem 1.5rem", background: "#ffffff", borderTop: "1px solid #e2e8f0" }}>
-        <div className="container" style={{ maxWidth: "1000px", margin: "0 auto" }}>
-          <h2 style={{ fontSize: "1.5rem", fontWeight: 700, color: "#0f172a", marginBottom: "1.5rem", textAlign: "center" }}>
-            Online Tutoring in Other Indian Cities
-          </h2>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
-            {otherCities.map((c) => (
-              <Link
-                key={c.slug}
-                href={`/in/online-tutoring/${c.slug}`}
-                style={{
-                  background: "#f1f5f9",
-                  color: "#334155",
-                  padding: "0.5rem 1rem",
-                  borderRadius: "6px",
-                  fontSize: "0.92rem",
-                  textDecoration: "none",
-                  fontWeight: 500
-                }}
-              >
-                Online Tutoring in {c.name}
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section style={{ background: "linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%)", color: "#ffffff", padding: "4rem 1.5rem", textAlign: "center" }}>
-        <div className="container" style={{ maxWidth: "700px", margin: "0 auto" }}>
-          <h2 style={{ fontSize: "2rem", fontWeight: 800, marginBottom: "1rem", color: "#ffffff" }}>
-            Start Your Child's Journey in {city.name} Today
-          </h2>
-          <p style={{ fontSize: "1.1rem", opacity: 0.9, lineHeight: "1.7", marginBottom: "2rem" }}>
-            Experience live interactive tutoring with qualified teachers aligned to CBSE and ICSE standards.
-          </p>
-          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
-            <Link href="/in/free-trial" className="btn btn-primary" style={{ padding: "0.9rem 2rem", fontSize: "1.05rem" }}>
-              Book Free Trial
-            </Link>
-            <Link href="/in/free-assessment" className="btn btn-secondary" style={{ padding: "0.9rem 2rem", fontSize: "1.05rem" }}>
-              Book Free Assessment
-            </Link>
-          </div>
-        </div>
-      </section>
+      <CTA region="in" />
     </>
   );
 }

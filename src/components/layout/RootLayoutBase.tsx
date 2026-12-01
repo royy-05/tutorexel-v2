@@ -31,14 +31,12 @@ export default function RootLayoutBase({ lang, children }: RootLayoutBaseProps) 
             __html: `(function(){try{function c(){if(document.body&&document.body.hasAttribute('cz-shortcut-listen')){document.body.removeAttribute('cz-shortcut-listen');}}c();if(typeof MutationObserver!=='undefined'){new MutationObserver(c).observe(document.documentElement,{attributes:true,subtree:true});}}catch(e){}})();`,
           }}
         />
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-PW3LW3FT"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          />
-        </noscript>
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html:
+              '<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PW3LW3FT" height="0" width="0" style="display:none;visibility:hidden"></iframe>',
+          }}
+        />
         <JsonLd data={websiteSchema} />
         <FreeTrialModalProvider>
           <ConditionalChrome>{children}</ConditionalChrome>

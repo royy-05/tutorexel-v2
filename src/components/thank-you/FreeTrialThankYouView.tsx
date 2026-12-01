@@ -18,9 +18,18 @@ export default function FreeTrialThankYouView({ region }: { region: RegionCode }
         <h1 className="thank-you__title">Trial Booked!</h1>
 
         <p className="thank-you__message">
-          Your free trial class has been booked successfully. A member of our
-          team will contact you within <strong>24 hours</strong> to confirm
-          the session details.
+          {region === "in" ? (
+            <>
+              Your free trial class booking has been received. A member of our
+              team will contact you during IST hours to confirm your session details.
+            </>
+          ) : (
+            <>
+              Your free trial class has been booked successfully. A member of our
+              team will contact you within <strong>24 hours</strong> to confirm
+              the session details.
+            </>
+          )}
         </p>
 
         <div className="thank-you__info-card">
@@ -28,11 +37,16 @@ export default function FreeTrialThankYouView({ region }: { region: RegionCode }
           <ul>
             <li>We will confirm your session time via email or WhatsApp</li>
             {region === "in" ? (
-              <li>Your child will attend <strong>your free trial</strong></li>
+              <>
+                <li>Your child will attend <strong>a live 60-minute free trial session</strong></li>
+                <li>Meet your teacher and explore CBSE or ICSE topic focus areas</li>
+              </>
             ) : (
-              <li>Your child will attend a <strong>30-minute live session</strong></li>
+              <>
+                <li>Your child will attend a <strong>30-minute live session</strong></li>
+                <li>Absolutely <strong>no obligation</strong> to continue</li>
+              </>
             )}
-            <li>Absolutely <strong>no obligation</strong> to continue</li>
           </ul>
         </div>
 

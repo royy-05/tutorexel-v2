@@ -3,11 +3,11 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import RegionLink from "@/components/shared/RegionLink";
-import BookTrialButton from "@/components/home/BookTrialButton";
 import CTA from "@/components/home/CTA";
 import Pricing from "@/components/home/Pricing";
 import CurriculumBoardTabs, { type CurriculumBoard } from "@/components/shared/CurriculumBoardTabs";
 import { createBreadcrumbSchema } from "@/utils/schema";
+import { getSubjectHref } from "@/utils/regionalLinks";
 import type { InClassPageData } from "@/data/in-class-pages";
 import "@/app/(au)/subjects/[yearId]/[subjectId]/subject-detail.css";
 
@@ -55,8 +55,16 @@ export default function InClassLandingView({ data }: InClassLandingViewProps) {
     { name: `Class ${data.classNum}`, url: data.meta.canonical },
   ]);
 
+  const scienceLabel = data.classNum <= 5 ? "Science/EVS" : "Science";
   const currentBoardData = board === "icse" ? data.curriculum.icse : data.curriculum.cbse;
-  const currentSubject = currentBoardData.subjects.find((s) => s.id === activeSubject) || currentBoardData.subjects[0];
+  const boardEntries: Array<{ id: CurriculumBoard; label: string; curriculum: typeof data.curriculum.cbse }> = [
+    { id: "cbse", label: "CBSE Curriculum", curriculum: data.curriculum.cbse },
+    { id: "icse", label: "ICSE Curriculum", curriculum: data.curriculum.icse },
+  ];
+  const getTopicSummary = (subjId: "maths" | "english" | "science") => {
+    const subj = currentBoardData.subjects.find((s) => s.id === subjId);
+    return subj ? subj.learningUnits.map((u) => u.title).join(", ") : data.intro.keyTopics[subjId];
+  };
 
   return (
     <>
@@ -124,9 +132,9 @@ export default function InClassLandingView({ data }: InClassLandingViewProps) {
             <p className="detail-banner__subtitle">{data.hero.subheading}</p>
 
             <div className="detail-banner__actions">
-              <BookTrialButton className="btn btn-primary btn-lg">
+              <RegionLink href="/free-trial" region="in" className="btn btn-primary btn-lg">
                 {data.hero.primaryBtn}
-              </BookTrialButton>
+              </RegionLink>
               <a href="#curriculum" className="btn btn-outline btn-lg">
                 {data.hero.secondaryBtn}
               </a>
@@ -156,12 +164,12 @@ export default function InClassLandingView({ data }: InClassLandingViewProps) {
                 }}
               >
                 <p style={{ margin: "0 0 8px 0", fontWeight: 600, color: "#1a2e3b", fontSize: "14px" }}>
-                  Core Board Focus Areas:
+                  Core Board Focus Areas ({board.toUpperCase()}):
                 </p>
                 <ul style={{ margin: 0, paddingLeft: "18px", color: "#5a6b78", fontSize: "14px", lineHeight: "1.6" }}>
-                  <li><strong>Maths:</strong> {data.intro.keyTopics.maths}</li>
-                  <li><strong>English:</strong> {data.intro.keyTopics.english}</li>
-                  <li><strong>Science/EVS:</strong> {data.intro.keyTopics.science}</li>
+                  <li><strong>Maths:</strong> {getTopicSummary("maths")}</li>
+                  <li><strong>English:</strong> {getTopicSummary("english")}</li>
+                  <li><strong>{scienceLabel}:</strong> {getTopicSummary("science")}</li>
                 </ul>
               </div>
               <p
@@ -218,19 +226,6 @@ export default function InClassLandingView({ data }: InClassLandingViewProps) {
             />
           </div>
 
-          <p
-            style={{
-              textAlign: "center",
-              color: "#5a6b78",
-              fontSize: "14px",
-              maxWidth: "680px",
-              margin: "0 auto 24px auto",
-              lineHeight: "1.6",
-            }}
-          >
-            {currentBoardData.learningFocus}
-          </p>
-
           {/* Subject Navigation Links Bar */}
           <div
             style={{
@@ -241,28 +236,31 @@ export default function InClassLandingView({ data }: InClassLandingViewProps) {
               marginBottom: "24px",
             }}
           >
-            {currentBoardData.subjects.map((subj) => (
-              <RegionLink
-                key={subj.id}
-                href={subj.href}
-                region="in"
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  padding: "6px 14px",
-                  borderRadius: "20px",
-                  fontSize: "13px",
-                  fontWeight: 600,
-                  textDecoration: "none",
-                  border: "1px solid #d0d7de",
-                  background: activeSubject === subj.id ? "#f0f7f5" : "#ffffff",
-                  color: activeSubject === subj.id ? "#236c5b" : "#4a5568",
-                  transition: "all 0.2s ease",
-                }}
-              >
-                Class {data.classNum} {subj.label} Page &rarr;
-              </RegionLink>
-            ))}
+            {currentBoardData.subjects.map((subj) => {
+              const subjDisplayLabel = subj.id === "science" ? scienceLabel : subj.label;
+              return (
+                <RegionLink
+                  key={subj.id}
+                  href={`${getSubjectHref(data.classNum, subj.id, "in")}#${board}`}
+                  region="in"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    padding: "6px 14px",
+                    borderRadius: "20px",
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    textDecoration: "none",
+                    border: "1px solid #d0d7de",
+                    background: activeSubject === subj.id ? "#f0f7f5" : "#ffffff",
+                    color: activeSubject === subj.id ? "#236c5b" : "#4a5568",
+                    transition: "all 0.2s ease",
+                  }}
+                >
+                  Class {data.classNum} {subjDisplayLabel} Page &rarr;
+                </RegionLink>
+              );
+            })}
           </div>
 
           {/* Subject Toggle Buttons */}
@@ -283,71 +281,107 @@ export default function InClassLandingView({ data }: InClassLandingViewProps) {
               onClick={() => setActiveSubject("science")}
               className={`detail-curriculum__toggle-btn${activeSubject === "science" ? " detail-curriculum__toggle-btn--active" : ""}`}
             >
-              Science/EVS
+              {scienceLabel}
             </button>
           </div>
 
-          {/* Learning Units Table */}
+          {/* Learning Units Tables (CBSE and ICSE) */}
           <div className="detail-curriculum__all-terms">
-            <div className="detail-curriculum__term-panel detail-curriculum__term-panel--active">
-              <div className="detail-curriculum__gated-wrapper">
-                <div className="detail-curriculum__table-card">
-                  <table className="detail-curriculum__table">
-                    <thead>
-                      <tr>
-                        <th style={{ width: "15%" }}>Unit</th>
-                        <th style={{ width: "35%" }}>Learning Unit</th>
-                        <th style={{ width: "50%" }}>What We Cover</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {currentSubject.learningUnits.map((unit, i) => (
-                        <tr
-                          key={unit.unitNo}
-                          className={`${i % 2 === 0 ? "row-light" : "row-white"}${i >= 4 ? " gated-row" : ""}`}
-                        >
-                          <td><strong>{unit.unitNo}</strong></td>
-                          <td>{unit.title}</td>
-                          <td>{unit.description}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+            {boardEntries.map((entry) => {
+              const isBoardActive = board === entry.id;
+              const entrySubject = entry.curriculum.subjects.find((s) => s.id === activeSubject) || entry.curriculum.subjects[0];
+              const entrySubjLabel = entrySubject.id === "science" ? scienceLabel : entrySubject.label;
+              return (
+                <div
+                  key={entry.id}
+                  hidden={!isBoardActive}
+                  style={{ display: isBoardActive ? "block" : "none" }}
+                  className={`detail-curriculum__term-panel${isBoardActive ? " detail-curriculum__term-panel--active" : ""}`}
+                >
+                  <p
+                    style={{
+                      textAlign: "center",
+                      color: "#1a2e3b",
+                      fontWeight: 600,
+                      fontSize: "15px",
+                      margin: "0 auto 10px auto",
+                    }}
+                  >
+                    {entry.label}: Class {data.classNum} {entrySubjLabel} Learning Units
+                  </p>
+                  <p
+                    style={{
+                      textAlign: "center",
+                      color: "#5a6b78",
+                      fontSize: "14px",
+                      maxWidth: "680px",
+                      margin: "0 auto 20px auto",
+                      lineHeight: "1.6",
+                    }}
+                  >
+                    {entry.curriculum.learningFocus}
+                  </p>
 
-                {/* Gated overlay */}
-                <div className="detail-curriculum__gate-overlay">
-                  <div className="detail-curriculum__gate-content">
-                    <div className="detail-curriculum__gate-icon">
-                      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-                      </svg>
+                  <div className="detail-curriculum__gated-wrapper">
+                    <div className="detail-curriculum__table-card">
+                      <table className="detail-curriculum__table" aria-label={`${entry.label} Class ${data.classNum} ${entrySubjLabel} Learning Units`}>
+                        <thead>
+                          <tr>
+                            <th style={{ width: "15%" }}>Unit</th>
+                            <th style={{ width: "35%" }}>Learning Unit</th>
+                            <th style={{ width: "50%" }}>What We Cover</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {entrySubject.learningUnits.map((unit, i) => (
+                            <tr
+                              key={unit.unitNo}
+                              className={`${i % 2 === 0 ? "row-light" : "row-white"}${i >= 4 ? " gated-row" : ""}`}
+                            >
+                              <td><strong>{unit.unitNo}</strong></td>
+                              <td>{unit.title}</td>
+                              <td>{unit.description}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
                     </div>
-                    <h3 className="detail-curriculum__gate-title">{data.lockedBox.h2}</h3>
-                    <p className="detail-curriculum__gate-text">{data.lockedBox.text}</p>
-                    <BookTrialButton className="detail-curriculum__gate-btn">
-                      {data.lockedBox.buttonText}
-                    </BookTrialButton>
+
+                    {/* Gated overlay */}
+                    <div className="detail-curriculum__gate-overlay">
+                      <div className="detail-curriculum__gate-content">
+                        <div className="detail-curriculum__gate-icon">
+                          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                          </svg>
+                        </div>
+                        <h3 className="detail-curriculum__gate-title">{data.lockedBox.h2}</h3>
+                        <p className="detail-curriculum__gate-text">{data.lockedBox.text}</p>
+                        <RegionLink href="/free-trial" region="in" className="detail-curriculum__gate-btn">
+                          {data.lockedBox.buttonText}
+                        </RegionLink>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ marginTop: "20px", textAlign: "center" }}>
+                    <RegionLink
+                      href={`${getSubjectHref(data.classNum, entrySubject.id, "in")}#${entry.id}`}
+                      region="in"
+                      style={{
+                        fontSize: "14px",
+                        fontWeight: 600,
+                        color: "#236c5b",
+                        textDecoration: "underline",
+                      }}
+                    >
+                      Explore detailed Class {data.classNum} {entrySubjLabel} syllabus &amp; study plan &rarr;
+                    </RegionLink>
                   </div>
                 </div>
-              </div>
-
-              <div style={{ marginTop: "20px", textAlign: "center" }}>
-                <RegionLink
-                  href={currentSubject.href}
-                  region="in"
-                  style={{
-                    fontSize: "14px",
-                    fontWeight: 600,
-                    color: "#236c5b",
-                    textDecoration: "underline",
-                  }}
-                >
-                  Explore detailed Class {data.classNum} {currentSubject.label} syllabus &amp; study plan &rarr;
-                </RegionLink>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -367,7 +401,7 @@ export default function InClassLandingView({ data }: InClassLandingViewProps) {
             <div className="detail-session__image">
               <Image
                 src="/images/subjects/detail-session__image.webp"
-                alt="Student in an online tutoring session with teacher"
+                alt={`Indian student learning Class ${data.classNum} online with a TutorExel teacher`}
                 width={600}
                 height={400}
               />

@@ -1,5 +1,5 @@
 import { Metadata } from "next";
-import { buildMetadata, getRegionalAlternates, REGION_OG_LOCALE_MAP, INDEXABLE_ROBOTS, NOINDEX_ROBOTS } from "@/utils/seo";
+import { buildMetadata, getRegionalAlternates, REGION_OG_LOCALE_MAP, INDEXABLE_ROBOTS, NOINDEX_ROBOTS, NOINDEX_NOFOLLOW_ROBOTS } from "@/utils/seo";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { createBlogPostingSchema, createBreadcrumbSchema } from "@/utils/schema";
@@ -46,10 +46,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const alternates = getRegionalAlternates('/blog/' + post.slug, 'in');
   const canonicalUrl = alternates.canonical;
 
+  const isIndiaLive = process.env.NEXT_PUBLIC_IN_LIVE === "true";
+
   return {
     title: metaTitle,
     description: metaDescription,
-    robots: post.noindex ? NOINDEX_ROBOTS : INDEXABLE_ROBOTS,
+    robots: !isIndiaLive
+      ? NOINDEX_NOFOLLOW_ROBOTS
+      : post.noindex
+      ? NOINDEX_ROBOTS
+      : INDEXABLE_ROBOTS,
     openGraph: {
       title: metaTitle,
       description: metaDescription,
@@ -57,7 +63,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "TutorExel",
       locale: REGION_OG_LOCALE_MAP.in,
       type: "article",
-      images: [{ url: imgSrc, width: 1200, height: 630, alt: post.title }],
+      images: [{ url: imgSrc, width: 1200, height: 630, alt: post.mainImage?.alt || `TutorExel India article cover: ${post.title}` }],
     },
     twitter: {
       card: "summary_large_image",

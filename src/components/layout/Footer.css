@@ -220,6 +220,10 @@
   .footer__social {
     justify-content: center;
   }
+
+  .footer__bottom {
+    padding: var(--spacing-6) 0 96px;
+  }
 }
 
 /* ===== Responsive: max-width 767px (Mobile layout matching live reference) ===== */
@@ -303,11 +307,18 @@
   }
 
   .footer__bottom {
-    padding: var(--spacing-5) 0;
+    padding: var(--spacing-5) 0 120px;
+  }
+
+  .footer__address {
+    overflow-wrap: break-word;
+    padding: 0 12px;
   }
 
   .footer__copyright {
     font-size: 14px;
+    line-height: 1.5;
+    padding: 0 12px;
   }
 }
 
@@ -336,18 +347,21 @@
   }
 
   .footer__bottom {
-    padding: var(--spacing-4) 0;
+    padding: var(--spacing-4) 0 128px;
   }
 
   .footer__address {
     font-size: 13px;
     line-height: 1.5;
     margin-bottom: var(--spacing-2);
-    padding: 0 8px;
+    padding: 0 12px;
+    overflow-wrap: break-word;
   }
 
   .footer__copyright {
     font-size: 13px;
+    line-height: 1.5;
+    padding: 0 12px;
   }
 }
 

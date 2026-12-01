@@ -51,7 +51,9 @@ export default function HowItWorks({ region }: HowItWorksProps = {}) {
   const isUs = currentRegion === 'us';
   const isIn = currentRegion === 'in';
 
-  const steps = isUs
+  const steps = isIn
+    ? IN_HOME_COPY.howItWorks.steps
+    : isUs
     ? US_HOME_COPY.howItWorks.steps
     : isNz
     ? NZ_HOME_COPY.howItWorks.steps
@@ -61,7 +63,9 @@ export default function HowItWorks({ region }: HowItWorksProps = {}) {
     ? AU_HOME_COPY.howItWorks.steps
     : defaultSteps;
 
-  const eyebrow = isUs
+  const eyebrow = isIn
+    ? IN_HOME_COPY.howItWorks.eyebrow
+    : isUs
     ? US_HOME_COPY.howItWorks.eyebrow
     : isNz
     ? NZ_HOME_COPY.howItWorks.eyebrow
@@ -71,7 +75,9 @@ export default function HowItWorks({ region }: HowItWorksProps = {}) {
     ? AU_HOME_COPY.howItWorks.eyebrow
     : 'Simple Process';
 
-  const title = isUs
+  const title = isIn
+    ? IN_HOME_COPY.howItWorks.title
+    : isUs
     ? US_HOME_COPY.howItWorks.title
     : isNz
     ? NZ_HOME_COPY.howItWorks.title
@@ -81,7 +87,9 @@ export default function HowItWorks({ region }: HowItWorksProps = {}) {
     ? AU_HOME_COPY.howItWorks.title
     : 'How TutorExel Works';
 
-  const intro = isUs
+  const intro = isIn
+    ? IN_HOME_COPY.howItWorks.intro
+    : isUs
     ? US_HOME_COPY.howItWorks.intro
     : isNz
     ? NZ_HOME_COPY.howItWorks.intro

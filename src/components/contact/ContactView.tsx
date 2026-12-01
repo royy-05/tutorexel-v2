@@ -39,6 +39,14 @@ const interests = [
   "Guitar Lessons",
 ];
 
+const inAfterSubmitSteps = [
+  "We review your enquiry and match your inquiry with the right subject team.",
+  "We help schedule a free diagnostic assessment or free trial class in IST.",
+  "Your child attends a 60-minute live online trial class.",
+  "You receive diagnostic feedback and recommended focus areas.",
+  "Choose a Group Class (4 to 6 students) or One-to-One Class plan when you are ready.",
+];
+
 const afterSubmitSteps = [
   "We review your form and match your child with the right tutor (within 2 hours).",
   "We schedule a free assessment to understand your child's current level.",
@@ -91,6 +99,8 @@ export default function ContactView({ region }: { region: RegionCode }) {
     ? CA_CONTACT_COPY.whatHappensNext.steps
     : isNz
     ? NZ_CONTACT_COPY.whatHappensNext.steps
+    : isIn
+    ? inAfterSubmitSteps
     : afterSubmitSteps;
 
   const [formData, setFormData] = useState({
@@ -318,6 +328,8 @@ export default function ContactView({ region }: { region: RegionCode }) {
                         ? CA_CONTACT_COPY.contactDetails.replyTime.value
                         : isNz
                         ? NZ_CONTACT_COPY.contactDetails.replyTime
+                        : isIn
+                        ? "Support available during IST hours"
                         : "We typically respond within 2 hours"}
                     </p>
                   </div>
@@ -390,7 +402,13 @@ export default function ContactView({ region }: { region: RegionCode }) {
                     </div>
                     <div className="contact-form__grid">
                       <div className="contact-form__field">
+                        {isIn && (
+                          <label htmlFor="contact-parent-name" className="contact-form__label">
+                            Parent&apos;s Full Name *
+                          </label>
+                        )}
                         <input
+                          id="contact-parent-name"
                           type="text"
                           required
                           value={formData.parentName}
@@ -405,13 +423,21 @@ export default function ContactView({ region }: { region: RegionCode }) {
                               ? US_CONTACT_COPY.form.parentNamePlaceholder
                               : isCa
                               ? CA_CONTACT_COPY.form.parentNamePlaceholder
+                              : isIn
+                              ? "e.g. Rahul Sharma"
                               : "Parent's Full Name *"
                           }
                         />
                       </div>
 
                       <div className="contact-form__field">
+                        {isIn && (
+                          <label htmlFor="contact-email" className="contact-form__label">
+                            Email Address *
+                          </label>
+                        )}
                         <input
+                          id="contact-email"
                           type="email"
                           required
                           value={formData.email}
@@ -426,13 +452,21 @@ export default function ContactView({ region }: { region: RegionCode }) {
                               ? US_CONTACT_COPY.form.emailPlaceholder
                               : isCa
                               ? CA_CONTACT_COPY.form.emailPlaceholder
+                              : isIn
+                              ? "e.g. rahul@example.com"
                               : "Email Address *"
                           }
                         />
                       </div>
 
                       <div className="contact-form__field">
+                        {isIn && (
+                          <label htmlFor="contact-phone" className="contact-form__label">
+                            Phone / WhatsApp (+91) *
+                          </label>
+                        )}
                         <input
+                          id="contact-phone"
                           type="tel"
                           required
                           value={formData.phone}
@@ -449,13 +483,21 @@ export default function ContactView({ region }: { region: RegionCode }) {
                               ? CA_CONTACT_COPY.form.mobilePlaceholder
                               : isNz
                               ? NZ_CONTACT_COPY.form.placeholders.phone
+                              : isIn
+                              ? "+91 98765 43210"
                               : "Phone / WhatsApp Number *"
                           }
                         />
                       </div>
 
                       <div className="contact-form__field">
+                        {isIn && (
+                          <label htmlFor="contact-child-name" className="contact-form__label">
+                            Child&apos;s Full Name *
+                          </label>
+                        )}
                         <input
+                          id="contact-child-name"
                           type="text"
                           required
                           value={formData.childName}
@@ -470,6 +512,8 @@ export default function ContactView({ region }: { region: RegionCode }) {
                               ? US_CONTACT_COPY.form.childNamePlaceholder
                               : isCa
                               ? CA_CONTACT_COPY.form.childNamePlaceholder
+                              : isIn
+                              ? "e.g. Aarav"
                               : "Child's Full Name *"
                           }
                         />
@@ -616,7 +660,7 @@ export default function ContactView({ region }: { region: RegionCode }) {
                             }
                             style={{ width: "16px", height: "16px", cursor: "pointer" }}
                           />
-                          <span>Receive updates on WhatsApp</span>
+                          <span>I agree to receive enquiry and class updates on WhatsApp (optional).</span>
                         </label>
                       </div>
                     )}
@@ -632,6 +676,8 @@ export default function ContactView({ region }: { region: RegionCode }) {
                         ? CA_CONTACT_COPY.form.submitButtonText
                         : isNz
                         ? NZ_CONTACT_COPY.form.submitButton
+                        : isIn
+                        ? "Submit Enquiry"
                         : "Book Your Free Trial Class"}
                     </button>
 

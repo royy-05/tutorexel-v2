@@ -104,7 +104,7 @@ export default function IndiaFreeTrialForm({ onSuccess, className = "" }: IndiaF
         </h3>
         <p style={{ color: "#15803d", fontSize: "15px", lineHeight: 1.5, margin: 0 }}>
           Thank you! We have received your request for <strong>{formData.yearLevel} ({formData.board})</strong>.
-          Our team will reach out shortly on WhatsApp or phone to confirm your lesson slot.
+          Our team will contact you to confirm your preferred trial time slot.
         </p>
       </div>
     );
@@ -145,12 +145,13 @@ export default function IndiaFreeTrialForm({ onSuccess, className = "" }: IndiaF
         </div>
       )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "12px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px", marginBottom: "12px" }}>
         <div>
-          <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
+          <label htmlFor="in-trial-parent" style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
             Parent Name *
           </label>
           <input
+            id="in-trial-parent"
             type="text"
             required
             placeholder="e.g. Rahul Sharma"
@@ -161,10 +162,11 @@ export default function IndiaFreeTrialForm({ onSuccess, className = "" }: IndiaF
         </div>
 
         <div>
-          <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
+          <label htmlFor="in-trial-email" style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
             Email Address *
           </label>
           <input
+            id="in-trial-email"
             type="email"
             required
             placeholder="e.g. rahul@example.com"
@@ -176,10 +178,11 @@ export default function IndiaFreeTrialForm({ onSuccess, className = "" }: IndiaF
       </div>
 
       <div style={{ marginBottom: "12px" }}>
-        <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
-          Mobile Number *
+        <label htmlFor="in-trial-phone" style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
+          Mobile Number (+91) *
         </label>
         <input
+          id="in-trial-phone"
           type="tel"
           required
           placeholder="+91 98765 43210"
@@ -189,12 +192,13 @@ export default function IndiaFreeTrialForm({ onSuccess, className = "" }: IndiaF
         />
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px", marginBottom: "12px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px", marginBottom: "12px" }}>
         <div>
-          <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
+          <label htmlFor="in-trial-class" style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
             Class *
           </label>
           <select
+            id="in-trial-class"
             value={formData.yearLevel}
             onChange={(e) => setFormData({ ...formData, yearLevel: e.target.value })}
             style={{ width: "100%", padding: "8px 12px", borderRadius: "6px", border: "1px solid #d1d5db", fontSize: "14px", background: "#fff" }}
@@ -206,10 +210,11 @@ export default function IndiaFreeTrialForm({ onSuccess, className = "" }: IndiaF
         </div>
 
         <div>
-          <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
+          <label htmlFor="in-trial-board" style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
             Board *
           </label>
           <select
+            id="in-trial-board"
             value={formData.board}
             onChange={(e) => setFormData({ ...formData, board: e.target.value })}
             style={{ width: "100%", padding: "8px 12px", borderRadius: "6px", border: "1px solid #d1d5db", fontSize: "14px", background: "#fff" }}
@@ -221,25 +226,31 @@ export default function IndiaFreeTrialForm({ onSuccess, className = "" }: IndiaF
       </div>
 
       <div style={{ marginBottom: "12px" }}>
-        <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
+        <label htmlFor="in-trial-subject" style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
           Subject *
         </label>
         <select
+          id="in-trial-subject"
           value={formData.subject}
           onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
           style={{ width: "100%", padding: "8px 12px", borderRadius: "6px", border: "1px solid #d1d5db", fontSize: "14px", background: "#fff" }}
         >
           {subjectOptions.map((s) => (
-            <option key={s} value={s}>{s}</option>
+            <option key={s} value={s}>
+              {s === "Science" && ["Class 2", "Class 3", "Class 4", "Class 5"].includes(formData.yearLevel)
+                ? "Science / EVS"
+                : s}
+            </option>
           ))}
         </select>
       </div>
 
       <div style={{ marginBottom: "14px" }}>
-        <label style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
+        <label htmlFor="in-trial-slot" style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "#374151", marginBottom: "4px" }}>
           Preferred IST Time Slot *
         </label>
         <select
+          id="in-trial-slot"
           value={formData.slot}
           onChange={(e) => setFormData({ ...formData, slot: e.target.value })}
           style={{ width: "100%", padding: "8px 12px", borderRadius: "6px", border: "1px solid #d1d5db", fontSize: "14px", background: "#fff" }}
@@ -251,14 +262,15 @@ export default function IndiaFreeTrialForm({ onSuccess, className = "" }: IndiaF
       </div>
 
       <div style={{ marginBottom: "18px" }}>
-        <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", cursor: "pointer", color: "#4b5563" }}>
+        <label htmlFor="in-trial-wa" style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "13px", cursor: "pointer", color: "#4b5563" }}>
           <input
+            id="in-trial-wa"
             type="checkbox"
             checked={formData.whatsappOptIn}
             onChange={(e) => setFormData({ ...formData, whatsappOptIn: e.target.checked })}
             style={{ width: "16px", height: "16px", cursor: "pointer" }}
           />
-          <span>Receive updates on WhatsApp</span>
+          <span>I agree to receive trial booking updates and reminders on WhatsApp (optional).</span>
         </label>
       </div>
 

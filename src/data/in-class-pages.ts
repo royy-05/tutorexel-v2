@@ -1380,7 +1380,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
     },
     hero: {
       h1: "Complete Class 6 Online Tuition",
-      subheading: "Live interactive classes for Maths, English and Science/EVS aligned with CBSE and ICSE school curricula.",
+      subheading: "Live interactive classes for Maths, English and Science aligned with CBSE and ICSE school curricula.",
       primaryBtn: "Book Free Trial",
       secondaryBtn: "View Learning Units",
     },
@@ -1482,7 +1482,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-6/science",
             learningUnits: [
           {
@@ -1595,7 +1595,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-6/science",
             learningUnits: [
           {
@@ -1710,7 +1710,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
     },
     hero: {
       h1: "Complete Class 7 Online Tuition",
-      subheading: "Live interactive classes for Maths, English and Science/EVS aligned with CBSE and ICSE school curricula.",
+      subheading: "Live interactive classes for Maths, English and Science aligned with CBSE and ICSE school curricula.",
       primaryBtn: "Book Free Trial",
       secondaryBtn: "View Learning Units",
     },
@@ -1812,7 +1812,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-7/science",
             learningUnits: [
           {
@@ -1925,7 +1925,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-7/science",
             learningUnits: [
           {
@@ -2040,7 +2040,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
     },
     hero: {
       h1: "Complete Class 8 Online Tuition",
-      subheading: "Live interactive classes for Maths, English and Science/EVS aligned with CBSE and ICSE school curricula.",
+      subheading: "Live interactive classes for Maths, English and Science aligned with CBSE and ICSE school curricula.",
       primaryBtn: "Book Free Trial",
       secondaryBtn: "View Learning Units",
     },
@@ -2142,7 +2142,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-8/science",
             learningUnits: [
           {
@@ -2255,7 +2255,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-8/science",
             learningUnits: [
           {
@@ -2370,7 +2370,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
     },
     hero: {
       h1: "Complete Class 9 Online Tuition",
-      subheading: "Live interactive classes for Maths, English and Science/EVS aligned with CBSE and ICSE school curricula.",
+      subheading: "Live interactive classes for Maths, English and Science aligned with CBSE and ICSE school curricula.",
       primaryBtn: "Book Free Trial",
       secondaryBtn: "View Learning Units",
     },
@@ -2472,7 +2472,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-9/science",
             learningUnits: [
           {
@@ -2585,7 +2585,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-9/science",
             learningUnits: [
           {
@@ -2802,7 +2802,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-10/science",
             learningUnits: [
           {
@@ -2915,7 +2915,7 @@ export const IN_CLASS_PAGES_DATA: Record<string, InClassPageData> = {
           },
           {
             id: "science",
-            label: "Science/EVS",
+            label: "Science",
             href: "/in/subjects/class-10/science",
             learningUnits: [
           {

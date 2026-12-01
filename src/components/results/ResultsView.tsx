@@ -29,7 +29,7 @@ export default function ResultsView({ region }: { region: RegionCode }) {
             <div className="results-hero__content">
               <h1 className="results-hero__title">
                 Student Growth &amp;{" "}
-                <span className="results-hero__title-highlight">Verified Results</span>
+                <span className="results-hero__title-highlight">Results</span>
               </h1>
               <p className="results-hero__subtitle">
                 Academic progress reports and verified board results for our CBSE and ICSE cohorts in India are coming soon.

@@ -65,7 +65,9 @@ export default function FAQ({ region }: FAQProps = {}) {
     setOpenIndex(openIndex === index ? -1 : index);
   };
 
-  const faqs = isUs
+  const faqs = isIn
+    ? IN_HOME_COPY.faq.items
+    : isUs
     ? US_HOME_COPY.faq.items
     : isNz
     ? NZ_HOME_COPY.faq.items
@@ -75,7 +77,9 @@ export default function FAQ({ region }: FAQProps = {}) {
     ? AU_HOME_COPY.faq.items
     : defaultFaqData;
 
-  const eyebrow = isUs
+  const eyebrow = isIn
+    ? IN_HOME_COPY.faq.eyebrow
+    : isUs
     ? US_HOME_COPY.faq.eyebrow
     : isNz
     ? NZ_HOME_COPY.faq.eyebrow
@@ -85,7 +89,9 @@ export default function FAQ({ region }: FAQProps = {}) {
     ? AU_HOME_COPY.faq.eyebrow
     : 'Got Questions?';
 
-  const title = isUs
+  const title = isIn
+    ? IN_HOME_COPY.faq.title
+    : isUs
     ? US_HOME_COPY.faq.title
     : isNz
     ? NZ_HOME_COPY.faq.title
@@ -95,7 +101,9 @@ export default function FAQ({ region }: FAQProps = {}) {
     ? AU_HOME_COPY.faq.title
     : 'Frequently Asked Questions';
 
-  const intro = isUs
+  const intro = isIn
+    ? IN_HOME_COPY.faq.intro
+    : isUs
     ? US_HOME_COPY.faq.intro
     : isNz
     ? NZ_HOME_COPY.faq.intro

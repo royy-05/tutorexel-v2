@@ -10,9 +10,11 @@ export const IN_HOME_COPY = {
     titlePrefix: "Online Tutoring in India With ",
     titleHighlight: "Real Results",
     subtext: "Live online classes with qualified teachers, aligned to CBSE and ICSE curricula with Olympiad and school exam preparation.",
-    primaryCta: "Claim Your FREE Trial Class",
+    primaryCta: "Book Free Trial",
+    primaryCtaHref: "/free-trial",
     secondaryCta: "Enrol Now",
     secondaryCtaHref: "/enroll",
+    imageAlt: "Indian school students learning online with a TutorExel teacher",
     badges: [
       {
         id: "verified",
@@ -177,7 +179,7 @@ export const IN_HOME_COPY = {
     eyebrow: "Simple Pricing",
     title: "Pick the Right Plan",
     line1: "Save 10% on our Premium Group Plan!",
-    line2: "Transparent monthly billing in INR. No lock-in contracts.",
+    line2: "Transparent monthly billing in INR for Classes 2 to 10.",
     footnote: "Pricing excludes any taxes unless otherwise specified.",
     countryTabs: [
       { label: "India", href: "/in/pricing", code: "in", flag: "https://flagcdn.com/80x60/in.png", active: true },
@@ -196,7 +198,7 @@ export const IN_HOME_COPY = {
         period: "per month (8 classes)",
         popular: true,
         borderColor: "orange",
-        ctaText: "Book a Free Trial",
+        ctaText: "Book Free Trial",
         ctaHref: "/free-trial",
         features: [
           "Small-group instruction (4 to 6 students)",
@@ -218,12 +220,12 @@ export const IN_HOME_COPY = {
         period: "per class",
         popular: false,
         borderColor: "dark",
-        ctaText: "Book 1:1 Class",
+        ctaText: "Enrol Now",
         ctaHref: "/enroll?offering=live-online-coaching&type=one-to-one&currency=INR",
         features: [
           "Fully personalised 1:1 instruction",
           "Flexible scheduling as required",
-          "Pay per class with no fixed commitment",
+          "Pay per class with flexible booking",
           "60-minute dedicated sessions",
           "CBSE & ICSE curriculum aligned",
           "Customised pacing & individual attention",
@@ -242,7 +244,7 @@ export const IN_HOME_COPY = {
         period: "per month (24 classes)",
         popular: false,
         borderColor: "dark",
-        ctaText: "Enrol in Premium Plan",
+        ctaText: "Enrol Now",
         ctaHref: "/enroll?offering=premium-plan&currency=INR",
         features: [
           "All 3 subjects: Maths, English & Science",
@@ -290,8 +292,8 @@ export const IN_HOME_COPY = {
   },
   cta: {
     title: "Ready to Help Your Child Excel in CBSE & ICSE?",
-    description: "Join families across India who trust TutorExel for structured learning. Book your free trial class today, no credit card required.",
-    buttonText: "Book a Free Trial",
+    description: "Structured live online Maths, English and Science tutoring for Classes 2 to 10. Book your free trial class today.",
+    buttonText: "Book Free Trial",
     phone: null,
   },
 };

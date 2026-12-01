@@ -71,7 +71,7 @@ export const IN_EXAM_PREP_DATA: Record<string, InExamPrepPageData> = {
       },
       {
         question: "What subjects are included in school exam preparation?",
-        answer: "Our core programmes cover Mathematics, Science and Environmental Studies, and English language and literature.",
+        answer: "Our core programmes cover Mathematics, Science and English.",
       },
       {
         question: "Can parents track performance and improvement?",
@@ -81,10 +81,10 @@ export const IN_EXAM_PREP_DATA: Record<string, InExamPrepPageData> = {
   },
   "olympiad": {
     slug: "olympiad",
-    badge: "Competitive Aptitude",
+    badge: "Olympiad Preparation",
     title: "Olympiad Preparation",
-    heading: "Rigorous Olympiad Preparation in Maths, Science & English",
-    subheading: "Develop higher-order thinking, logical deduction and competitive exam speed with specialized live tutoring and timed mock tests.",
+    heading: "Olympiad Preparation in Maths, Science & English",
+    subheading: "Develop higher-order thinking, logical deduction and competitive problem-solving speed with live tutoring and timed mock tests.",
     targetClasses: "Classes 2 to 10",
     coverageHeading: "Key Areas Covered in Olympiad Coaching",
     coverageSummary: "Our Olympiad training builds analytical competence beyond conventional school questions.",
@@ -139,10 +139,10 @@ export const IN_EXAM_PREP_DATA: Record<string, InExamPrepPageData> = {
   },
   "school-entrance": {
     slug: "school-entrance",
-    badge: "School Admission Prep",
+    badge: "School Entrance Prep",
     title: "School Entrance Preparation",
-    heading: "Comprehensive School Entrance & Admission Test Preparation",
-    subheading: "Tailored coaching for admission assessments in Mathematics, English language and general mental aptitude for Classes 5 to 9.",
+    heading: "School Entrance & Admission Test Preparation",
+    subheading: "Structured coaching for admission assessments in Maths, English and logical reasoning for Classes 5 to 9.",
     targetClasses: "Classes 5 to 9",
     coverageHeading: "Syllabus Areas for School Entrance Tests",
     coverageSummary: "Structured preparation focusing on core competencies evaluated during competitive school entrance evaluations.",
@@ -225,8 +225,8 @@ export const IN_EXAM_PREP_DATA: Record<string, InExamPrepPageData> = {
         description: "Regular formative assessments that test concept retention, application agility and problem-solving efficiency.",
       },
       {
-        title: "Supportive Mentorship",
-        description: "Passionate educators who nurture genuine intellectual curiosity while reinforcing disciplined study habits.",
+        title: "Mentorship and Study Habits",
+        description: "Supportive guidance that builds curiosity and structured study habits.",
       },
     ],
     suitabilityText: "Best suited for students in Classes 5 to 10 who have strong school fundamentals and want an academic challenge that prepares them for future competitive journeys.",

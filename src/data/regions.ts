@@ -2,11 +2,11 @@ import { AU_PRICING_DATA, US_PRICING_DATA, CA_PRICING_DATA, NZ_PRICING_DATA, IN_
 
 export type RegionCode = "au" | "us" | "ca" | "nz" | "in";
 
-export const COMPANY_ADDRESS = "17 Statham View, Cranbourne West, Victoria 3977, Australia";
+export const COMPANY_ADDRESS = "Cranbourne West, Victoria 3977, Australia";
 
 export interface CompanyPostalAddress {
   "@type": "PostalAddress";
-  streetAddress: string;
+  streetAddress?: string;
   addressLocality: string;
   addressRegion: string;
   postalCode: string;
@@ -15,7 +15,6 @@ export interface CompanyPostalAddress {
 
 export const COMPANY_POSTAL_ADDRESS: CompanyPostalAddress = {
   "@type": "PostalAddress",
-  streetAddress: "17 Statham View",
   addressLocality: "Cranbourne West",
   addressRegion: "VIC",
   postalCode: "3977",
@@ -812,9 +811,9 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
       premium: { amount: "15120", originalAmount: "16800", discountBadge: "Save 10%", currency: "₹", period: "month" },
     },
     hero: {
-      title: "Online Tutoring for",
-      titleHighlight: "Classes 2 to 10",
-      subtitle: "Live online Maths, English and Science tutoring aligned with CBSE and ICSE curricula. Small groups and personalised 1-on-1 classes with expert teachers.",
+      title: "TutorExel Blog for",
+      titleHighlight: "Indian Students",
+      subtitle: "CBSE and ICSE study guides, Olympiad preparation tips and parent resources for Classes 2 to 10.",
       searchPlaceholder: "Search by Class or Subject...",
       popularTags: ["Class 10 CBSE", "Class 10 ICSE", "Class 9 Maths", "Class 8 Science", "Olympiad Prep"],
     },
@@ -861,7 +860,8 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
           id: IN_PRICING_DATA.tutoring.id,
           name: IN_PRICING_DATA.tutoring.name,
           subtitle: IN_PRICING_DATA.tutoring.subtitle,
-          featured: false,
+          badge: "Most Popular",
+          featured: true,
           themeCategory: "inside",
           amount: IN_PRICING_DATA.tutoring.amountNumber,
           periodText: "₹/month",
@@ -901,7 +901,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
           id: IN_PRICING_DATA.premium.id,
           name: IN_PRICING_DATA.premium.name,
           subtitle: IN_PRICING_DATA.premium.subtitle,
-          featured: true,
+          featured: false,
           themeCategory: "parents",
           amount: IN_PRICING_DATA.premium.amountNumber,
           originalAmount: IN_PRICING_DATA.premium.originalAmountNumber,
@@ -924,9 +924,9 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
     },
     finalCta: {
       heading: "Ready to See Your Child Excel?",
-      lede: "Join Indian families who trust TutorExel for structured CBSE and ICSE learning. Book your FREE trial class today, no credit card required.",
-      btnText: "Book Online Now",
-      btnHref: "/enroll",
+      lede: "Structured CBSE and ICSE live online classes for Classes 2 to 10. Book your free trial class today.",
+      btnText: "Book Free Trial",
+      btnHref: "/free-trial",
       phoneText: process.env.NEXT_PUBLIC_IN_PHONE || "",
       phoneHref: process.env.NEXT_PUBLIC_IN_WHATSAPP || "",
     },

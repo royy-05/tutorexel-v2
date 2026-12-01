@@ -289,7 +289,7 @@ export default function CoCurricularView({ region }: { region: RegionCode }) {
                 <RegionLink href={copy.finalCta.button.href} region={currentRegion} className="cta__btn">
                   {copy.finalCta.button.text}
                 </RegionLink>
-                {copy.finalCta.whatsapp && (
+                {copy.finalCta.whatsapp && copy.finalCta.whatsapp.href !== "#" && (
                   <a href={copy.finalCta.whatsapp.href} className="cta__phone">
                     <span className="cta__phone-icon">
                       <PhoneIcon />

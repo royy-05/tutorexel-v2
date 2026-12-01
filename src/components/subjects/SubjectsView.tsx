@@ -93,7 +93,30 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
     ? "Every lesson follows CBSE and ICSE curricula, matched to your child's Class level"
     : "Every lesson follows the Australian Curriculum, matched to your child's Year level";
 
-  const structuredSteps = isUs
+  const structuredSteps = isIn
+    ? [
+        {
+          number: 1,
+          title: "Diagnostic Assessment",
+          description: "A free diagnostic assessment aligned to CBSE and ICSE standards shows your child's strengths and learning gaps.",
+        },
+        {
+          number: 2,
+          title: "Custom Plan",
+          description: "We build a personalised learning plan around your child's Class level and school board (CBSE or ICSE).",
+        },
+        {
+          number: 3,
+          title: "Live Monthly Classes",
+          description: "8 live 60-minute classes per month per subject in small groups (4 to 6 students), or 24 classes per month on the Premium Group Plan.",
+        },
+        {
+          number: 4,
+          title: "Track Progress",
+          description: "Regular tests, chapter worksheets and parent progress updates track mastery across every unit.",
+        },
+      ]
+    : isUs
     ? [
         {
           number: 1,
@@ -162,7 +185,30 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
         },
       ];
 
-  const learningFeatures = isUs
+  const learningFeatures = isIn
+    ? [
+        {
+          title: "CBSE & ICSE Aligned:",
+          description: "Separate board-aligned pathways matched to your child's school curriculum.",
+        },
+        {
+          title: "Small Groups or 1-on-1:",
+          description: "Small-group batches of 4 to 6 students, or flexible 1-on-1 personalised classes.",
+        },
+        {
+          title: "60-Minute Live Classes:",
+          description: "8 live classes per month per subject in Group plans, or 24 classes per month in the Premium Plan.",
+        },
+        {
+          title: "Assessments & Mock Tests:",
+          description: "Diagnostic assessments, chapter practice tests and parent progress reports included.",
+        },
+        {
+          title: "Live Doubt Solving:",
+          description: "Interactive doubt clearing during live sessions to build lasting concept clarity.",
+        },
+      ]
+    : isUs
     ? [
         {
           title: "Curriculum Aligned:",
@@ -302,13 +348,17 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
               <div className="subject-banner__feature-card">
                 <h3 className="subject-banner__feature-title">Small Groups or 1-on-1</h3>
                 <p className="subject-banner__feature-desc">
-                  Up to 3 students per group for {regConfig.spellingPersonalised} attention, or private 1-on-1 sessions
+                  {isIn
+                    ? "Small-group batches of 4 to 6 students, or fully personalised 1-on-1 sessions"
+                    : `Up to 3 students per group for ${regConfig.spellingPersonalised} attention, or private 1-on-1 sessions`}
                 </p>
               </div>
               <div className="subject-banner__feature-card">
                 <h3 className="subject-banner__feature-title">60-Minute Live Sessions</h3>
                 <p className="subject-banner__feature-desc">
-                  4 structured sessions a month per subject with a dedicated tutor
+                  {isIn
+                    ? "8 live classes per month per subject in Group plans, or 24 classes per month across 3 subjects"
+                    : "4 structured sessions a month per subject with a dedicated tutor"}
                 </p>
               </div>
               <div className="subject-banner__feature-card">
@@ -323,16 +373,29 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
               <span className="subject-banner__check-item">{"\u2713"} Progress reports for parents</span>
               <span className="subject-banner__check-item">{"\u2713"} Free diagnostic assessment</span>
               <span className="subject-banner__check-item">{"\u2713"} Qualified tutors who adapt lessons to your child&apos;s school curriculum</span>
-              <span className="subject-banner__check-item">{"\u2713"} Flexible scheduling</span>
+              <span className="subject-banner__check-item">{"\u2713"} {isIn ? "IST evening & weekend batches" : "Flexible scheduling"}</span>
             </div>
 
             <div className="subject-banner__actions">
-              <a href={FREE_ASSESSMENT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
-                Book a Free Assessment
-              </a>
-              <RegionLink href="/pricing" region={region} className="btn btn-outline btn-lg">
-                Join Now
-              </RegionLink>
+              {isIn ? (
+                <>
+                  <RegionLink href="/free-trial" region="in" className="btn btn-primary btn-lg">
+                    Book Free Trial
+                  </RegionLink>
+                  <RegionLink href="/enroll" region="in" className="btn btn-outline btn-lg">
+                    Enrol Now
+                  </RegionLink>
+                </>
+              ) : (
+                <>
+                  <a href={FREE_ASSESSMENT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+                    Book a Free Assessment
+                  </a>
+                  <RegionLink href="/pricing" region={region} className="btn btn-outline btn-lg">
+                    Join Now
+                  </RegionLink>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -349,7 +412,9 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
               Find Your Child&apos;s {regConfig.yearLabel} Level
             </h2>
             <p className="subject-years__subtitle">
-              {isUs
+              {isIn
+                ? IN_HOME_COPY.yearLevels.intro
+                : isUs
                 ? "Every level includes Math, English and Science programs, across 4 quarters of 10 sessions each."
                 : isCa
                 ? "Every level includes Math, English and Science programs, across 4 terms of 10 sessions each."
@@ -397,7 +462,7 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
                     region={region}
                     className="subject-years__card-btn subject-years__card-btn--science"
                   >
-                    Science
+                    {isIn && level.year <= 5 ? "Science/EVS" : "Science"}
                   </RegionLink>
                 </div>
               </div>

@@ -9,11 +9,11 @@ export const IN_ABOUT_COPY = {
   ourStory: {
     badge: "Our Story",
     title: "Why TutorExel Exists",
-    p1: "As parents and educators, we noticed a common gap in tutoring across India. Many platforms simply connect students with unverified tutors, leaving lesson quality to chance. Teaching rarely follows a structured syllabus, learning gaps are overlooked, and families are pressured into expensive long-term annual lock-ins.",
+    p1: "As parents and educators, we noticed a common gap in tutoring across India. Many classes simply follow ad-hoc notes, leaving lesson quality to chance, overlooking conceptual learning gaps and offering limited diagnostic follow-up.",
     highlight: "TutorExel was built to deliver structured education.",
-    p2: "Every lesson is planned around your child's school curriculum, whether following CBSE or ICSE board textbooks. Students receive structured chapter worksheets, diagnostic assessments and regular revision. Parents receive clear progress updates so you always understand where your child excels and where they need support.",
+    p2: "Every lesson is planned around your child's school curriculum, aligned with CBSE or ICSE standards. Students receive diagnostic assessments, guided chapter practice and live doubt solving. Parents receive regular progress updates so you always understand where your child excels and where they need support.",
     quote:
-      "With qualified teachers who bring classroom and board experience, TutorExel provides the individual attention of private tuition with the discipline of a proven academic programme, billed monthly in INR with no lock-in.",
+      "With qualified teachers, TutorExel brings together CBSE and ICSE curriculum alignment, diagnostic assessments, live doubt solving and regular parent progress updates.",
   },
   ourApproach: {
     badge: "Our Approach",
@@ -68,7 +68,7 @@ export const IN_ABOUT_COPY = {
   cta: {
     title: "Ready to Watch Your Child Excel?",
     description:
-      "Join families across India who trust TutorExel for structured learning. Book a free trial lesson today, no credit card required.",
-    buttonText: "Book Online Now",
+      "Support your child's learning across CBSE and ICSE with structured live online classes. Book a free trial class today.",
+    buttonText: "Book Free Trial",
   },
 };

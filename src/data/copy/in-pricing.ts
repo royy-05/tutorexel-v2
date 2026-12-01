@@ -76,28 +76,27 @@ export const IN_PRICING_COPY = {
       "A qualified, trained tutor matched to your child's syllabus",
       "Lessons matched to your child's CBSE or ICSE school textbooks",
       "Regular progress updates and parent communication",
-      "Make-up lessons if your child misses a scheduled session",
-      "Flexible monthly enrolment with no annual lock-in",
+      "Convenient Indian Standard Time (IST) evening and weekend batches",
     ],
   },
   faq: {
     title: "Frequently Asked Questions",
     items: [
       {
-        question: "Is there any long-term commitment?",
-        answer: "No. Our group plans operate on a monthly billing cycle and one-to-one classes can be booked on a per-class basis. You can pause or cancel at any time.",
+        question: "How are classes billed for India plans?",
+        answer: "Group Classes are billed monthly at ₹5,600 per subject (8 classes per month), and One-to-One Classes are ₹1,500 per class.",
       },
       {
-        question: "What if my child misses a class?",
-        answer: "When notified in advance, we arrange a make-up session at a convenient slot in IST so your child does not fall behind.",
+        question: "What subjects and classes are covered?",
+        answer: "TutorExel covers Maths, English and Science for Classes 2 to 10 across CBSE and ICSE boards.",
       },
       {
         question: "How does the Premium Plan discount work?",
         answer: "The Premium Plan covers all 3 subjects (Maths, English and Science) with 24 monthly live classes. It includes a 10% discount, providing a monthly saving of ₹1,680 compared to 3 individual group plans.",
       },
       {
-        question: "Is the diagnostic assessment really free?",
-        answer: "Yes, completely free. Your child completes the assessment online, and you receive an evaluation report with no obligation to enrol.",
+        question: "Is the diagnostic assessment free?",
+        answer: "Yes. Your child completes a free diagnostic assessment online to understand their current strengths and focus areas.",
       },
       {
         question: "Which boards and classes do you teach?",

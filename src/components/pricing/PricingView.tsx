@@ -82,13 +82,13 @@ const inPricingPlans: PricingPlan[] = [
     borderColor: "orange",
     features: [
       "Small-group instruction (4 to 6 students)",
-      "8 live classes per month (2 per week)",
+      "8 live classes per month (1 subject)",
       "60-minute interactive sessions",
       "CBSE & ICSE curriculum aligned",
-      "Diagnostic assessment & learning gap report",
-      "Regular progress tests & reports",
+      "Diagnostic assessment & learning gap feedback",
+      "Regular progress tests & parent updates",
       "Live doubt solving during class",
-      "Weekly practice worksheets",
+      "Guided chapter practice & revision",
     ],
     buttonText: "Enrol in Group Class",
   },
@@ -102,14 +102,14 @@ const inPricingPlans: PricingPlan[] = [
     popular: false,
     borderColor: "dark",
     features: [
-      "Fully personalised 1:1 instruction",
-      "Flexible scheduling as required",
-      "Pay per class with no fixed commitment",
+      "Personalised 1:1 instruction",
+      "Flexible per-class booking",
       "60-minute dedicated sessions",
       "CBSE & ICSE curriculum aligned",
       "Customised pacing & individual attention",
-      "Comprehensive progress tracking",
-      "Live doubt clearing & homework help",
+      "Diagnostic assessment & progress tracking",
+      "Live doubt solving during class",
+      "Guided chapter practice & revision",
     ],
     buttonText: "Book 1:1 Class",
   },
@@ -131,8 +131,8 @@ const inPricingPlans: PricingPlan[] = [
       "60-minute interactive sessions",
       "CBSE & ICSE board-aligned learning",
       "10% package discount (save ₹1,680/month)",
-      "Diagnostic assessments for all 3 subjects",
-      "Comprehensive progress reports & test tracking",
+      "Diagnostic assessments across subjects",
+      "Regular progress updates & test tracking",
     ],
     buttonText: "Enrol in Premium Plan",
   },
@@ -267,6 +267,48 @@ function ArrowRight() {
     </svg>
   );
 }
+
+const inIncludedFeatures = [
+  "Diagnostic assessment to understand your child's current level",
+  "CBSE and ICSE curriculum-aligned Maths, English and Science",
+  "60-minute live online classes in small groups (4 to 6 students) or 1-on-1",
+  "Live doubt solving during every session",
+  "Regular progress tests and parent updates",
+  "Convenient Indian Standard Time (IST) evening and weekend batches",
+];
+
+const inFaqItems = [
+  {
+    question: "How much do Group Classes cost in India?",
+    answer:
+      "Group Classes are ₹5,600 per month per subject and include 8 live 60-minute classes per month (₹700 per class) in small batches of 4 to 6 students.",
+  },
+  {
+    question: "How does One-to-One Class pricing work?",
+    answer:
+      "One-to-One Classes are ₹1,500 per 60-minute class with flexible booking based on your child's subject needs.",
+  },
+  {
+    question: "What is included in the Premium Plan (Group)?",
+    answer:
+      "The Premium Plan (Group) covers all 3 core subjects (Maths, English and Science) with 24 live classes per month at ₹15,120 per month, saving 10% (₹1,680 off the ₹16,800 regular price).",
+  },
+  {
+    question: "Which boards and classes are covered?",
+    answer:
+      "Our India programmes support CBSE and ICSE students from Classes 2 to 10 in Maths, English and Science (with Science/EVS in Classes 2 to 5).",
+  },
+  {
+    question: "Can we try a free class or assessment before enrolling?",
+    answer:
+      "Yes. You can book a free diagnostic assessment or a free trial class online so our teachers can understand your child's learning needs first.",
+  },
+  {
+    question: "Does the listed pricing include taxes?",
+    answer:
+      "Pricing excludes any taxes unless otherwise specified.",
+  },
+];
 
 const includedFeatures = [
   "Free diagnostic assessment before you start",
@@ -408,6 +450,8 @@ function PricingContent({ region }: { region: RegionCode }) {
     ? CA_PRICING_COPY.included.features
     : isNz
     ? NZ_PRICING_COPY.included.features
+    : isIn
+    ? inIncludedFeatures
     : includedFeatures;
 
   const activeIncludedTitle = isAu
@@ -436,6 +480,8 @@ function PricingContent({ region }: { region: RegionCode }) {
     ? CA_PRICING_COPY.faqs
     : isNz
     ? NZ_PRICING_COPY.faq.items
+    : isIn
+    ? inFaqItems
     : faqItems;
 
   const handlePlanParam = (planParam: string) => {
@@ -563,7 +609,7 @@ function PricingContent({ region }: { region: RegionCode }) {
                 : isNz
                 ? NZ_PRICING_COPY.hero.subtitle
                 : isIn
-                ? "Transparent INR pricing for Classes 2 to 10 across CBSE and ICSE. No contracts. Cancel anytime."
+                ? "Transparent INR pricing for Classes 2 to 10 across CBSE and ICSE. Choose Group Classes, One-to-One Classes, or our 3-subject Premium Plan."
                 : "No contracts. No hidden fees. Cancel anytime with 2 weeks notice."}
             </p>
           </div>
@@ -1005,7 +1051,11 @@ function PricingContent({ region }: { region: RegionCode }) {
         </div>
       </section>
 
-      {!isAu && !isUs && !isCa && !isNz && !isIn && <JsonLd data={createFaqSchema(faqItems)} />}
+      {isIn ? (
+        <JsonLd data={createFaqSchema(inFaqItems)} />
+      ) : (
+        !isAu && !isUs && !isCa && !isNz && <JsonLd data={createFaqSchema(faqItems)} />
+      )}
 
       <CTA
         region={region}

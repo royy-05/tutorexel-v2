@@ -222,7 +222,13 @@ export default function LegalPageView({
             {/* Bottom Contact Card */}
             {copy.contactBlock && (
               <div className="legal-contact">
-                <p className="legal-contact__title">{copy.contactBlock.title}</p>
+                {region === "in" ? (
+                  <h2 className="legal-contact__title" style={{ fontSize: "18px", margin: "0 0 12px" }}>
+                    {copy.contactBlock.title}
+                  </h2>
+                ) : (
+                  <p className="legal-contact__title">{copy.contactBlock.title}</p>
+                )}
                 <p>{copy.contactBlock.intro}</p>
                 {copy.contactBlock.company && (
                   <p>

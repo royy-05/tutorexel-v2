@@ -75,7 +75,7 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     },
     "in": {
       "title": "Online Tutoring Fees India | Monthly Plans | TutorExel",
-      "description": "Transparent monthly online tuition plans for Indian students in Classes 2 to 10. No lock-in contracts, free diagnostic test first. View plans and book a trial."
+      "description": "Monthly online tuition plans for Indian students in Classes 2 to 10 across CBSE and ICSE boards. Start with a free diagnostic test and book a trial today."
     }
   },
   "/contact": {
@@ -210,7 +210,7 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
 ,
     "in": {
       "title": "Book a Free Trial Class India | TutorExel",
-      "description": "Book a free 60-minute live online trial class for Classes 2 to 10 in India. Experience CBSE and ICSE learning with qualified teachers. No credit card needed."
+      "description": "Book a free 60-minute live online trial class for Classes 2 to 10 in India. Experience structured CBSE and ICSE teaching with our educators. Book online today."
     },
   },
   "/free-trial-booking": {
@@ -425,7 +425,7 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
     },
     "in": {
       "title": "Student Growth & Results | TutorExel Online Tutoring India",
-      "description": "See how structured CBSE and ICSE online tuition helps Indian students build confidence and lift exam marks. Read our learning approach and book a free trial."
+      "description": "Academic progress updates and cohort results for CBSE and ICSE students in India on TutorExel. Explore our diagnostic approach and book a free trial today."
     }
   },
   "/subscription": {

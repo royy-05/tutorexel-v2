@@ -11,8 +11,8 @@ import ProvinceChips from "@/components/shared/ProvinceChips";
 import "./Footer.css";
 
 const socialLinks = [
-  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61579444003084&rdid=qshk54k5w9JwWLWL&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Za9NLXEqM%2F#", icon: "/images/footer/Facebook.webp" },
-  { name: "Instagram", href: "https://www.instagram.com/tutorexellearning?igsh=MWNrejdyMWtyd2lsOQ%3D%3D%20https%3A%2F%2Fwww.facebook.com%2Fshare%2F1Za9NLXEqM%2F", icon: "/images/footer/Instragarm.webp" },
+  { name: "Facebook", href: "https://www.facebook.com/profile.php?id=61579444003084", icon: "/images/footer/Facebook.webp" },
+  { name: "Instagram", href: "https://www.instagram.com/tutorexellearning/", icon: "/images/footer/Instragarm.webp" },
   { name: "LinkedIn", href: "https://www.linkedin.com/company/tutor-exel", icon: "/images/footer/Linkedin.webp" },
   // { name: "Twitter", href: "#", icon: "/images/footer/Twitter.webp" },
   // { name: "YouTube", href: "#", icon: "/images/footer/YouTube.webp" },
@@ -164,7 +164,7 @@ export default function Footer() {
                 />
               </Link>
               <p className="footer__description">
-                Online Tutoring Across excellence. Helping
+                Online Tutoring Across {currentRegionCode === "us" ? "the United States" : config.countryName}. Helping
                 students achieve their full potential through {config.spellingPersonalised},
                 curriculum-aligned education.
               </p>
@@ -204,7 +204,7 @@ export default function Footer() {
 
             {/* Quick Links */}
             <div className="footer__links">
-              <h4 className="footer__links-title">Quick Links</h4>
+              <h3 className="footer__links-title">Quick Links</h3>
               <div className="footer__links-list">
                 {quickLinks.map((link) => (
                   <Link key={link.label} href={toHref(link.href)}>
@@ -218,7 +218,7 @@ export default function Footer() {
             {currentRegionCode === "us" && (
               <>
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Exam Prep</h4>
+                  <h3 className="footer__links-title">Exam Prep</h3>
                   <div className="footer__links-list">
                     {usExamPrepFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -229,7 +229,7 @@ export default function Footer() {
                 </div>
 
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Online Tutoring</h4>
+                  <h3 className="footer__links-title">Online Tutoring</h3>
                   <div className="footer__links-list">
                     {usOnlineTutoringFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -245,7 +245,7 @@ export default function Footer() {
             {currentRegionCode === "ca" && (
               <>
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Exam Prep</h4>
+                  <h3 className="footer__links-title">Exam Prep</h3>
                   <div className="footer__links-list">
                     {caExamPrepFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -256,7 +256,7 @@ export default function Footer() {
                 </div>
 
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Online Tutoring</h4>
+                  <h3 className="footer__links-title">Online Tutoring</h3>
                   <div className="footer__links-list">
                     {caOnlineTutoringFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -272,7 +272,7 @@ export default function Footer() {
             {currentRegionCode === "nz" && (
               <>
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Exam Prep</h4>
+                  <h3 className="footer__links-title">Exam Prep</h3>
                   <div className="footer__links-list">
                     {nzExamPrepFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -283,7 +283,7 @@ export default function Footer() {
                 </div>
 
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Online Tutoring</h4>
+                  <h3 className="footer__links-title">Online Tutoring</h3>
                   <div className="footer__links-list">
                     {nzOnlineTutoringFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -300,7 +300,7 @@ export default function Footer() {
             {currentRegionCode === "in" && (
               <>
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Exam Prep</h4>
+                  <h3 className="footer__links-title">Exam Prep</h3>
                   <div className="footer__links-list">
                     {inExamPrepFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -311,7 +311,7 @@ export default function Footer() {
                 </div>
 
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Online Tutoring</h4>
+                  <h3 className="footer__links-title">Online Tutoring</h3>
                   <div className="footer__links-list">
                     {inOnlineTutoringFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -327,7 +327,7 @@ export default function Footer() {
             {currentRegionCode === "au" && (
               <>
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Exam Prep</h4>
+                  <h3 className="footer__links-title">Exam Prep</h3>
                   <div className="footer__links-list">
                     {auExamPrepFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -338,7 +338,7 @@ export default function Footer() {
                 </div>
 
                 <div className="footer__links">
-                  <h4 className="footer__links-title">Online Tutoring</h4>
+                  <h3 className="footer__links-title">Online Tutoring</h3>
                   <div className="footer__links-list">
                     {auOnlineTutoringFooterItems.map((item) => (
                       <Link key={item.href} href={toHref(item.href)}>
@@ -352,24 +352,33 @@ export default function Footer() {
 
             {/* Support */}
             <div className="footer__links">
-              <h4 className="footer__links-title">Support</h4>
+              <h3 className="footer__links-title">Support</h3>
               <div className="footer__links-list">
-                {/* Free Trial - Opens Calendly modal */}
-                <button
-                  type="button"
-                  onClick={openTrialModal}
-                  className="footer__link-button"
-                >
-                  Free Trial
-                </button>
-                {/* Free Assessment - External link (new tab) */}
-                <a
-                  href={FREE_ASSESSMENT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Free Assessment
-                </a>
+                {currentRegionCode === "in" ? (
+                  <>
+                    <Link href={toHref("/free-trial")}>Free Trial</Link>
+                    <Link href={toHref("/free-assessment")}>Free Assessment</Link>
+                  </>
+                ) : (
+                  <>
+                    {/* Free Trial - Opens Calendly modal */}
+                    <button
+                      type="button"
+                      onClick={openTrialModal}
+                      className="footer__link-button"
+                    >
+                      Free Trial
+                    </button>
+                    {/* Free Assessment - External link (new tab) */}
+                    <a
+                      href={FREE_ASSESSMENT_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Free Assessment
+                    </a>
+                  </>
+                )}
                 {supportLinks.map((link) => (
                   <Link key={link.label} href={toHref(link.href)}>
                     {link.label}
@@ -380,7 +389,7 @@ export default function Footer() {
 
             {/* Legal */}
             <div className="footer__links">
-              <h4 className="footer__links-title">Legal</h4>
+              <h3 className="footer__links-title">Legal</h3>
               <div className="footer__links-list">
                 {legalLinks.map((link) => (
                   <Link key={link.label} href={toHref(link.href)}>

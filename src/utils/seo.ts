@@ -212,7 +212,11 @@ export function buildMetadata({
           url: "/images/banner/og-image.webp",
           width: 1200,
           height: 630,
-          alt: ogImageAlt || `TutorExel - ${finalTitle}`,
+          alt:
+            ogImageAlt ||
+            (region === "in"
+              ? `TutorExel India online tutoring banner: ${finalTitle}`
+              : `TutorExel - ${finalTitle}`),
         },
       ],
     },

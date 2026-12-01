@@ -275,7 +275,7 @@ export default function Header() {
                             className="navbar__mega-subject"
                             onClick={() => setMenuOpen(false)}
                           >
-                            Science
+                            {currentRegion === "in" && sy.lvl <= 5 ? "Science/EVS" : "Science"}
                           </Link>
                         </div>
                       ))}

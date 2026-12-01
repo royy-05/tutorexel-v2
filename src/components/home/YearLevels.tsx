@@ -63,7 +63,9 @@ export default function YearLevels({ region }: YearLevelsProps) {
     },
   ];
 
-  const yearLevels = isUs
+  const yearLevels = isIn
+    ? IN_HOME_COPY.yearLevels.years
+    : isUs
     ? US_HOME_COPY.yearLevels.years
     : isNz
     ? NZ_HOME_COPY.yearLevels.years
@@ -73,7 +75,9 @@ export default function YearLevels({ region }: YearLevelsProps) {
     ? AU_HOME_COPY.yearLevels.years
     : defaultYearLevels;
 
-  const eyebrowText = isUs
+  const eyebrowText = isIn
+    ? IN_HOME_COPY.yearLevels.eyebrow
+    : isUs
     ? US_HOME_COPY.yearLevels.eyebrow
     : isNz
     ? NZ_HOME_COPY.yearLevels.eyebrow
@@ -83,7 +87,9 @@ export default function YearLevels({ region }: YearLevelsProps) {
     ? AU_HOME_COPY.yearLevels.eyebrow
     : `Choose Your ${levelWord} Level`;
 
-  const titleText = isUs
+  const titleText = isIn
+    ? IN_HOME_COPY.yearLevels.title
+    : isUs
     ? US_HOME_COPY.yearLevels.title
     : isNz
     ? NZ_HOME_COPY.yearLevels.title
@@ -93,7 +99,9 @@ export default function YearLevels({ region }: YearLevelsProps) {
     ? AU_HOME_COPY.yearLevels.title
     : `Select Your Child's ${levelWord} Level`;
 
-  const introText = isUs
+  const introText = isIn
+    ? IN_HOME_COPY.yearLevels.intro
+    : isUs
     ? US_HOME_COPY.yearLevels.intro
     : isNz
     ? NZ_HOME_COPY.yearLevels.intro
@@ -144,7 +152,7 @@ export default function YearLevels({ region }: YearLevelsProps) {
                       {mathLabel}
                     </RegionLink>
                     <RegionLink href={getSubjectHref(level.year, "science", currentRegion)} region={currentRegion} className="subject-years__card-btn subject-years__card-btn--science">
-                      Science
+                      {isIn && level.year <= 5 ? "Science/EVS" : "Science"}
                     </RegionLink>
                   </div>
                 ) : (

@@ -90,6 +90,102 @@ const howItWorksSteps = [
   },
 ];
 
+const inMathReportData = [
+  { label: "Number Operations", percentage: 100, status: "Strong", level: "mastery" },
+  { label: "Fractions & Decimals", percentage: 89, status: "Proficient", level: "proficient" },
+  { label: "Algebra & Equations", percentage: 76, status: "Proficient", level: "proficient" },
+  { label: "Geometry", percentage: 50, status: "Developing", level: "developing" },
+  { label: "Mensuration & Data", percentage: 50, status: "Developing", level: "developing" },
+];
+
+const inMathInsights = {
+  strengths: [
+    { name: "Number Operations", percentage: 100, desc: "Strong fluency with multi-digit calculations and number properties." },
+    { name: "Fractions & Decimals", percentage: 89, desc: "Solid understanding of fraction comparisons and decimal operations." },
+  ],
+  areasForImprovement: [
+    { name: "Geometry", percentage: 50, desc: "Needs more guided practice with shapes, angles and geometric properties." },
+    { name: "Mensuration & Data", percentage: 50, desc: "Requires structured practice with area, perimeter and chart interpretation." },
+  ],
+  recommendation: "Focus areas identified: Geometry and Mensuration & Data (both at 50%). Recommended next steps: consolidate core concepts with guided problem solving and chapter revision aligned to the student's CBSE or ICSE class syllabus.",
+};
+
+const inEnglishInsights = {
+  strengths: [
+    { name: "Reading", percentage: 88, desc: "Confident decoding, fluency and factual reading comprehension." },
+    { name: "Grammar & Mechanics", percentage: 88, desc: "Strong sentence structure, punctuation and grammar usage." },
+    { name: "Writing Strategies", percentage: 88, desc: "Good grasp of organising and expressing written ideas clearly." },
+  ],
+  areasForImprovement: [
+    { name: "Vocabulary", percentage: 63, desc: "Needs regular practice building word meanings and contextual usage." },
+    { name: "Reading Comprehension & Literature", percentage: 63, desc: "Requires deeper practice with inference questions and text analysis." },
+  ],
+  recommendation: "Focus areas: Vocabulary and Reading Comprehension (both at 63%). Build daily vocabulary practice and structured comprehension exercises alongside regular Class 5 school reading.",
+};
+
+const inLevelDefinitions = [
+  { level: 1, range: "0 - <25%", label: "Needs Support", desc: "Revisit foundational concepts step by step with guided worked examples.", color: "#c0392b", bg: "#fdecea" },
+  { level: 2, range: "25 - <50%", label: "Beginning", desc: "Build core fundamentals through structured explanations and scaffolded exercises.", color: "#e67e22", bg: "#fef0e6" },
+  { level: 3, range: "50 - <75%", label: "Developing", desc: "Consolidate key class topics with targeted revision and guided practice.", color: "#f39c12", bg: "#fef9ec" },
+  { level: 4, range: "75 - <90%", label: "Proficient", desc: "Strengthen accuracy across mixed questions and higher-order problem solving.", color: "#2980b9", bg: "#e8f4fb" },
+  { level: 5, range: "90 - 100%", label: "Mastery", desc: "Apply concepts confidently across challenging and non-routine problems.", color: "#00b894", bg: "#e6f9f5" },
+];
+
+const inHowItWorksSteps = [
+  {
+    number: 1,
+    label: "Step 1",
+    title: "SIGN UP",
+    description:
+      "Fill in a quick form. Tell us about your child's class and board and we will schedule the assessment in IST.",
+    subItems: [],
+  },
+  {
+    number: 2,
+    label: "Step 2",
+    title: "TAKE THE ASSESSMENT",
+    description:
+      "Your child completes a structured live diagnostic session with a teacher in a calm, supportive setting.",
+    subItems: [],
+  },
+  {
+    number: 3,
+    label: "Step 3",
+    title: "GET YOUR REPORT",
+    description: "You receive a clear diagnostic summary showing:",
+    subItems: [
+      "Score breakdown by subject topic",
+      "Your child's strengths and confident areas",
+      "Specific conceptual gaps that need attention",
+      "Alignment with their CBSE or ICSE class level",
+      "Recommended learning next steps",
+    ],
+  },
+];
+
+const inFaqItems = [
+  {
+    question: "How does the diagnostic assessment work?",
+    answer:
+      "Your child works through structured questions with a teacher to check understanding across core topics from their CBSE or ICSE class syllabus.",
+  },
+  {
+    question: "Is the assessment really free?",
+    answer:
+      "Yes. The diagnostic assessment is free and helps parents see where their child currently stands across core topics.",
+  },
+  {
+    question: "What happens after I get the report?",
+    answer:
+      "Our team walks you through your child's strengths and gaps and suggests a suitable Group or One-to-One learning plan if you wish to continue.",
+  },
+  {
+    question: "What subjects are assessed?",
+    answer:
+      "We assess Maths, English and Science (including Science/EVS in Classes 2 to 5) for Classes 2 to 10 across CBSE and ICSE boards.",
+  },
+];
+
 const faqItems = [
   {
     question: "How long does the assessment take?",
@@ -179,7 +275,14 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
     }
   };
 
-  const assessmentFaqSchema = createFaqSchema(faqItems);
+  const activeFaqItems = isIndia ? inFaqItems : faqItems;
+  const activeHowItWorksSteps = isIndia ? inHowItWorksSteps : howItWorksSteps;
+  const activeMathReportData = isIndia ? inMathReportData : mathReportData;
+  const activeMathInsights = isIndia ? inMathInsights : mathInsights;
+  const activeEnglishInsights = isIndia ? inEnglishInsights : englishInsights;
+  const activeLevelDefinitions = isIndia ? inLevelDefinitions : levelDefinitions;
+
+  const assessmentFaqSchema = createFaqSchema(activeFaqItems);
   const assessmentBreadcrumbSchema = createBreadcrumbSchema([
     { name: "Home", url: `https://www.tutorexel.com${basePath}` },
     { name: "Free Assessment", url: `https://www.tutorexel.com${basePath}/free-assessment` },
@@ -234,7 +337,9 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
               </span>
             </h1>
             <p className="assessment-hero__subtitle">
-              Our free diagnostic assessment shows your child&apos;s strengths and gaps against their school curriculum. It costs nothing and there is no obligation to continue.
+              {isIndia
+                ? "Our free diagnostic assessment identifies your child's strengths and learning gaps against their CBSE or ICSE school curriculum."
+                : "Our free diagnostic assessment shows your child's strengths and gaps against their school curriculum. It costs nothing and there is no obligation to continue."}
             </p>
             <a href="#book-assessment" className="assessment-hero__cta">
               Book My Free Assessment
@@ -259,7 +364,7 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
             </div>
 
             <div className="assessment-how__steps">
-              {howItWorksSteps.map((step) => (
+              {activeHowItWorksSteps.map((step) => (
                 <div key={step.number} className="assessment-step">
                   <div className="assessment-step__number">{step.number}</div>
                   <div>
@@ -300,13 +405,15 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
             <div className="assessment-report__card">
               <div className="assessment-report__header">
                 <h3 className="assessment-report__title">Mathematics Assessment</h3>
-                <p className="assessment-report__student">Student: Aryan · September 16, 2025</p>
+                <p className="assessment-report__student">
+                  {isIndia ? "Sample Report (Class 5 · CBSE/ICSE)" : "Student: Aryan · September 16, 2025"}
+                </p>
               </div>
 
               <div className="assessment-report__divider"></div>
 
               <div className="assessment-report__bars">
-                {mathReportData.map((item) => (
+                {activeMathReportData.map((item) => (
                   <div key={item.label} className={`assessment-bar assessment-bar--${item.level}`}>
                     <div className="assessment-bar__header">
                       <span className="assessment-bar__label">{item.label}</span>
@@ -324,20 +431,20 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
 
               <div className="assessment-report__overall">
                 <span className="assessment-report__overall-label">Overall Score</span>
-                <span className="assessment-report__overall-score">78%</span>
+                <span className="assessment-report__overall-score">{isIndia ? "73%" : "78%"}</span>
               </div>
 
               <div className="assessment-report__details-section">
                 <h4 className="assessment-report__details-title">Strengths &amp; Areas for Improvement</h4>
                 <div className="assessment-report__details-grid">
-                  {mathInsights.strengths.map((item, idx) => (
+                  {activeMathInsights.strengths.map((item, idx) => (
                     <div key={idx} className="assessment-report__detail-chip assessment-report__detail-chip--strength">
                       <div className="assessment-report__chip-label">✓ Strength</div>
                       <div className="assessment-report__chip-name">{item.name} ({item.percentage}%)</div>
                       <div className="assessment-report__chip-desc">{item.desc}</div>
                     </div>
                   ))}
-                  {mathInsights.areasForImprovement.map((item, idx) => (
+                  {activeMathInsights.areasForImprovement.map((item, idx) => (
                     <div key={idx} className="assessment-report__detail-chip assessment-report__detail-chip--improve">
                       <div className="assessment-report__chip-label">↑ Improve</div>
                       <div className="assessment-report__chip-name">{item.name} ({item.percentage}%)</div>
@@ -349,14 +456,16 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
 
               <div className="assessment-report__rec-box">
                 <div className="assessment-report__rec-title">Recommendation</div>
-                <div className="assessment-report__rec-text">{mathInsights.recommendation}</div>
+                <div className="assessment-report__rec-text">{activeMathInsights.recommendation}</div>
               </div>
             </div>
 
             <div className="assessment-report__card">
               <div className="assessment-report__header">
                 <h3 className="assessment-report__title">English Assessment</h3>
-                <p className="assessment-report__student">Student: Aryan · September 24, 2025</p>
+                <p className="assessment-report__student">
+                  {isIndia ? "Sample Report (Class 5 · CBSE/ICSE)" : "Student: Aryan · September 24, 2025"}
+                </p>
               </div>
 
               <div className="assessment-report__divider"></div>
@@ -386,14 +495,14 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
               <div className="assessment-report__details-section">
                 <h4 className="assessment-report__details-title">Strengths &amp; Areas for Improvement</h4>
                 <div className="assessment-report__details-grid">
-                  {englishInsights.strengths.map((item, idx) => (
+                  {activeEnglishInsights.strengths.map((item, idx) => (
                     <div key={idx} className="assessment-report__detail-chip assessment-report__detail-chip--strength">
                       <div className="assessment-report__chip-label">✓ Strength</div>
                       <div className="assessment-report__chip-name">{item.name} ({item.percentage}%)</div>
                       <div className="assessment-report__chip-desc">{item.desc}</div>
                     </div>
                   ))}
-                  {englishInsights.areasForImprovement.map((item, idx) => (
+                  {activeEnglishInsights.areasForImprovement.map((item, idx) => (
                     <div key={idx} className="assessment-report__detail-chip assessment-report__detail-chip--improve">
                       <div className="assessment-report__chip-label">↑ Improve</div>
                       <div className="assessment-report__chip-name">{item.name} ({item.percentage}%)</div>
@@ -405,7 +514,7 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
 
               <div className="assessment-report__rec-box">
                 <div className="assessment-report__rec-title">Recommendation</div>
-                <div className="assessment-report__rec-text">{englishInsights.recommendation}</div>
+                <div className="assessment-report__rec-text">{activeEnglishInsights.recommendation}</div>
               </div>
             </div>
           </div>
@@ -413,7 +522,7 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
           <div className="assessment-levels">
             <h3 className="assessment-levels__title">Level Definitions</h3>
             <div className="assessment-levels__list">
-              {levelDefinitions.map((def) => (
+              {activeLevelDefinitions.map((def) => (
                 <div key={def.level} className="assessment-levels__item">
                   <div className="assessment-levels__dot" style={{ background: def.bg, color: def.color }}>
                     {def.level}
@@ -599,7 +708,7 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
                         }
                         style={{ width: "16px", height: "16px", cursor: "pointer" }}
                       />
-                      <span>Receive updates on WhatsApp</span>
+                      <span>I agree to receive diagnostic assessment updates on WhatsApp (optional).</span>
                     </label>
                   </div>
                 )}
@@ -629,11 +738,13 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
           </div>
 
           <div className="assessment-faq__list">
-            {faqItems.map((item, i) => (
+            {activeFaqItems.map((item, i) => (
               <div key={i} className="assessment-faq__item">
                 <button
+                  type="button"
                   className="assessment-faq__question"
                   onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
+                  aria-expanded={openFaq === i}
                 >
                   <span className="assessment-faq__question-text">
                     {item.question}
@@ -646,8 +757,14 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
                     )}
                   </span>
                 </button>
-                {openFaq === i && (
-                  <p className="assessment-faq__answer">{item.answer}</p>
+                {isIndia ? (
+                  <p className="assessment-faq__answer" hidden={openFaq !== i}>
+                    {item.answer}
+                  </p>
+                ) : (
+                  openFaq === i && (
+                    <p className="assessment-faq__answer">{item.answer}</p>
+                  )
                 )}
               </div>
             ))}

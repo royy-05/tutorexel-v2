@@ -93,7 +93,7 @@ export const IN_CO_CURRICULAR_COPY: MusicHubCopy = {
       {
         number: 1,
         title: "Free Trial",
-        description: "Your child experiences a free introductory music session with no obligation.",
+        description: "Your child experiences a free introductory music session with a qualified teacher.",
       },
       {
         number: 2,
@@ -120,14 +120,16 @@ export const IN_CO_CURRICULAR_COPY: MusicHubCopy = {
   },
   finalCta: {
     h2: "Ready to Hear Your Child Excel in Music?",
-    text: "Join families across India who choose TutorExel for structured musical training. Book your FREE trial lesson today, no card required.",
+    text: "Start structured online music learning in Piano or Guitar from home in India. Book a free trial lesson today.",
     button: {
-      text: "Book Online Now",
+      text: "Book Free Trial",
       href: "/free-trial",
     },
-    whatsapp: {
-      label: process.env.NEXT_PUBLIC_IN_PHONE || "WhatsApp Us",
-      href: process.env.NEXT_PUBLIC_IN_WHATSAPP || "#",
-    },
+    whatsapp: process.env.NEXT_PUBLIC_IN_WHATSAPP
+      ? {
+          label: process.env.NEXT_PUBLIC_IN_PHONE || "WhatsApp Us",
+          href: process.env.NEXT_PUBLIC_IN_WHATSAPP,
+        }
+      : undefined,
   },
 };

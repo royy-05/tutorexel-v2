@@ -40,8 +40,18 @@ export default function ThankYouView({ region }: { region: RegionCode }) {
           </>
         ) : (
           <p className="thank-you__message">
-            We have received your enquiry and a member of our team will get back
-            to you within <strong>24 hours</strong>. If you have any urgent questions, please email us at <a href="mailto:info@tutorexel.com">info@tutorexel.com</a>.
+            {region === "in" ? (
+              <>
+                We have received your enquiry and a member of our team will get back
+                to you during Indian Standard Time (IST) support hours. If you have any urgent questions, please email us at{" "}
+                <a href="mailto:info@tutorexel.com">info@tutorexel.com</a>.
+              </>
+            ) : (
+              <>
+                We have received your enquiry and a member of our team will get back
+                to you within <strong>24 hours</strong>. If you have any urgent questions, please email us at <a href="mailto:info@tutorexel.com">info@tutorexel.com</a>.
+              </>
+            )}
           </p>
         )}
 

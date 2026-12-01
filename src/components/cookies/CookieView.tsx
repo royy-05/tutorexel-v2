@@ -143,7 +143,11 @@ export default function CookieView({ region = "au" }: { region?: RegionCode }) {
             </div>
 
             <div className="legal-contact">
-              <p className="legal-contact__title">Questions About Cookies?</p>
+              {region === "in" ? (
+                <h2 className="legal-contact__title" style={{ fontSize: "18px", margin: "0 0 12px" }}>Questions About Cookies?</h2>
+              ) : (
+                <p className="legal-contact__title">Questions About Cookies?</p>
+              )}
               <p>If you have questions about this policy or our use of cookies, please contact us:</p>
               <p><strong>Email:</strong> <a href="mailto:info@tutorexel.com">info@tutorexel.com</a></p>
               {whatsapp.label ? (
@@ -154,7 +158,7 @@ export default function CookieView({ region = "au" }: { region?: RegionCode }) {
                   <strong>WhatsApp:</strong> <a href={whatsapp.href}>{whatsapp.label}</a>
                 </p>
               ) : null}
-              <p><strong>Website:</strong> <RegionLink href="/contact" region={region}>www.tutorexel.com/contact</RegionLink></p>
+              <p><strong>Website:</strong> <RegionLink href="/contact" region={region}>{region === "in" ? "www.tutorexel.com/in/contact" : "www.tutorexel.com/contact"}</RegionLink></p>
             </div>
           </div>
         </div>

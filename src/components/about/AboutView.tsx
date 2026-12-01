@@ -242,18 +242,18 @@ export default function AboutView({ region }: { region: RegionCode }) {
                 ? IN_ABOUT_COPY.hero.subtitle
                 : "We started TutorExel with one belief: every child deserves structured, personalised learning that actually works."}
             </p>
-            <div className="about-hero__avatars">
-              {heroAvatars.map((src, i) => (
-                <div className="about-hero__avatar" key={i}>
-                  <img src={src} alt="Parent" />
-                </div>
-              ))}
-              {!isIn && (
+            {!isIn && (
+              <div className="about-hero__avatars">
+                {heroAvatars.map((src, i) => (
+                  <div className="about-hero__avatar" key={i}>
+                    <img src={src} alt="Parent" />
+                  </div>
+                ))}
                 <div className="about-hero__avatar about-hero__avatar--count">
                   <span>+9k</span>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
@@ -520,6 +520,8 @@ export default function AboutView({ region }: { region: RegionCode }) {
                   ? CA_ABOUT_COPY.curriculum.meansTitle
                   : isNz
                   ? NZ_ABOUT_COPY.curriculum.meansTitle
+                  : isIn
+                  ? IN_ABOUT_COPY.curriculum.meansTitle
                   : "This means:"}
               </p>
               <div className="about-curriculum__list">
@@ -548,7 +550,7 @@ export default function AboutView({ region }: { region: RegionCode }) {
       </section>
 
       {/* Testimonials Section */}
-      <Testimonials region={region} />
+      {!isIn && <Testimonials region={region} />}
 
       {/* CTA Section */}
       <CTA

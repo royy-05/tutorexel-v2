@@ -118,8 +118,9 @@ function EnrollForm({ region }: { region?: RegionCode }) {
 
   const activeOfferingOptions = isIndia
     ? [
-        { value: "live-online-coaching", label: "Live Online Coaching (Group or 1:1)" },
-        { value: "premium-plan", label: "Premium Plan (3 Subjects - Save 10%)" },
+        { value: "group", label: "Group Classes (4 to 6 students - ₹5,600/month)" },
+        { value: "one-to-one", label: "One-to-One Classes (₹1,500/class)" },
+        { value: "premium-plan", label: "Premium Plan (Group, 3 Subjects - ₹15,120/month, Save 10%)" },
       ]
     : offeringOptions;
 
@@ -195,7 +196,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
           offering: params.offering || prev.offering,
           classType: params.type || prev.classType,
           subjects: shouldPreSelect
-            ? { Mathematics: true, English: true, Science: false }
+            ? { Mathematics: true, English: !isIndia, Science: false }
             : prev.subjects,
           activities: {
             piano: params.activity === "piano" || params.activity === "both",
@@ -622,7 +623,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                       value={formData.email}
                       onChange={handleChange}
                       className="enroll-form__input"
-                      placeholder="e.g. sarah@email.com"
+                      placeholder={isIndia ? "e.g. rahul@email.com" : "e.g. sarah@email.com"}
                     />
                   </div>
                 </div>
@@ -630,7 +631,9 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                 {/* Phone & Student Name */}
                 <div className="enroll-form__row">
                   <div className="enroll-form__field">
-                    <label className="enroll-form__label">Phone *</label>
+                    <label className="enroll-form__label">
+                      {isIndia ? "Phone / WhatsApp (+91) *" : "Phone *"}
+                    </label>
                     <input
                       type="tel"
                       name="phone"
@@ -638,7 +641,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                       value={formData.phone}
                       onChange={handleChange}
                       className="enroll-form__input"
-                      placeholder="e.g. 0412 345 678"
+                      placeholder={isIndia ? "e.g. +91 98765 43210" : "e.g. 0412 345 678"}
                     />
                   </div>
 
@@ -653,7 +656,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                       value={formData.studentName}
                       onChange={handleChange}
                       className="enroll-form__input"
-                      placeholder="e.g. Aiden"
+                      placeholder={isIndia ? "e.g. Aarav" : "e.g. Aiden"}
                     />
                   </div>
                 </div>
@@ -740,65 +743,114 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                 <div className="enroll-form__row">
                   <div className="enroll-form__field">
                     <label className="enroll-form__label">Our Offerings *</label>
-                    <select
-                      name="offering"
-                      required
-                      value={formData.offering}
-                      onChange={handleChange}
-                      className="enroll-form__select"
-                    >
-                      <option value="" disabled>
-                        Select an Offering
-                      </option>
-                      {activeOfferingOptions.map((opt) => (
-                        <option key={opt.value} value={opt.value}>
-                          {opt.label}
+                    {isIndia ? (
+                      <select
+                        name="offering"
+                        required
+                        value={
+                          formData.offering === "live-online-coaching"
+                            ? formData.classType === "one-to-one"
+                              ? "one-to-one"
+                              : formData.classType === "group"
+                              ? "group"
+                              : ""
+                            : formData.offering
+                        }
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          if (val === "group" || val === "one-to-one") {
+                            setFormData((prev) => ({
+                              ...prev,
+                              offering: "live-online-coaching",
+                              classType: val,
+                              subjects: { Mathematics: true, English: false, Science: false },
+                              activities: { piano: false, guitar: false },
+                            }));
+                          } else {
+                            setFormData((prev) => ({
+                              ...prev,
+                              offering: val,
+                              classType: "",
+                              subjects: { Mathematics: false, English: false, Science: false },
+                              activities: { piano: false, guitar: false },
+                            }));
+                          }
+                        }}
+                        className="enroll-form__select"
+                      >
+                        <option value="" disabled>
+                          Select a Plan
                         </option>
-                      ))}
-                    </select>
+                        {activeOfferingOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <select
+                        name="offering"
+                        required
+                        value={formData.offering}
+                        onChange={handleChange}
+                        className="enroll-form__select"
+                      >
+                        <option value="" disabled>
+                          Select an Offering
+                        </option>
+                        {activeOfferingOptions.map((opt) => (
+                          <option key={opt.value} value={opt.value}>
+                            {opt.label}
+                          </option>
+                        ))}
+                      </select>
+                    )}
                   </div>
                 </div>
 
                 {/* Conditional: Live Online Coaching */}
                 {formData.offering === "live-online-coaching" && (
                   <>
-                    <div className="enroll-form__group">
-                      <label className="enroll-form__label">
-                        Preferred Class Type *
-                      </label>
-                      <div className="enroll-form__radio-group">
-                        <label className="enroll-form__radio">
-                          <input
-                            type="radio"
-                            name="classType"
-                            value="one-to-one"
-                            checked={formData.classType === "one-to-one"}
-                            onChange={handleChange}
-                            required
-                          />
-                          <span className="enroll-form__radio-label">
-                            One-to-One Session
-                          </span>
+                    {!isIndia ? (
+                      <div className="enroll-form__group">
+                        <label className="enroll-form__label">
+                          Preferred Class Type *
                         </label>
-                        <label className="enroll-form__radio">
-                          <input
-                            type="radio"
-                            name="classType"
-                            value="group"
-                            checked={formData.classType === "group"}
-                            onChange={handleChange}
-                          />
-                          <span className="enroll-form__radio-label">
-                            {isIndia ? "Group Class (4 to 6)" : "Group Class (3:1)"}
-                          </span>
-                        </label>
+                        <div className="enroll-form__radio-group">
+                          <label className="enroll-form__radio">
+                            <input
+                              type="radio"
+                              name="classType"
+                              value="one-to-one"
+                              checked={formData.classType === "one-to-one"}
+                              onChange={handleChange}
+                              required
+                            />
+                            <span className="enroll-form__radio-label">
+                              One-to-One Session
+                            </span>
+                          </label>
+                          <label className="enroll-form__radio">
+                            <input
+                              type="radio"
+                              name="classType"
+                              value="group"
+                              checked={formData.classType === "group"}
+                              onChange={handleChange}
+                            />
+                            <span className="enroll-form__radio-label">
+                              Group Class (3:1)
+                            </span>
+                          </label>
+                        </div>
                       </div>
-                      {isIndia && formData.classType === "group" && (
-                        <p style={{ fontSize: "13px", color: "#6b7280", marginTop: "6px" }}>
-                          Group tuition covers 1 subject (₹5,600/month). For all 3 subjects (Maths, English &amp; Science), please select the Premium Plan (Save 10%). 2-subject packages are not offered.
+                    ) : (
+                      formData.classType === "group" && (
+                        <p style={{ fontSize: "13px", color: "#6b7280", marginBottom: "12px" }}>
+                          Group tuition covers 1 subject (₹5,600/month, 8 classes/month in batches of 4 to 6 students). For all 3 subjects (Maths, English &amp; Science), please select the Premium Plan.
                         </p>
-                      )}
-                    </div>
+                      )
+                    )}
 
                     <div className="enroll-form__group">
                       <label className="enroll-form__label">
@@ -880,9 +932,9 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                 {formData.offering === "premium-plan" && (
                   <div className="enroll-form__group">
                     <div className="enroll-form__info-card">
-                      Your Premium Plan includes 12 live classes per month covering
-                      Mathematics, English and Science (Save 10%), recorded session access, monthly
-                      reports, and WhatsApp support.
+                      {isIndia
+                        ? "Your Premium Plan (Group) includes 24 live 60-minute classes per month (8 per subject) covering Maths, English and Science in small batches of 4 to 6 students (₹15,120/month, saving ₹1,680 / 10% off ₹16,800)."
+                        : "Your Premium Plan includes 12 live classes per month covering Mathematics, English and Science (Save 10%), recorded session access, monthly reports, and WhatsApp support."}
                     </div>
                   </div>
                 )}
@@ -1007,7 +1059,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                       }
                       style={{ width: "16px", height: "16px", cursor: "pointer" }}
                     />
-                    <span>Receive updates on WhatsApp</span>
+                    <span>I agree to receive enrolment and class updates on WhatsApp (optional).</span>
                   </label>
                 </div>
               )}

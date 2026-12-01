@@ -10,6 +10,7 @@ import { NZ_HOME_COPY } from '@/data/copy/nz-home';
 import { US_HOME_COPY } from '@/data/copy/us-home';
 import { IN_HOME_COPY } from '@/data/copy/in-home';
 import BookTrialButton from './BookTrialButton';
+import RegionLink from '@/components/shared/RegionLink';
 import './CTA.css';
 
 function PhoneIcon() {
@@ -33,9 +34,11 @@ export default function CTA({ region, title, description, buttonText }: CTAProps
   const isCaHome = currentRegion === 'ca' && (pathname === '/ca' || pathname === '/ca/');
   const isNzHome = currentRegion === 'nz' && (pathname === '/nz' || pathname === '/nz/');
   const isUsHome = currentRegion === 'us' && (pathname === '/us' || pathname === '/us/');
-  const isInHome = currentRegion === 'in' && (pathname === '/in' || pathname === '/in/');
+  const isIn = currentRegion === 'in';
 
-  const resolvedTitle = title || (isUsHome
+  const resolvedTitle = title || (isIn
+    ? IN_HOME_COPY.cta.title
+    : isUsHome
     ? US_HOME_COPY.cta.title
     : isNzHome
     ? NZ_HOME_COPY.cta.title
@@ -44,7 +47,9 @@ export default function CTA({ region, title, description, buttonText }: CTAProps
     : isAuHome
     ? AU_HOME_COPY.cta.title
     : "Ready to See Your Child Excel?");
-  const resolvedDescription = description || (isUsHome
+  const resolvedDescription = description || (isIn
+    ? IN_HOME_COPY.cta.description
+    : isUsHome
     ? US_HOME_COPY.cta.description
     : isNzHome
     ? NZ_HOME_COPY.cta.description
@@ -53,7 +58,9 @@ export default function CTA({ region, title, description, buttonText }: CTAProps
     : isAuHome
     ? AU_HOME_COPY.cta.description
     : `Join hundreds of ${config.demonym} families who trust TutorExel for their children's education. Book your FREE trial class today, no credit card required.`);
-  const resolvedButtonText = buttonText || (isUsHome
+  const resolvedButtonText = buttonText || (isIn
+    ? IN_HOME_COPY.cta.buttonText
+    : isUsHome
     ? US_HOME_COPY.cta.buttonText
     : isNzHome
     ? NZ_HOME_COPY.cta.buttonText
@@ -85,9 +92,15 @@ export default function CTA({ region, title, description, buttonText }: CTAProps
               {resolvedDescription}
             </p>
             <div className="cta__actions">
-              <BookTrialButton className="cta__btn">
-                {resolvedButtonText}
-              </BookTrialButton>
+              {isIn ? (
+                <RegionLink href="/free-trial" region="in" className="cta__btn">
+                  {resolvedButtonText}
+                </RegionLink>
+              ) : (
+                <BookTrialButton className="cta__btn">
+                  {resolvedButtonText}
+                </BookTrialButton>
+              )}
               {config.phone && (
                 <a href={config.phoneHref || `tel:${config.phone.replace(/[^0-9+]/g, '')}`} className="cta__phone">
                   <span className="cta__phone-icon">
