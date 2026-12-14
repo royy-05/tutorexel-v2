@@ -53,6 +53,7 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
   { path: "/blog", regions: ["au", "us", "ca", "nz", "in"] },
   { path: "/subjects", regions: ["au", "us", "ca", "nz", "in"] },
   { path: "/co-curricular", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/homeschooling", regions: ["au", "us", "ca", "nz"] },
   { path: "/co-curricular/guitar", regions: ["au", "us", "ca", "nz"] },
   { path: "/co-curricular/guitar/enquire", regions: ["au", "us", "ca", "nz"] },
   { path: "/co-curricular/piano", regions: ["au", "us", "ca", "nz"] },

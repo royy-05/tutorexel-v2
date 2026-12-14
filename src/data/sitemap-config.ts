@@ -52,6 +52,7 @@ const PAGE_IMAGES_MAP: Record<string, string[]> = {
   "/results": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
   "/subscription": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
   "/co-curricular": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
+  "/homeschooling": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
   "/co-curricular/guitar": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
   "/co-curricular/guitar/enquire": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
   "/co-curricular/piano": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],

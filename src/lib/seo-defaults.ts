@@ -59,6 +59,7 @@ Each grade and subject page describes a 40-session course with term-by-term topi
 - [Home](https://www.tutorexel.com/)
 - [Subjects by year](https://www.tutorexel.com/subjects)
 - [Year 5 Maths example](https://www.tutorexel.com/subjects/year-5/maths)
+- [Homeschooling](https://www.tutorexel.com/homeschooling)
 - [Exam prep](https://www.tutorexel.com/exam-prep): NAPLAN, ICAS, OC, Selective, Scholarship
 - [NAPLAN preparation](https://www.tutorexel.com/exam-prep/naplan)
 - [Online tutoring by city](https://www.tutorexel.com/online-tutoring)
@@ -69,6 +70,7 @@ Each grade and subject page describes a 40-session course with term-by-term topi
 - [Home](https://www.tutorexel.com/us)
 - [Subjects by grade](https://www.tutorexel.com/us/subjects)
 - [5th Grade Math example](https://www.tutorexel.com/us/subjects/grade-5/math)
+- [Homeschooling](https://www.tutorexel.com/us/homeschooling)
 - [Test prep](https://www.tutorexel.com/us/exam-prep): STAAR, MAP Growth, CAASPP, FAST, CogAT, state tests
 - [Online tutoring by city](https://www.tutorexel.com/us/online-tutoring)
 - [Pricing](https://www.tutorexel.com/us/pricing)
@@ -76,6 +78,7 @@ Each grade and subject page describes a 40-session course with term-by-term topi
 ## Canada
 - [Home](https://www.tutorexel.com/ca)
 - [Subjects by grade](https://www.tutorexel.com/ca/subjects)
+- [Homeschooling](https://www.tutorexel.com/ca/homeschooling)
 - [Test prep](https://www.tutorexel.com/ca/exam-prep): EQAO, OSSLT, FSA, PAT, gifted testing
 - [EQAO preparation](https://www.tutorexel.com/ca/exam-prep/eqao)
 - [Online tutoring by city](https://www.tutorexel.com/ca/online-tutoring)
@@ -84,6 +87,7 @@ Each grade and subject page describes a 40-session course with term-by-term topi
 ## New Zealand
 - [Home](https://www.tutorexel.com/nz)
 - [Subjects by year](https://www.tutorexel.com/nz/subjects)
+- [Homeschooling](https://www.tutorexel.com/nz/homeschooling)
 - [Exam prep](https://www.tutorexel.com/nz/exam-prep): NCEA, e-asTTle, PAT, ICAS
 - [Online tutoring by city](https://www.tutorexel.com/nz/online-tutoring)
 - [Pricing](https://www.tutorexel.com/nz/pricing)

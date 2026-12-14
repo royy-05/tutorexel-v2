@@ -18,6 +18,7 @@ export const SHARED_BASE_ROUTES = new Set([
   "/about",
   "/subjects",
   "/co-curricular",
+  "/homeschooling",
   "/pricing",
   "/blog",
   "/contact",

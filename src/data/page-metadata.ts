@@ -56,6 +56,24 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
       "description": "Meet TutorExel, online tutoring for Indian students in Classes 2 to 10. Structured, board-aligned lessons with clear progress reports. Book a free trial today."
     }
   },
+  "/homeschooling": {
+    "au": {
+      "title": "Online Homeschool Tutoring Australia, Years 2 to 10",
+      "description": "Online homeschool tutoring for Australian families. Live Maths, English and Science lessons, Years 2 to 10, with term reports. Book a free trial class."
+    },
+    "ca": {
+      "title": "Online Homeschool Tutoring Canada, Grades 2 to 10",
+      "description": "Online homeschool tutoring for Canadian families. Live Math, English and Science lessons, Grades 2 to 10, with term reports. Book a free trial class."
+    },
+    "us": {
+      "title": "Online Homeschool Tutoring, Grades 2 to 10 | Live Classes",
+      "description": "Online homeschool tutoring for US families. Live Math, English and Science lessons, Grades 2 to 10, with written term reports. Book a free trial class."
+    },
+    "nz": {
+      "title": "Online Homeschool Tutoring NZ, Years 2 to 10",
+      "description": "Online homeschool tutoring for New Zealand families. Live Maths, English and Science lessons, Years 2 to 10, with term reports. Book a free trial class."
+    }
+  },
   "/pricing": {
     "au": {
       "title": "Online Tutoring Pricing Australia | Monthly Plans | TutorExel",

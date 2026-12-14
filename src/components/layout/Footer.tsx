@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -207,9 +208,14 @@ export default function Footer() {
               <h3 className="footer__links-title">Quick Links</h3>
               <div className="footer__links-list">
                 {quickLinks.map((link) => (
-                  <Link key={link.label} href={toHref(link.href)}>
-                    {link.label}
-                  </Link>
+                  <Fragment key={link.label}>
+                    <Link href={toHref(link.href)}>
+                      {link.label}
+                    </Link>
+                    {link.href === "/co-curricular" && currentRegionCode !== "in" ? (
+                      <Link href={toHref("/homeschooling")}>Homeschooling</Link>
+                    ) : null}
+                  </Fragment>
                 ))}
               </div>
             </div>
