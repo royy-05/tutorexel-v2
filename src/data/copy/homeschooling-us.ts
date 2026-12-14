@@ -5,9 +5,9 @@ export const HOMESCHOOLING_US_COPY: HomeschoolingCopy = {
   eyebrow: "Homeschooling Support",
   h1Prefix: "Online ",
   h1Highlight: "Homeschool Tutoring",
-  h1Suffix: " That Takes Weight Off Your Week",
+  h1Suffix: " in the US That Lightens Your Week",
   intro:
-    "You know your child best. We handle the subjects that take the most time: the Math that looks nothing like it did when you were in school, the essay feedback, the Science labs. Live online lessons for Grades 2 to 10, matched to state standards, with a clear record of progress every term.",
+    "You know your child best. Our homeschool tutors handle the subjects that take the most time: the Math that looks nothing like it did when you were in school, the essay feedback, the Science labs. Live online lessons for Grades 2 to 10, matched to state standards, with a record of progress every term.",
   primaryCtaLabel: "Book a Free Assessment",
   secondaryCtaLabel: "Try a Free Lesson",
   glanceHeading: "Homeschooling at a Glance",
@@ -32,16 +32,16 @@ export const HOMESCHOOLING_US_COPY: HomeschoolingCopy = {
     },
   ],
   subjectsSection: {
-    heading: "Pick One Subject or Build a Full Week",
+    heading: "Homeschool Subjects: Pick One or Build a Week",
     intro:
-      "Use us for the subject you dread, or for all three. Each one runs as its own yearly program of 40 lessons, matched to state standards.",
+      "Use a homeschool tutor for the subject you dread, or all three. Each one runs as its own yearly program of 40 lessons, matched to state standards.",
     howWeTeachLabel: "How we teach it",
     cards: [
       {
         id: "maths",
         title: "Math",
         intro:
-          "The subject most parents want a hand with. Lessons build step by step, so a gap from last year gets fixed instead of carried forward.",
+          "The homeschool subject most parents want a hand with. Lessons build step by step, so a gap from last year gets fixed, not carried forward.",
         bullets: [
           "Number sense, fractions, decimals and percents",
           "Algebra, measurement, geometry and data",
@@ -255,7 +255,7 @@ export const HOMESCHOOLING_US_COPY: HomeschoolingCopy = {
       {
         question: "Is TutorExel a homeschool curriculum or a school?",
         answer:
-          "No. We're an online tutoring program. You stay in charge of your child's education and any state paperwork, and we teach live lessons in Math, English and Science (plus music) matched to state standards.",
+          "No. We're an online homeschool tutoring program. You stay in charge of your child's education and any state paperwork, and we teach live lessons in Math, English and Science (plus music) matched to state standards.",
       },
       {
         question: "Do you file anything with our state?",
@@ -268,7 +268,7 @@ export const HOMESCHOOLING_US_COPY: HomeschoolingCopy = {
           "Yes. Many families start with Math and add more later. You pay monthly for the lessons you take, and you can cancel anytime.",
       },
       {
-        question: "Will it work with the curriculum we already use?",
+        question: "Will it work with the homeschool curriculum we use?",
         answer:
           "Most likely. Our lessons follow state standards, so they sit alongside nearly any approach. Tell us what you use and we'll suggest where we can help most.",
       },
@@ -280,9 +280,9 @@ export const HOMESCHOOLING_US_COPY: HomeschoolingCopy = {
     ],
   },
   finalCta: {
-    heading: "Ready to See Your Child Excel?",
+    heading: "Ready to Start Homeschool Tutoring?",
     description:
-      "Join American families who trust TutorExel with their child's learning. Book a free trial class today. No credit card needed.",
+      "Join American families who trust TutorExel with their child's homeschool learning. Book a free trial class today. No credit card needed.",
     bookLabel: "Book Online Now",
     badges: ["Qualified teachers", "Curriculum aligned"],
   },

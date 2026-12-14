@@ -5,9 +5,9 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
   eyebrow: "Homeschooling Support",
   h1Prefix: "Online ",
   h1Highlight: "Homeschool Tutoring",
-  h1Suffix: " That Lightens the Load at Home",
+  h1Suffix: " in NZ That Lightens the Load",
   intro:
-    "You know your child best. We take on the subjects that eat into your week: the Maths that's changed since you were at school, the writing feedback, the Science experiments. Live online lessons for Years 2 to 10, matched to the New Zealand Curriculum, with a clear record of progress each term.",
+    "You know your child best. We take on the homeschooling subjects that eat into your week: the Maths that's changed since you were at school, the writing feedback, the Science experiments. Live online lessons for Years 2 to 10, matched to the New Zealand Curriculum, with a record of progress each term.",
   primaryCtaLabel: "Book a Free Assessment",
   secondaryCtaLabel: "Try a Free Lesson",
   glanceHeading: "Homeschooling at a Glance",
@@ -15,7 +15,7 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
     {
       label: "Who it's for",
       value:
-        "Home educated students in Years 2 to 10, whether you follow a set programme, mix resources or learn by interest.",
+        "Homeschool students in Years 2 to 10, whether you follow a set programme, mix resources or learn by interest.",
     },
     {
       label: "Subjects",
@@ -32,16 +32,16 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
     },
   ],
   subjectsSection: {
-    heading: "Pick One Subject or Build a Full Week",
+    heading: "Homeschool Subjects: Pick One or Build a Week",
     intro:
-      "Use us for the subject you dread, or for all three. Each one runs as its own yearly programme of 40 lessons, matched to the New Zealand Curriculum.",
+      "Use a homeschool tutor for the subject you dread, or all three. Each one runs as its own yearly programme of 40 lessons, matched to the New Zealand Curriculum.",
     howWeTeachLabel: "How we teach it",
     cards: [
       {
         id: "maths",
         title: "Maths",
         intro:
-          "The subject most parents want a hand with. Lessons build step by step, so a gap from last year gets fixed instead of carried forward.",
+          "The homeschool subject most parents want a hand with. Lessons build step by step, so a gap from last year gets fixed instead of carried forward.",
         bullets: [
           "Number, fractions, decimals and percentages",
           "Algebra, measurement, geometry and statistics",
@@ -92,9 +92,9 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
     ],
   },
   rulesSection: {
-    heading: "Home Education in New Zealand: Get Your Exemption Sorted",
+    heading: "Homeschooling in New Zealand: Get Your Exemption Sorted",
     intro:
-      "In New Zealand, children of school age must be enrolled at a school or be home educated under an exemption from the Ministry of Education. Families apply for an exemption certificate for each child, and the Ministry decides. Home educating families may also be able to get a supervision allowance. The steps and forms can change, so always check the Ministry's website for the current process before you apply. We can't apply for you or give legal advice. What we can do is give you live lessons, quizzes and written reports that sit alongside your learning plan.",
+      "In New Zealand, children of school age must be enrolled at a school or be home educated under an exemption from the Ministry of Education. Families apply for an exemption certificate for each child, and the Ministry decides. Homeschooling families in NZ may also be able to get a supervision allowance. The steps and forms can change, so always check the Ministry's website for the current process before you apply. We can't apply for you or give legal advice. What we can do is give you live lessons, quizzes and written reports that sit alongside your learning plan.",
     listHeading: "Key points",
     items: [
       {
@@ -120,7 +120,7 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
     note: "Home education groups around the country are a friendly place to ask questions, swap ideas and meet other families.",
   },
   waysSection: {
-    heading: "One Programme, Many Ways to Home Educate",
+    heading: "One Programme, Many Ways to Homeschool",
     intro: "Every family does it differently. Here are four common setups.",
     focusHeading: "Focus list",
     focusItems: [
@@ -146,7 +146,7 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
     ],
     setups: [
       {
-        title: "Setup 1: You follow a set programme",
+        title: "Setup 1: You follow a homeschool curriculum",
         description:
           "Tell us what you use. Our lessons run alongside it, and the quizzes help you see which topics need another look.",
       },
@@ -158,7 +158,7 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
       {
         title: "Setup 3: Your child learns in a small group",
         description:
-          "Groups are capped at 3 or 4. It's a chance to talk, ask questions and work with other kids, which many home educated students enjoy.",
+          "Groups are capped at 3 or 4. It's a chance to talk, ask questions and work with other kids, which many homeschool students enjoy.",
       },
     ],
   },
@@ -193,7 +193,7 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
     ],
   },
   progressSection: {
-    heading: "Know How Your Child Is Going, Without the Guesswork",
+    heading: "Know How Your Homeschooler Is Going, Without the Guesswork",
     intro:
       "When you're the parent and the teacher, it's hard to tell if things are really sinking in. Our programme gives you something clear to look at, all in one place: lessons, eBooks, practice, tests and reports.",
     items: [
@@ -222,7 +222,7 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
     ctaLabel: "See Where Your Child Is Now",
   },
   helpSection: {
-    heading: "More Ways We Can Help",
+    heading: "More Ways We Can Help Your Homeschool",
     allSubjectsLabel: "All Subjects",
     tiles: [
       {
@@ -255,7 +255,7 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
       {
         question: "Is TutorExel a homeschool curriculum or a school?",
         answer:
-          "No. We're an online tutoring programme. You stay in charge of your child's education and exemption, and we teach live lessons in Maths, English and Science (plus music) matched to the New Zealand Curriculum.",
+          "No. We're an online homeschool tutoring programme. You stay in charge of your child's education and exemption, and we teach live lessons in Maths, English and Science (plus music) matched to the New Zealand Curriculum.",
       },
       {
         question: "Do you apply for the exemption for us?",
@@ -268,7 +268,7 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
           "Yes. Many families start with Maths and add more later. You pay monthly for the lessons you take, and you can cancel anytime.",
       },
       {
-        question: "Will it work with the programme we already use?",
+        question: "Will it work with the homeschool curriculum we use?",
         answer:
           "Most likely. Our lessons follow the New Zealand Curriculum, so they sit alongside nearly any approach. Tell us what you use and we'll suggest where we can help most.",
       },
@@ -280,9 +280,9 @@ export const HOMESCHOOLING_NZ_COPY: HomeschoolingCopy = {
     ],
   },
   finalCta: {
-    heading: "Ready to See Your Child Excel?",
+    heading: "Ready to Start Homeschool Tutoring?",
     description:
-      "Join New Zealand families who trust TutorExel with their child's learning. Book a free trial class today. No credit card needed.",
+      "Join New Zealand families who trust TutorExel with their child's homeschool learning. Book a free trial class today. No credit card needed.",
     bookLabel: "Book Online Now",
     badges: ["Qualified teachers", "Curriculum aligned"],
   },

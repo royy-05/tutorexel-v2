@@ -3,9 +3,9 @@ import type { HomeschoolingCopy } from "./homeschooling-types";
 export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
   breadcrumbLabel: "Homeschooling",
   eyebrow: "Homeschooling Support",
-  h1Prefix: "Online Homeschool Tutoring That Backs Up the Teacher at the Kitchen Table",
+  h1Prefix: "Online Homeschool Tutoring in Australia That Backs Up the Home Teacher",
   intro:
-    "You know your child best. We take care of the parts that eat up your week: the Maths you haven't looked at since school, the essay feedback, the Science experiments. Live online lessons for Years 2 to 10, matched to the Australian Curriculum, with a clear record of progress each term.",
+    "You know your child best. We take care of the homeschooling parts that eat up your week, the Maths you haven't looked at since school, the essay feedback, the Science experiments. Live online lessons for Years 2 to 10, matched to the Australian Curriculum, with a record of progress each term.",
   primaryCtaLabel: "Book a Free Assessment",
   secondaryCtaLabel: "Try a Free Lesson",
   glanceHeading: "Homeschooling at a Glance",
@@ -13,7 +13,7 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
     {
       label: "Who it's for",
       value:
-        "Home educated students in Years 2 to 10, whether you follow a set curriculum, mix resources or learn by interest.",
+        "Homeschool students in Years 2 to 10, whether you follow a homeschool curriculum, mix resources or learn by interest.",
     },
     {
       label: "Subjects",
@@ -32,14 +32,14 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
   subjectsSection: {
     heading: "Pick One Subject or Build a Full Week",
     intro:
-      "Use us for the subject you dread, or for all three. Each one runs as its own yearly programme of 40 lessons, mapped to the Australian Curriculum.",
+      "Use a homeschool tutor for the subject you dread, or all three. Each one runs as its own yearly programme of 40 lessons, mapped to the Australian Curriculum.",
     howWeTeachLabel: "How we teach it",
     cards: [
       {
         id: "maths",
         title: "Maths",
         intro:
-          "The subject most parents want a hand with. Lessons build step by step, so a gap from last year gets fixed instead of carried forward.",
+          "The homeschool subject most parents want a hand with. Lessons build step by step, so a gap from last year gets fixed, not carried forward.",
         bullets: [
           "Number, fractions, decimals and percentages",
           "Algebra, measurement, shape and data",
@@ -92,7 +92,7 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
   rulesSection: {
     heading: "Homeschooling in Australia: Register Before You Start",
     intro:
-      "In Australia, families who home educate register with their state or territory education authority. The rules, forms and review process are different in each place, and some have changed recently, so always go to the official source. We can't register your child or give legal advice. What we can do is give you lessons, quizzes and written reports that sit neatly alongside the learning plan you hand in.",
+      "In Australia, families who homeschool register with their state or territory education authority. The rules, forms and review process differ in NSW, Queensland, Victoria and every other place, and some have changed recently, so go to the official source. We can't register your child or give legal advice. What we can do is give you lessons, quizzes and written reports that sit alongside the learning plan you hand in.",
     listHeading: "State list",
     items: [
       {
@@ -141,7 +141,7 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
       {
         label: "One subject only",
         description:
-          "Keep everything else as you like it, and hand Maths (or English or Science) to a teacher.",
+          "Keep everything else as you like it, and hand homeschool Maths (or English or Science) to a teacher.",
       },
       {
         label: "A full core week",
@@ -161,7 +161,7 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
     ],
     setups: [
       {
-        title: "Setup 1: You follow a set curriculum",
+        title: "Setup 1: You follow a homeschool curriculum",
         description:
           "Tell us what you use. Our lessons run alongside it, and the quizzes help you see which topics need another look.",
       },
@@ -208,7 +208,7 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
     ],
   },
   progressSection: {
-    heading: "Know How Your Child Is Going, Without the Guesswork",
+    heading: "Know How Your Homeschooler Is Going, Without the Guesswork",
     intro:
       "When you're the parent and the teacher, it's hard to tell if things are really sinking in. Our programme gives you something clear to look at, all in one place: lessons, eBooks, practice, tests and reports.",
     items: [
@@ -236,7 +236,7 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
     ctaLabel: "See Where Your Child Is Now",
   },
   helpSection: {
-    heading: "More Ways We Can Help",
+    heading: "More Ways We Can Help Your Homeschool",
     allSubjectsLabel: "All Subjects",
     tiles: [
       {
@@ -269,10 +269,10 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
       {
         question: "Is TutorExel a homeschooling curriculum or a school?",
         answer:
-          "No. We're an online tutoring programme. You stay in charge of your child's education and registration, and we teach live lessons in Maths, English and Science (plus music) that follow the Australian Curriculum.",
+          "No. We're an online homeschool tutoring programme. You stay in charge of your child's education and registration, and we teach live lessons in Maths, English and Science (plus music) that follow the Australian Curriculum.",
       },
       {
-        question: "Do you register us with the state?",
+        question: "Do you register us for homeschooling?",
         answer:
           "No. Registration is done by you with your state or territory education authority. Check their website for the current steps, as rules differ across the country.",
       },
@@ -282,7 +282,7 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
           "Yes. Many families start with Maths and add more later. You pay monthly for the lessons you take, and you can cancel anytime.",
       },
       {
-        question: "Will it work with the curriculum we already use?",
+        question: "Will it work with the homeschooling curriculum we use?",
         answer:
           "Most likely. Our lessons follow the Australian Curriculum, so they sit alongside nearly any approach. Tell us what you use and we'll suggest where we can help most.",
       },
@@ -294,9 +294,9 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
     ],
   },
   finalCta: {
-    heading: "Ready to See Your Child Excel?",
+    heading: "Ready to Start Homeschool Tutoring?",
     description:
-      "Join Australian families who trust TutorExel with their child's learning. Book a free trial class today. No credit card needed.",
+      "Join Australian families who trust TutorExel with their child's homeschool learning. Book a free trial class today. No credit card needed.",
     bookLabel: "Book Online Now",
     badges: ["Qualified teachers", "Curriculum aligned"],
   },

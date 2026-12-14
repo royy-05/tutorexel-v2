@@ -3,9 +3,9 @@ import type { HomeschoolingCopy } from "./homeschooling-types";
 export const HOMESCHOOLING_CA_COPY: HomeschoolingCopy = {
   breadcrumbLabel: "Homeschooling",
   eyebrow: "Homeschooling Support",
-  h1Prefix: "Online Homeschool Tutoring That Gives You Back Your Evenings",
+  h1Prefix: "Online Homeschool Tutoring in Canada That Gives You Back Your Evenings",
   intro:
-    "You know your child best. We take on the subjects that eat up your week: the Math that has changed since you were in school, the essay feedback, the Science experiments. Live online lessons for Grades 2 to 10, matched to your province's curriculum, with a clear record of progress every term.",
+    "You know your child best. Our homeschool tutors take on the subjects that eat up your week: the Math that has changed since you were in school, the essay feedback, the Science experiments. Live online homeschool classes for Grades 2 to 10, matched to your province's curriculum, with a clear record of progress every term.",
   primaryCtaLabel: "Book a Free Assessment",
   secondaryCtaLabel: "Try a Free Lesson",
   glanceHeading: "Homeschooling at a Glance",
@@ -30,16 +30,16 @@ export const HOMESCHOOLING_CA_COPY: HomeschoolingCopy = {
     },
   ],
   subjectsSection: {
-    heading: "Pick One Subject or Build a Full Week",
+    heading: "Homeschool Subjects: Pick One or Build a Week",
     intro:
-      "Use us for the subject you dread, or for all three. Each one runs as its own yearly program of 40 lessons, matched to your province's curriculum.",
+      "Use us for the homeschool subject you dread, or for all three. Each one runs as its own yearly program of 40 lessons, matched to your province's curriculum.",
     howWeTeachLabel: "How we teach it",
     cards: [
       {
         id: "maths",
         title: "Math",
         intro:
-          "The subject most parents want a hand with. Lessons build step by step, so a gap from last year gets fixed instead of carried forward.",
+          "The subject most parents want a hand with. Math tutors build lessons step by step, so a gap from last year gets fixed instead of carried forward.",
         bullets: [
           "Number sense, fractions, decimals and percent",
           "Algebra, measurement, geometry and data",
@@ -65,7 +65,7 @@ export const HOMESCHOOLING_CA_COPY: HomeschoolingCopy = {
         id: "science",
         title: "Science",
         intro:
-          "Curious kids ask big questions. We pair them with a teacher who can answer and a plan that covers the whole curriculum.",
+          "Curious kids ask big questions. We pair them with a science tutor who can answer and a plan that covers the whole curriculum.",
         bullets: [
           "Living things, matter, forces and energy",
           "Earth and space",
@@ -131,7 +131,7 @@ export const HOMESCHOOLING_CA_COPY: HomeschoolingCopy = {
       {
         label: "One subject only",
         description:
-          "Keep everything else as you like it, and hand Math (or English or Science) to a teacher.",
+          "Keep everything else as you like it, and hand Math (or English or Science) to a homeschool tutor.",
       },
       {
         label: "A full core week",
@@ -150,7 +150,7 @@ export const HOMESCHOOLING_CA_COPY: HomeschoolingCopy = {
     ],
     setups: [
       {
-        title: "Setup 1: You follow a set program",
+        title: "Setup 1: You follow a homeschool curriculum",
         description:
           "Tell us what you use. Our lessons run alongside it, and the quizzes help you see which topics need another look.",
       },
@@ -197,7 +197,7 @@ export const HOMESCHOOLING_CA_COPY: HomeschoolingCopy = {
     ],
   },
   progressSection: {
-    heading: "Know How Your Child Is Going, Without the Guesswork",
+    heading: "Know How Your Homeschooler Is Going, Without the Guesswork",
     intro:
       "When you're the parent and the teacher, it's hard to tell if things are really sinking in. Our program gives you something clear to look at, all in one place: lessons, eBooks, practice, tests and reports.",
     items: [
@@ -253,7 +253,7 @@ export const HOMESCHOOLING_CA_COPY: HomeschoolingCopy = {
       {
         question: "Is TutorExel a homeschool curriculum or a school?",
         answer:
-          "No. We're an online tutoring program. You stay in charge of your child's education and any registration, and we teach live lessons in Math, English and Science (plus music) matched to your province's curriculum.",
+          "No. We're an online homeschool tutoring program. You stay in charge of your child's education and any registration, and we teach live lessons in Math, English and Science (plus music) matched to your province's curriculum.",
       },
       {
         question: "Do you register us with the province?",
@@ -278,9 +278,9 @@ export const HOMESCHOOLING_CA_COPY: HomeschoolingCopy = {
     ],
   },
   finalCta: {
-    heading: "Ready to See Your Child Excel?",
+    heading: "Ready to Start Homeschool Tutoring?",
     description:
-      "Join Canadian families who trust TutorExel with their child's learning. Book a free trial class today. No credit card needed.",
+      "Join Canadian homeschool families who trust TutorExel with their child's learning. Book a free trial class today. No credit card needed.",
     bookLabel: "Book Online Now",
     badges: ["Qualified teachers", "Curriculum aligned"],
   },
