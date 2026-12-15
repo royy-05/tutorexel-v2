@@ -494,7 +494,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
           <div className="container">
             <div className="enroll-hero__content">
               <h1 className="enroll-hero__title">
-                <span className="enroll-hero__title-highlight">Enroll</span> Now
+                <span className="enroll-hero__title-highlight">{selectedCountry.spellingEnrol}</span> Now
                 <span className="enroll-hero__title-star"><Image src="/images/banner/Vector-2.webp" alt="" width={20} height={20} /></span>
               </h1>
             </div>

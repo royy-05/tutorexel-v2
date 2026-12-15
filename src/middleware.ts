@@ -6,6 +6,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { PAGE_AVAILABILITY, getNearestAvailablePath, type RegionCode } from "@/data/page-availability";
+import { resolveBlogLinkRedirect } from "@/data/redirects-blog-links";
 
 // ─── Blog redirect map ───────────────────────────────────────────────────────
 const oldIdToSlug: Record<string, string> = {
@@ -162,6 +163,12 @@ export function middleware(request: NextRequest) {
   const nzYearMatch = cleanPath.match(/^\/nz\/year-(\d+)$/i);
   if (nzYearMatch) {
     return NextResponse.redirect(new URL(`/nz/subjects/year-${nzYearMatch[1]}` + search, request.url), 301);
+  }
+
+  // Permanent (308) redirects for blog article link fixes (docs/redirect-map.csv + STAAR guide)
+  const blogLinkTarget = resolveBlogLinkRedirect(cleanPath);
+  if (blogLinkTarget) {
+    return NextResponse.redirect(new URL(blogLinkTarget + search, request.url), 308);
   }
 
   let response: NextResponse | null = null;

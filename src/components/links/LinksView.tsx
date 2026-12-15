@@ -71,7 +71,7 @@ const getExploreLinks = (mathLabel: string, yearOrGrade: string) => [
   },
 ];
 
-const moreLinks = [
+const getMoreLinks = (enrolLabel: string) => [
   {
     href: "/about",
     icon: "👋",
@@ -90,7 +90,7 @@ const moreLinks = [
     href: "/enroll",
     icon: "✅",
     iconClass: "icon-primary",
-    title: "Enroll Now",
+    title: enrolLabel,
     subtitle: "Start your child's learning journey",
   },
   {
@@ -166,7 +166,9 @@ export default function LinksView({ region }: { region: RegionCode }) {
   const isYearRegion = region === "au" || region === "nz";
   const yearOrGrade = isYearRegion ? "Years" : "Grades";
   const mathLabel = isYearRegion ? "Maths" : "Math";
+  const enrolLabel = isYearRegion ? "Enrol Now" : "Enroll Now";
   const exploreLinks = getExploreLinks(mathLabel, yearOrGrade);
+  const moreLinks = getMoreLinks(enrolLabel);
   const whatsappNumber = (region === "us" || region === "ca") ? "12067977387" : "61469833028";
 
   const addUTM = (url: string, campaign: string) => {

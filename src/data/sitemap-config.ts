@@ -3,6 +3,7 @@ import { isRegionPublic } from "@/data/regions";
 import { REGION_LOCALE_MAP, type Region } from "@/utils/seo";
 import { getAllSlugsForSitemap } from "@/lib/blog-data";
 import { safeRedisGet } from "@/lib/admin-redis";
+import { rewriteStagingOriginUrl } from "@/lib/blog-links";
 import { buildBlogLanguages } from "@/lib/blog-alternates";
 
 export const SITEMAP_BASE_URL = "https://www.tutorexel.com";
@@ -159,63 +160,59 @@ export async function getRegionSitemapUrls(region: RegionCode): Promise<SitemapU
     "sample-article-nz",
   ]);
 
-  try {
-    const sanityPosts = await getAllSlugsForSitemap();
-    const publishedBlogKeys = new Set<string>();
-    for (const post of sanityPosts) {
-      if (!post.slug || post.noindex) continue;
-      const r = (post.region?.toLowerCase() || "au");
-      publishedBlogKeys.add(`${["au", "us", "ca", "nz", "in"].includes(r) ? r : "au"}:${post.slug}`);
-    }
-    const validPosts = sanityPosts.filter((post) => {
-      if (!post.slug) return false;
-      if (post.noindex) return false;
-      if (sampleSlugs.has(post.slug)) return false;
-      if (/^\d+$/.test(post.slug)) return false;
+  const sanityPosts = await getAllSlugsForSitemap();
+  const publishedBlogKeys = new Set<string>();
+  for (const post of sanityPosts) {
+    if (!post.slug || post.noindex) continue;
+    const r = (post.region?.toLowerCase() || "au");
+    publishedBlogKeys.add(`${["au", "us", "ca", "nz", "in"].includes(r) ? r : "au"}:${post.slug}`);
+  }
+  const validPosts = sanityPosts.filter((post) => {
+    if (!post.slug) return false;
+    if (post.noindex) return false;
+    if (sampleSlugs.has(post.slug)) return false;
+    if (/^\d+$/.test(post.slug)) return false;
 
-      const rawRegion = (post.region?.toLowerCase() || "au") as RegionCode;
-      const normalizedRegion: RegionCode = (["au", "us", "ca", "nz", "in"].includes(rawRegion)
-        ? rawRegion
-        : "au") as RegionCode;
-      return normalizedRegion === region;
+    const rawRegion = (post.region?.toLowerCase() || "au") as RegionCode;
+    const normalizedRegion: RegionCode = (["au", "us", "ca", "nz", "in"].includes(rawRegion)
+      ? rawRegion
+      : "au") as RegionCode;
+    return normalizedRegion === region;
+  });
+
+  for (const post of validPosts) {
+    const prefix = region === "au" ? "" : `/${region}`;
+    const postUrl = rewriteStagingOriginUrl(`${SITEMAP_BASE_URL}${prefix}/blog/${post.slug}`);
+
+    if (redisExcluded.has(postUrl) || redisExcluded.has(`/blog/${post.slug}`)) {
+      continue;
+    }
+
+    let lastmod: string | undefined;
+    for (const raw of [post._updatedAt, post.publishedAt]) {
+      if (!raw) continue;
+      const d = new Date(raw);
+      if (!isNaN(d.getTime())) {
+        lastmod = d.toISOString();
+        break;
+      }
+    }
+
+    const alternates = buildBlogLanguages(post.slug, region as Region, publishedBlogKeys);
+
+    const images: string[] = [];
+    if (post.imageUrl) {
+      images.push(post.imageUrl);
+    } else {
+      images.push(`${SITEMAP_BASE_URL}/images/og-hero.jpg`);
+    }
+
+    result.push({
+      loc: postUrl,
+      lastmod,
+      images,
+      alternates,
     });
-
-    for (const post of validPosts) {
-      const prefix = region === "au" ? "" : `/${region}`;
-      const postUrl = `${SITEMAP_BASE_URL}${prefix}/blog/${post.slug}`;
-
-      if (redisExcluded.has(postUrl) || redisExcluded.has(`/blog/${post.slug}`)) {
-        continue;
-      }
-
-      let lastmod: string | undefined;
-      for (const raw of [post._updatedAt, post.publishedAt]) {
-        if (!raw) continue;
-        const d = new Date(raw);
-        if (!isNaN(d.getTime())) {
-          lastmod = d.toISOString();
-          break;
-        }
-      }
-
-      const alternates = buildBlogLanguages(post.slug, region as Region, publishedBlogKeys);
-
-      const images: string[] = [];
-      if (post.imageUrl) {
-        images.push(post.imageUrl);
-      } else {
-        images.push(`${SITEMAP_BASE_URL}/images/og-hero.jpg`);
-      }
-
-      result.push({
-        loc: postUrl,
-        lastmod,
-        images,
-        alternates,
-      });
-    }
-  } catch (err) {
-    console.warn(`[Sitemap] Failed to fetch blog posts for region ${region}:`, err);
   }
 
   // 3. Custom URLs added via Admin Panel

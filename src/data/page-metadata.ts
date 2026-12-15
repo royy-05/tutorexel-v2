@@ -164,7 +164,7 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
   },
   "/enroll": {
     "au": {
-      "title": "Enroll in Online Tutoring | TutorExel Australia",
+      "title": "Enrol in Online Tutoring | TutorExel Australia",
       "description": "Complete student enrolment for TutorExel Australia. Choose your preferred year level, subjects, and learning format to commence personalised tutoring."
     },
     "us": {

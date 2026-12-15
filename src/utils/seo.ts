@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { getPageAvailability, isPathMarketUnique, INDEX_YEAR_8_10, HREFLANG_MODE, type RegionCode } from "@/data/page-availability";
 import { getPageMetadataItem } from "@/data/page-metadata";
 import { SHEET_META } from "@/data/seo-sheet-meta";
+import { decodeBlogText } from "@/lib/text-utils";
+import { rewriteStagingOriginUrl } from "@/lib/blog-links";
 import { normalizeCleanPath } from "@/data/page-availability";
 import { isIndiaLive, isRegionPublic } from "@/data/regions";
 
@@ -145,8 +147,10 @@ export function getRegionalAlternates(
   languages["x-default"] = availableRegions.includes("au") ? auUrl : selfUrl;
 
   return {
-    canonical: selfUrl,
-    languages,
+    canonical: rewriteStagingOriginUrl(selfUrl),
+    languages: Object.fromEntries(
+      Object.entries(languages).map(([k, v]) => [k, rewriteStagingOriginUrl(v)])
+    ),
   };
 }
 
@@ -155,14 +159,7 @@ export const MAX_TITLE_LENGTH = 60;
 export const MAX_DESCRIPTION_LENGTH = 160;
 
 function cleanMetaText(text?: string | null): string {
-  return (text || "")
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&amp;/g, "&")
-    .replace(/&#0?39;|&rsquo;|&lsquo;/g, "'")
-    .replace(/&quot;|&ldquo;|&rdquo;/g, '"')
-    .replace(/\s+/g, " ")
-    .trim();
+  return decodeBlogText(text);
 }
 
 /**

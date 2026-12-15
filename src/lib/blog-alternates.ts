@@ -1,6 +1,7 @@
 import { getPostBySlugAndRegion } from "@/lib/blog-data";
 import { isRegionPublic } from "@/data/regions";
 import { REGION_LOCALE_MAP, type Region } from "@/utils/seo";
+import { rewriteStagingOriginUrl } from "@/lib/blog-links";
 
 const BASE_URL = "https://www.tutorexel.com";
 const BLOG_REGIONS: Region[] = ["au", "us", "ca", "nz", "in"];
@@ -21,7 +22,7 @@ export const BLOG_SLUG_SUFFIX: Record<Region, string> = {
 
 export function blogPostUrl(slug: string, region: Region): string {
   const prefix = region === "au" ? "" : `/${region}`;
-  return `${BASE_URL}${prefix}/blog/${slug}`;
+  return rewriteStagingOriginUrl(`${BASE_URL}${prefix}/blog/${slug}`);
 }
 
 export function getBlogBaseSlug(slug: string, region: Region): string | null {

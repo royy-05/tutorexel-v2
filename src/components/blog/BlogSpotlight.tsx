@@ -11,6 +11,7 @@ import {
   normalizeCategoryKey,
   CategoryIcon,
 } from "@/utils/blogUtils";
+import { decodeBlogText } from "@/lib/text-utils";
 
 interface BlogSpotlightProps {
   posts: SanityPost[];
@@ -43,8 +44,8 @@ function SpotlightItem({ post, region }: { post: SanityPost; region: string }) {
       </div>
 
       <div>
-        <h3>{post.title}</h3>
-        <p>{post.excerpt}</p>
+        <h3>{decodeBlogText(post.title)}</h3>
+        <p>{decodeBlogText(post.excerpt)}</p>
       </div>
 
       <Link href={postUrl} className="cover">

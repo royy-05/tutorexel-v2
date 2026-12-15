@@ -1,6 +1,8 @@
 import { REGIONS_CONFIG, COMPANY_POSTAL_ADDRESS, ORGANIZATION_IMAGE, type RegionCode } from "@/data/regions";
 import { REGION_LOCALE_MAP, type Region as SeoRegion } from "@/utils/seo";
 import { organizationJsonLd, orgRef, type Region } from "@/lib/seo/entity";
+import { decodeBlogText } from "@/lib/text-utils";
+import { rewriteStagingOriginUrl } from "@/lib/blog-links";
 
 export function getOrganizationSchema(region: RegionCode = "au"): Record<string, unknown> {
   return organizationJsonLd(region as Region) as unknown as Record<string, unknown>;
@@ -93,14 +95,14 @@ export function createBlogPostingSchema(post: {
 }): Record<string, unknown> {
   const region = post.region || "au";
   const prefix = region === "au" ? "" : `/${region}`;
-  const canonicalUrl = `https://www.tutorexel.com${prefix}/blog/${post.slug}`;
+  const canonicalUrl = rewriteStagingOriginUrl(`https://www.tutorexel.com${prefix}/blog/${post.slug}`);
   const inLanguage = REGION_LOCALE_MAP[region as SeoRegion] || "en-AU";
 
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: post.title,
-    description: post.excerpt || "",
+    headline: decodeBlogText(post.title),
+    description: decodeBlogText(post.excerpt || ""),
     image: post.image.startsWith("http") ? post.image : `https://www.tutorexel.com${post.image}`,
     datePublished: post.datePublished,
     dateModified: post.dateModified || post.datePublished,
@@ -294,8 +296,8 @@ export function createBlogSchema(
       .slice(0, 20)
       .map((p) => ({
         "@type": "BlogPosting",
-        headline: p.title,
-        url: `${hubUrl}/${p.slug}`,
+        headline: decodeBlogText(p.title),
+        url: rewriteStagingOriginUrl(`${hubUrl}/${p.slug}`),
         ...(p.publishedAt ? { datePublished: new Date(p.publishedAt).toISOString().split("T")[0] } : {}),
       })),
   };

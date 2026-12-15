@@ -1,37 +1,12 @@
 import { SanityPost } from '@/sanity/types';
 import { WordPressRawPost } from './types';
+import { decodeHtmlEntities, decodeBlogText } from '@/lib/text-utils';
+import { rewriteBlogContentLinks } from '@/lib/blog-links';
 
-export function decodeHtmlEntities(str: string): string {
-  if (!str) return '';
-  return str
-    .replace(/&amp;/g, '&')
-    .replace(/&#038;/g, '&')
-    .replace(/&#8216;/g, "'")
-    .replace(/&#8217;/g, "'")
-    .replace(/&#8220;/g, '"')
-    .replace(/&#8221;/g, '"')
-    .replace(/&#8211;/g, '-')
-    .replace(/&#8212;/g, '-')
-    .replace(/&ndash;/g, '-')
-    .replace(/&mdash;/g, '-')
-    .replace(/&quot;/g, '"')
-    .replace(/&#039;/g, "'")
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&#8230;/g, '...')
-    .replace(/&#(\d+);/g, (_, code) => {
-      const num = parseInt(code, 10);
-      if (num === 8211 || num === 8212) return '-';
-      return String.fromCharCode(num);
-    });
-}
+export { decodeHtmlEntities };
 
 export function stripHtml(html: string): string {
-  if (!html) return '';
-  const withoutTags = html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-  return decodeHtmlEntities(withoutTags);
+  return decodeBlogText(html);
 }
 
 export function formatPostDate(dateString: string | undefined): string {
@@ -105,7 +80,11 @@ export function mapWordPressPostToSanity(
   }
 
   const cleanTitle = decodeHtmlEntities(wp.title?.rendered || '');
-  const cleanExcerpt = stripHtml(wp.excerpt?.rendered || '');
+  const rewrittenExcerptHtml = rewriteBlogContentLinks(wp.excerpt?.rendered || '', {
+    region: postRegion,
+    slug: wp.slug,
+  });
+  const cleanExcerpt = decodeBlogText(rewrittenExcerptHtml);
   const publishedDate = wp.date_gmt
     ? (wp.date_gmt.endsWith('Z') ? wp.date_gmt : `${wp.date_gmt}Z`)
     : wp.date;
@@ -141,11 +120,14 @@ export function mapWordPressPostToSanity(
     author: meta.author_name ? decodeHtmlEntities(meta.author_name) : 'TutorExel Team',
     readTime: meta.read_time ? String(meta.read_time).trim() : undefined,
     metaTitle: meta.rank_math_title ? decodeHtmlEntities(meta.rank_math_title) : undefined,
-    metaDescription: meta.rank_math_description ? decodeHtmlEntities(meta.rank_math_description) : undefined,
+    metaDescription: meta.rank_math_description ? decodeBlogText(meta.rank_math_description) : undefined,
     focusKeyword: meta.rank_math_focus_keyword || undefined,
     noindex: noindex,
     body: undefined,
-    bodyHtml: wp.content?.rendered || '',
+    bodyHtml: rewriteBlogContentLinks(wp.content?.rendered || '', {
+      region: postRegion,
+      slug: wp.slug,
+    }),
 
     // 1. intro
     introHeading: sections.intro?.introHeading || undefined,

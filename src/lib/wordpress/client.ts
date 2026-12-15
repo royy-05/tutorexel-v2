@@ -2,6 +2,73 @@ import { SanityPost } from '@/sanity/types';
 import { WordPressRawPost, WordPressRegionTerm } from './types';
 import { mapWordPressPostToSanity } from './mapper';
 
+const WP_FETCH_TIMEOUT_MS = 10_000;
+const WP_MAX_RETRIES = 2;
+const WP_RETRY_BACKOFF_MS = [350, 900];
+
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isRetryableStatus(status: number): boolean {
+  return status === 429 || status >= 500;
+}
+
+/**
+ * Fetches from WordPress REST API with timeout and short retry/backoff.
+ * - Retries on network error, timeout, 429, or 5xx.
+ * - Never retries on 404 (real non-existent resource).
+ * - Throws on transient failures / exhausted retries so Next.js ISR keeps
+ *   the last good cached response instead of caching a 404.
+ */
+async function wpFetch(
+  url: string,
+  nextOptions: NextFetchRequestConfig = { revalidate: 60, tags: ['blog'] }
+): Promise<Response> {
+  let lastError: unknown;
+
+  for (let attempt = 0; attempt <= WP_MAX_RETRIES; attempt++) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), WP_FETCH_TIMEOUT_MS);
+
+    try {
+      const res = await fetch(url, {
+        next: nextOptions,
+        signal: controller.signal,
+      });
+
+      clearTimeout(timer);
+
+      if (res.ok || res.status === 404) {
+        return res;
+      }
+
+      if (isRetryableStatus(res.status) && attempt < WP_MAX_RETRIES) {
+        await delay(WP_RETRY_BACKOFF_MS[attempt] ?? 900);
+        continue;
+      }
+
+      if (isRetryableStatus(res.status)) {
+        throw new Error(`[WordPress] Retryable HTTP ${res.status} from ${url}`);
+      }
+
+      return res;
+    } catch (err) {
+      clearTimeout(timer);
+      lastError = err;
+
+      if (attempt < WP_MAX_RETRIES) {
+        await delay(WP_RETRY_BACKOFF_MS[attempt] ?? 900);
+        continue;
+      }
+    }
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error(`[WordPress] Fetch failed for ${url}: ${String(lastError)}`);
+}
+
 function getWpBaseUrl(): string {
   const url = process.env.WP_API_URL || '';
   return url.trim().replace(/\/+$/, '');
@@ -34,13 +101,13 @@ export async function getRegionTermsMap(): Promise<Record<string, number>> {
   };
 
   if (!baseUrl) {
-    regionTermsCache = fallbackMap;
-    return regionTermsCache;
+    return fallbackMap;
   }
 
   try {
-    const res = await fetch(`${baseUrl}/wp-json/wp/v2/region?per_page=100`, {
-      next: { revalidate: 3600, tags: ['blog'] },
+    const res = await wpFetch(`${baseUrl}/wp-json/wp/v2/region?per_page=100`, {
+      revalidate: 3600,
+      tags: ['blog'],
     });
     if (res.ok) {
       const terms: WordPressRegionTerm[] = await res.json();
@@ -65,8 +132,7 @@ export async function getRegionTermsMap(): Promise<Record<string, number>> {
     console.warn('[WordPress] Failed to fetch region terms from WP REST API, using default map:', err);
   }
 
-  regionTermsCache = fallbackMap;
-  return regionTermsCache;
+  return fallbackMap;
 }
 
 function isPostInRegion(
@@ -88,10 +154,7 @@ function isPostInRegion(
 
 /**
  * Query string for the sitemap: only the fields the mapper needs for slug,
- * region, dates, noindex and featured image. The full `_embed=1` response is
- * about 2.6 MB per 100 posts, which is over the 2 MB Next.js fetch cache limit,
- * so it was re-downloaded for every regional sitemap. This one is about a
- * third of the size and caches normally.
+ * region, dates, noindex and featured image.
  */
 const SITEMAP_POST_QUERY =
   '_embed=wp:featuredmedia,wp:term&_fields=id,slug,date,date_gmt,modified,modified_gmt,region,meta,featured_media,title,_links,_embedded';
@@ -110,37 +173,33 @@ export async function fetchAllWordPressPosts(
   let totalPages = 1;
 
   while (page <= totalPages) {
-    const sep = queryFilter.includes('?') ? '&' : (queryFilter ? '&' : '?');
     const url = `${baseUrl}/wp-json/wp/v2/posts${queryFilter ? (queryFilter.startsWith('?') ? queryFilter : `?${queryFilter}`) : '?'}${queryFilter ? '&' : ''}${embedQuery}&per_page=100&page=${page}`;
 
-    try {
-      const res = await fetch(url, {
-        next: { revalidate: 60, tags: ['blog'] },
-      });
+    const res = await wpFetch(url, { revalidate: 60, tags: ['blog'] });
 
-      if (!res.ok) {
-        break;
-      }
-
-      const totalPagesHeader = res.headers.get('X-WP-TotalPages');
-      if (totalPagesHeader) {
-        const parsed = parseInt(totalPagesHeader, 10);
-        if (!isNaN(parsed) && parsed > 0) {
-          totalPages = parsed;
-        }
-      }
-
-      const posts: WordPressRawPost[] = await res.json();
-      if (!Array.isArray(posts) || posts.length === 0) {
-        break;
-      }
-
-      allPosts.push(...posts);
-      page++;
-    } catch (err) {
-      console.warn(`[WordPress] Error fetching page ${page} from ${url}:`, err);
+    if (res.status === 404 || (res.status === 400 && page > 1)) {
       break;
     }
+
+    if (!res.ok) {
+      throw new Error(`[WordPress] Unexpected HTTP ${res.status} fetching posts page ${page}`);
+    }
+
+    const totalPagesHeader = res.headers.get('X-WP-TotalPages');
+    if (totalPagesHeader) {
+      const parsed = parseInt(totalPagesHeader, 10);
+      if (!isNaN(parsed) && parsed > 0) {
+        totalPages = parsed;
+      }
+    }
+
+    const posts: WordPressRawPost[] = await res.json();
+    if (!Array.isArray(posts) || posts.length === 0) {
+      break;
+    }
+
+    allPosts.push(...posts);
+    page++;
   }
 
   return allPosts;
@@ -172,7 +231,10 @@ export async function getWpPostBySlugAndRegion(
   region: string
 ): Promise<SanityPost | null> {
   const baseUrl = getWpBaseUrl();
-  if (!baseUrl || !slug) {
+  if (!slug) {
+    return null;
+  }
+  if (!baseUrl) {
     return null;
   }
 
@@ -184,40 +246,36 @@ export async function getWpPostBySlugAndRegion(
     return null;
   }
 
-  try {
-    const url = `${baseUrl}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed=1`;
-    const res = await fetch(url, {
-      next: { revalidate: 60, tags: ['blog'] },
-    });
+  const url = `${baseUrl}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed=1`;
+  const res = await wpFetch(url, { revalidate: 60, tags: ['blog'] });
 
-    if (!res.ok) {
-      return null;
-    }
-
-    const posts: WordPressRawPost[] = await res.json();
-    if (!Array.isArray(posts) || posts.length === 0) {
-      return null;
-    }
-
-    // If regionId is known, try to find matching post by region first
-    if (regionId) {
-      const match = posts.find((p) => isPostInRegion(p, regionId, cleanRegion));
-      if (match) {
-        return mapWordPressPostToSanity(match, cleanRegion);
-      }
-      if (cleanRegion === 'in') {
-        return null;
-      }
-    } else if (cleanRegion === 'in') {
-      return null;
-    }
-
-    // Default to first match if no region-specific variant (non-India regions)
-    return mapWordPressPostToSanity(posts[0], cleanRegion);
-  } catch (err) {
-    console.warn(`[WordPress] Failed to fetch post by slug "${slug}":`, err);
+  // Only treat an explicit 404 or empty array from a successful WP response as not found
+  if (res.status === 404) {
     return null;
   }
+
+  if (!res.ok) {
+    throw new Error(`[WordPress] Unexpected HTTP ${res.status} fetching slug "${slug}"`);
+  }
+
+  const posts: WordPressRawPost[] = await res.json();
+  if (!Array.isArray(posts) || posts.length === 0) {
+    return null;
+  }
+
+  if (regionId) {
+    const match = posts.find((p) => isPostInRegion(p, regionId, cleanRegion));
+    if (match) {
+      return mapWordPressPostToSanity(match, cleanRegion);
+    }
+    if (cleanRegion === 'in') {
+      return null;
+    }
+  } else if (cleanRegion === 'in') {
+    return null;
+  }
+
+  return mapWordPressPostToSanity(posts[0], cleanRegion);
 }
 
 export async function getWpRelatedPosts(
@@ -236,13 +294,8 @@ export async function getWpRelatedPosts(
 }
 
 export async function getWpAllSlugsByRegion(region: string): Promise<string[]> {
-  try {
-    const posts = await getWpPostsByRegion(region);
-    return posts.map((p) => p.slug);
-  } catch (err) {
-    console.warn(`[WordPress] Failed to fetch slugs for region "${region}":`, err);
-    return [];
-  }
+  const posts = await getWpPostsByRegion(region);
+  return posts.map((p) => p.slug);
 }
 
 export async function getWpAllSlugsForSitemap(): Promise<
@@ -255,22 +308,16 @@ export async function getWpAllSlugsForSitemap(): Promise<
     imageUrl?: string;
   }>
 > {
-  try {
-    const rawPosts = await fetchAllWordPressPosts('', SITEMAP_POST_QUERY);
-    return rawPosts.map((wp) => {
-      const mapped = mapWordPressPostToSanity(wp);
-      return {
-        slug: mapped.slug,
-        region: mapped.region,
-        publishedAt: mapped.publishedAt,
-        _updatedAt: mapped._updatedAt || mapped.publishedAt,
-        noindex: mapped.noindex,
-        imageUrl: mapped.imageUrl,
-      };
-    });
-  } catch (err) {
-    console.warn('[WordPress] Failed to fetch sitemap slugs:', err);
-    return [];
-  }
+  const rawPosts = await fetchAllWordPressPosts('', SITEMAP_POST_QUERY);
+  return rawPosts.map((wp) => {
+    const mapped = mapWordPressPostToSanity(wp);
+    return {
+      slug: mapped.slug,
+      region: mapped.region,
+      publishedAt: mapped.publishedAt,
+      _updatedAt: mapped._updatedAt || mapped.publishedAt,
+      noindex: mapped.noindex,
+      imageUrl: mapped.imageUrl,
+    };
+  });
 }
-

@@ -1,6 +1,8 @@
 import { SanityPost } from '@/sanity/types';
 import * as sanity from '@/sanity/client';
 import * as wp from '@/lib/wordpress/client';
+import { decodeBlogText, decodeHtmlEntities } from '@/lib/text-utils';
+import { rewriteBlogContentLinks } from '@/lib/blog-links';
 
 export function isWordPressSource(): boolean {
   return (process.env.BLOG_SOURCE || '').toLowerCase().trim() === 'wordpress';
@@ -10,32 +12,44 @@ export function formatPostDate(dateString: string | undefined): string {
   return sanity.formatPostDate(dateString);
 }
 
+function normalizePostForRender(post: SanityPost, region: string): SanityPost {
+  const effectiveRegion = (region || post.region || 'au').toLowerCase().trim();
+  const slug = post.slug;
+  return {
+    ...post,
+    title: decodeHtmlEntities(post.title),
+    excerpt: post.excerpt ? decodeBlogText(post.excerpt) : post.excerpt,
+    dek: post.dek ? decodeBlogText(post.dek) : post.dek,
+    metaTitle: post.metaTitle ? decodeHtmlEntities(post.metaTitle) : post.metaTitle,
+    metaDescription: post.metaDescription
+      ? decodeBlogText(post.metaDescription)
+      : post.metaDescription,
+    bodyHtml: post.bodyHtml
+      ? rewriteBlogContentLinks(post.bodyHtml, { region: effectiveRegion, slug })
+      : post.bodyHtml,
+  };
+}
+
 export async function getPostsByRegion(region: string): Promise<SanityPost[]> {
   const cleanRegion = (region || 'au').toLowerCase().trim();
   if (cleanRegion === 'in') {
     if (!process.env.WP_REGION_ID_IN || !isWordPressSource()) {
       return [];
     }
-    try {
-      const posts = await wp.getWpPostsByRegion('in');
-      return posts || [];
-    } catch (err) {
-      console.warn(`[WordPress] Failed to fetch posts for region "in":`, err);
-      return [];
-    }
+    const posts = await wp.getWpPostsByRegion('in');
+    return (posts || []).map((p) => normalizePostForRender(p, 'in'));
   }
 
   if (isWordPressSource()) {
-    try {
-      const posts = await wp.getWpPostsByRegion(region);
-      if (posts && posts.length > 0) {
-        return posts;
-      }
-    } catch (err) {
-      console.warn(`[WordPress] Failed to fetch posts for region "${region}", falling back to Sanity:`, err);
+    // Let WP errors throw so Next.js keeps cached ISR list instead of caching empty/Sanity fallback.
+    const posts = await wp.getWpPostsByRegion(cleanRegion);
+    if (posts && posts.length > 0) {
+      return posts.map((p) => normalizePostForRender(p, cleanRegion));
     }
   }
-  return sanity.getPostsByRegion(region);
+
+  const sanityPosts = await sanity.getPostsByRegion(cleanRegion);
+  return sanityPosts.map((p) => normalizePostForRender(p, cleanRegion));
 }
 
 export async function getPostBySlugAndRegion(
@@ -47,26 +61,20 @@ export async function getPostBySlugAndRegion(
     if (!process.env.WP_REGION_ID_IN || !isWordPressSource()) {
       return null;
     }
-    try {
-      const post = await wp.getWpPostBySlugAndRegion(slug, 'in');
-      return post || null;
-    } catch (err) {
-      console.warn(`[WordPress] Failed to fetch post "${slug}" for region "in":`, err);
-      return null;
-    }
+    const post = await wp.getWpPostBySlugAndRegion(slug, 'in');
+    return post ? normalizePostForRender(post, 'in') : null;
   }
 
   if (isWordPressSource()) {
-    try {
-      const post = await wp.getWpPostBySlugAndRegion(slug, region);
-      if (post) {
-        return post;
-      }
-    } catch (err) {
-      console.warn(`[WordPress] Failed to fetch post "${slug}" for region "${region}", falling back to Sanity:`, err);
+    // Do NOT catch WP timeouts/5xx/429; only fall through if WP answered cleanly that slug does not exist.
+    const post = await wp.getWpPostBySlugAndRegion(slug, cleanRegion);
+    if (post) {
+      return normalizePostForRender(post, cleanRegion);
     }
   }
-  return sanity.getPostBySlugAndRegion(slug, region);
+
+  const sanityPost = await sanity.getPostBySlugAndRegion(slug, cleanRegion);
+  return sanityPost ? normalizePostForRender(sanityPost, cleanRegion) : null;
 }
 
 export async function getRelatedPosts(
@@ -78,26 +86,19 @@ export async function getRelatedPosts(
     if (!process.env.WP_REGION_ID_IN || !isWordPressSource()) {
       return [];
     }
-    try {
-      const related = await wp.getWpRelatedPosts(slug, 'in');
-      return related || [];
-    } catch (err) {
-      console.warn(`[WordPress] Failed to fetch related posts for "${slug}" in region "in":`, err);
-      return [];
-    }
+    const related = await wp.getWpRelatedPosts(slug, 'in');
+    return (related || []).map((p) => normalizePostForRender(p, 'in'));
   }
 
   if (isWordPressSource()) {
-    try {
-      const related = await wp.getWpRelatedPosts(slug, region);
-      if (related && related.length > 0) {
-        return related;
-      }
-    } catch (err) {
-      console.warn(`[WordPress] Failed to fetch related posts for "${slug}", falling back to Sanity:`, err);
+    const related = await wp.getWpRelatedPosts(slug, cleanRegion);
+    if (related && related.length > 0) {
+      return related.map((p) => normalizePostForRender(p, cleanRegion));
     }
   }
-  return sanity.getRelatedPosts(slug, region);
+
+  const sanityRelated = await sanity.getRelatedPosts(slug, cleanRegion);
+  return sanityRelated.map((p) => normalizePostForRender(p, cleanRegion));
 }
 
 export async function getAllSlugsByRegion(region: string): Promise<string[]> {
@@ -106,26 +107,16 @@ export async function getAllSlugsByRegion(region: string): Promise<string[]> {
     if (!process.env.WP_REGION_ID_IN || !isWordPressSource()) {
       return [];
     }
-    try {
-      const slugs = await wp.getWpAllSlugsByRegion('in');
-      return slugs || [];
-    } catch (err) {
-      console.warn(`[WordPress] Failed to fetch slugs for region "in":`, err);
-      return [];
-    }
+    return (await wp.getWpAllSlugsByRegion('in')) || [];
   }
 
   if (isWordPressSource()) {
-    try {
-      const slugs = await wp.getWpAllSlugsByRegion(region);
-      if (slugs && slugs.length > 0) {
-        return slugs;
-      }
-    } catch (err) {
-      console.warn(`[WordPress] Failed to fetch slugs for region "${region}", falling back to Sanity:`, err);
+    const slugs = await wp.getWpAllSlugsByRegion(cleanRegion);
+    if (slugs && slugs.length > 0) {
+      return slugs;
     }
   }
-  return sanity.getAllSlugsByRegion(region);
+  return sanity.getAllSlugsByRegion(cleanRegion);
 }
 
 export async function getAllSlugsForSitemap(): Promise<
@@ -139,15 +130,8 @@ export async function getAllSlugsForSitemap(): Promise<
   }>
 > {
   if (isWordPressSource()) {
-    try {
-      const slugs = await wp.getWpAllSlugsForSitemap();
-      if (slugs && slugs.length > 0) {
-        return slugs;
-      }
-    } catch (err) {
-      console.warn('[WordPress] Failed to fetch sitemap slugs, falling back to Sanity:', err);
-    }
+    // Let WP errors propagate so sitemap revalidation fails safely rather than caching empty blog URLs.
+    return await wp.getWpAllSlugsForSitemap();
   }
   return sanity.getAllSlugsForSitemap();
 }
-

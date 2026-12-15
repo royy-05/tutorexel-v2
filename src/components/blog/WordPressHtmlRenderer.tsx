@@ -1,9 +1,10 @@
 import React from 'react';
-import { getRegionalHref } from '@/utils/regionalLinks';
+import { rewriteBlogContentLinks } from '@/lib/blog-links';
 
 interface WordPressHtmlRendererProps {
   html: string;
   region?: string;
+  slug?: string;
   className?: string;
 }
 
@@ -14,7 +15,11 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-export function sanitizeAndPrepareWpHtml(html: string, region: string = 'au'): string {
+export function sanitizeAndPrepareWpHtml(
+  html: string,
+  region: string = 'au',
+  slug?: string
+): string {
   if (!html) return '';
 
   let clean = html;
@@ -63,16 +68,8 @@ export function sanitizeAndPrepareWpHtml(html: string, region: string = 'au'): s
     return '<blockquote class="pull">';
   });
 
-  // 7. Adjust internal links for regional routing
-  clean = clean.replace(/<a\s+([^>]*?)href\s*=\s*["']([^"']+)["']([^>]*)>/gi, (match, pre, href, post) => {
-    let targetHref = href;
-    const isInternal = targetHref.startsWith('/') || targetHref.includes('tutorexel.com');
-    if (isInternal) {
-      const cleanPath = targetHref.replace(/^https?:\/\/[^\/]+/, '') || '/';
-      targetHref = getRegionalHref(cleanPath, region);
-    }
-    return `<a ${pre}href="${targetHref}"${post}>`;
-  });
+  // 7. Rewrite staging, claude.ai, CSV-mapped, and unprefixed core links
+  clean = rewriteBlogContentLinks(clean, { region, slug });
 
   return clean;
 }
@@ -80,6 +77,7 @@ export function sanitizeAndPrepareWpHtml(html: string, region: string = 'au'): s
 export default function WordPressHtmlRenderer({
   html,
   region = 'au',
+  slug,
   className = '',
 }: WordPressHtmlRendererProps) {
   if (!html) {
@@ -87,8 +85,8 @@ export default function WordPressHtmlRenderer({
   }
 
   const processedHtml = React.useMemo(() => {
-    return sanitizeAndPrepareWpHtml(html, region);
-  }, [html, region]);
+    return sanitizeAndPrepareWpHtml(html, region, slug);
+  }, [html, region, slug]);
 
   return (
     <div

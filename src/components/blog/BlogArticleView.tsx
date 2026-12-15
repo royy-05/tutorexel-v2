@@ -17,6 +17,7 @@ import PortableTextRenderer from "./PortableTextRenderer";
 import WordPressHtmlRenderer from "./WordPressHtmlRenderer";
 import PresetIconSvg from "./BlogBlockIcons";
 import { getRegionConfig } from "@/data/regions";
+import { decodeBlogText } from "@/lib/text-utils";
 import "@/app/blog/[slug]/blog-article.css";
 
 interface BlogArticleViewProps {
@@ -381,7 +382,7 @@ export default function BlogArticleView({
   }, [post.author]);
 
   // Dek / Subtitle with excerpt fallback
-  const dekText = post.dek?.trim() || post.excerpt?.trim() || "";
+  const dekText = decodeBlogText(post.dek?.trim() || post.excerpt?.trim() || "");
 
   // Canonical Post URL for sharing
   const canonicalPath = region === "us" ? `/blog/${post.slug}` : `/${region}/blog/${post.slug}`;
@@ -1151,7 +1152,7 @@ export default function BlogArticleView({
               );
             })
           ) : post.bodyHtml ? (
-            <WordPressHtmlRenderer html={post.bodyHtml} region={region} />
+            <WordPressHtmlRenderer html={post.bodyHtml} region={region} slug={post.slug} />
           ) : (
             /* Legacy single body fallback for all 22 existing posts */
             <PortableTextRenderer
@@ -1340,8 +1341,8 @@ export default function BlogArticleView({
                     <span>
                       <span className="cat">{relCatName}</span>
                     </span>
-                    <h3>{related.title}</h3>
-                    <p>{related.dek || related.excerpt}</p>
+                    <h3>{decodeBlogText(related.title)}</h3>
+                    <p>{decodeBlogText(related.dek || related.excerpt)}</p>
                     <div className="byline">
                       <span className="av" aria-hidden="true">
                         {authorInitials}

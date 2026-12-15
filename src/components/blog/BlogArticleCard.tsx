@@ -13,6 +13,7 @@ import {
   formatBlogDate,
   CategoryIcon,
 } from "@/utils/blogUtils";
+import { decodeBlogText } from "@/lib/text-utils";
 
 interface BlogArticleCardProps {
   post: SanityPost;
@@ -39,7 +40,8 @@ export default function BlogArticleCard({
   const readingTime = getReadingTime(post);
 
   // Match title punctuation from reference image ("From Stress to Strategy: How...")
-  const titleDisplay = (post.title || "").replace(" — How", ": How");
+  const titleDisplay = decodeBlogText(post.title || "").replace(" — How", ": How");
+  const excerptDisplay = decodeBlogText(post.excerpt);
 
   return (
     <article
@@ -73,7 +75,7 @@ export default function BlogArticleCard({
 
         <h3>{titleDisplay}</h3>
 
-        <p>{post.excerpt}</p>
+        <p>{excerptDisplay}</p>
 
         {isLead ? (
           <div className="lead-foot">
