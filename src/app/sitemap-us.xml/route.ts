@@ -4,7 +4,7 @@ import {
   renderUrlSetXml,
 } from "@/data/sitemap-config";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const urls = await getRegionSitemapUrls("us");

@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidatePath, revalidateTag } from "next/cache";
+import { expireWpMemoryCache } from "@/lib/wordpress/client";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -14,6 +15,8 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    // Expire in-memory WP cache while preserving stale fallback on transient errors
+    expireWpMemoryCache();
     // Invalidate cached WordPress REST fetch calls tagged with "blog"
     revalidateTag("blog", "max");
 

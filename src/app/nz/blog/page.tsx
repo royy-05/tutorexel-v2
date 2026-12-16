@@ -5,7 +5,7 @@ import BlogListView from "@/components/blog/BlogListView";
 import JsonLd from "@/components/seo/JsonLd";
 import { createBlogSchema } from "@/utils/schema";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = buildMetadata({
   path: "/blog",

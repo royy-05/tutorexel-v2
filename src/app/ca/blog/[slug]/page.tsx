@@ -6,13 +6,13 @@ import JsonLd from "@/components/seo/JsonLd";
 import { createBlogPostingSchema, createBreadcrumbSchema } from "@/utils/schema";
 import {
   getPostBySlugAndRegion,
-  getAllSlugsByRegion,
   getRelatedPosts,
 } from "@/lib/blog-data";
 import { getPostImageUrl } from "@/sanity/image";
 import BlogArticleView from "@/components/blog/BlogArticleView";
 import { blogs as localBlogs } from "@/data/blogs";
 
+export const dynamicParams = true;
 export const revalidate = 60;
 
 interface Props {
@@ -20,8 +20,7 @@ interface Props {
 }
 
 export async function generateStaticParams() {
-  const slugs = await getAllSlugsByRegion("ca");
-  return slugs.map((slug) => ({ slug }));
+  return [];
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

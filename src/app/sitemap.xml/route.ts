@@ -8,7 +8,7 @@ import {
 } from "@/data/sitemap-config";
 import { isRegionPublic } from "@/data/regions";
 
-export const revalidate = 300;
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const regions: Array<{ code: "au" | "us" | "ca" | "nz" | "in"; path: string }> = [

@@ -2,9 +2,65 @@ import { SanityPost } from '@/sanity/types';
 import { WordPressRawPost, WordPressRegionTerm } from './types';
 import { mapWordPressPostToSanity } from './mapper';
 
-const WP_FETCH_TIMEOUT_MS = 10_000;
-const WP_MAX_RETRIES = 2;
-const WP_RETRY_BACKOFF_MS = [350, 900];
+const WP_FETCH_TIMEOUT_MS = 15_000;
+const WP_MAX_RETRIES = 4;
+const WP_RETRY_BACKOFF_MS = [500, 1500, 3000, 6000];
+const WP_MEMORY_CACHE_TTL_MS = 5 * 60 * 1000;
+
+interface WpCacheEntry<T> {
+  value: T;
+  expiresAt: number;
+}
+
+const wpMemoryCache = new Map<string, WpCacheEntry<unknown>>();
+const wpInFlightRequests = new Map<string, Promise<unknown>>();
+
+/**
+ * Marks cached WordPress list/slug entries as stale so the next request fetches
+ * fresh data, while keeping the last good value as a fallback if WP fails.
+ */
+export function expireWpMemoryCache(): void {
+  for (const entry of wpMemoryCache.values()) {
+    entry.expiresAt = 0;
+  }
+}
+
+async function cachedWithFallback<T>(
+  key: string,
+  fetcher: () => Promise<T>
+): Promise<T> {
+  const existing = wpMemoryCache.get(key) as WpCacheEntry<T> | undefined;
+  if (existing && Date.now() < existing.expiresAt) {
+    return existing.value;
+  }
+
+  const inFlight = wpInFlightRequests.get(key) as Promise<T> | undefined;
+  if (inFlight) {
+    return inFlight;
+  }
+
+  const promise = (async () => {
+    try {
+      const value = await fetcher();
+      wpMemoryCache.set(key, {
+        value,
+        expiresAt: Date.now() + WP_MEMORY_CACHE_TTL_MS,
+      });
+      return value;
+    } catch (err) {
+      if (existing) {
+        console.warn(`[WordPress] Refresh failed for "${key}", serving stale cache:`, err);
+        return existing.value;
+      }
+      throw err;
+    } finally {
+      wpInFlightRequests.delete(key);
+    }
+  })();
+
+  wpInFlightRequests.set(key, promise);
+  return promise;
+}
 
 function delay(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
@@ -44,7 +100,7 @@ async function wpFetch(
       }
 
       if (isRetryableStatus(res.status) && attempt < WP_MAX_RETRIES) {
-        await delay(WP_RETRY_BACKOFF_MS[attempt] ?? 900);
+        await delay(WP_RETRY_BACKOFF_MS[attempt] ?? 6000);
         continue;
       }
 
@@ -58,7 +114,7 @@ async function wpFetch(
       lastError = err;
 
       if (attempt < WP_MAX_RETRIES) {
-        await delay(WP_RETRY_BACKOFF_MS[attempt] ?? 900);
+        await delay(WP_RETRY_BACKOFF_MS[attempt] ?? 6000);
         continue;
       }
     }
@@ -153,6 +209,13 @@ function isPostInRegion(
 }
 
 /**
+ * Query string for list cards/related posts: omits full content and tx_sections
+ * so paginated list payloads stay compact.
+ */
+const LIST_POST_QUERY =
+  '_embed=wp:featuredmedia,wp:term&_fields=id,slug,date,date_gmt,modified,modified_gmt,title,excerpt,region,meta,featured_media,_links,_embedded';
+
+/**
  * Query string for the sitemap: only the fields the mapper needs for slug,
  * region, dates, noindex and featured image.
  */
@@ -168,62 +231,66 @@ export async function fetchAllWordPressPosts(
     return [];
   }
 
-  const allPosts: WordPressRawPost[] = [];
-  let page = 1;
-  let totalPages = 1;
+  return cachedWithFallback(`all-posts:${queryFilter}|${embedQuery}`, async () => {
+    const allPosts: WordPressRawPost[] = [];
+    let page = 1;
+    let totalPages = 1;
 
-  while (page <= totalPages) {
-    const url = `${baseUrl}/wp-json/wp/v2/posts${queryFilter ? (queryFilter.startsWith('?') ? queryFilter : `?${queryFilter}`) : '?'}${queryFilter ? '&' : ''}${embedQuery}&per_page=100&page=${page}`;
+    while (page <= totalPages) {
+      const url = `${baseUrl}/wp-json/wp/v2/posts${queryFilter ? (queryFilter.startsWith('?') ? queryFilter : `?${queryFilter}`) : '?'}${queryFilter ? '&' : ''}${embedQuery}&per_page=100&page=${page}`;
 
-    const res = await wpFetch(url, { revalidate: 60, tags: ['blog'] });
+      const res = await wpFetch(url, { revalidate: 60, tags: ['blog'] });
 
-    if (res.status === 404 || (res.status === 400 && page > 1)) {
-      break;
-    }
-
-    if (!res.ok) {
-      throw new Error(`[WordPress] Unexpected HTTP ${res.status} fetching posts page ${page}`);
-    }
-
-    const totalPagesHeader = res.headers.get('X-WP-TotalPages');
-    if (totalPagesHeader) {
-      const parsed = parseInt(totalPagesHeader, 10);
-      if (!isNaN(parsed) && parsed > 0) {
-        totalPages = parsed;
+      if (res.status === 404 || (res.status === 400 && page > 1)) {
+        break;
       }
+
+      if (!res.ok) {
+        throw new Error(`[WordPress] Unexpected HTTP ${res.status} fetching posts page ${page}`);
+      }
+
+      const totalPagesHeader = res.headers.get('X-WP-TotalPages');
+      if (totalPagesHeader) {
+        const parsed = parseInt(totalPagesHeader, 10);
+        if (!isNaN(parsed) && parsed > 0) {
+          totalPages = parsed;
+        }
+      }
+
+      const posts: WordPressRawPost[] = await res.json();
+      if (!Array.isArray(posts) || posts.length === 0) {
+        break;
+      }
+
+      allPosts.push(...posts);
+      page++;
     }
 
-    const posts: WordPressRawPost[] = await res.json();
-    if (!Array.isArray(posts) || posts.length === 0) {
-      break;
-    }
-
-    allPosts.push(...posts);
-    page++;
-  }
-
-  return allPosts;
+    return allPosts;
+  });
 }
 
 export async function getWpPostsByRegion(region: string): Promise<SanityPost[]> {
   const cleanRegion = (region || 'au').toLowerCase().trim();
-  const regionMap = await getRegionTermsMap();
-  const regionId = regionMap[cleanRegion];
+  return cachedWithFallback(`region-posts:${cleanRegion}`, async () => {
+    const regionMap = await getRegionTermsMap();
+    const regionId = regionMap[cleanRegion];
 
-  if (cleanRegion === 'in') {
-    if (!regionId) {
-      return [];
+    if (cleanRegion === 'in') {
+      if (!regionId) {
+        return [];
+      }
+      const rawPosts = await fetchAllWordPressPosts(`?region=${regionId}`, LIST_POST_QUERY);
+      return rawPosts
+        .filter((post) => isPostInRegion(post, regionId, 'in'))
+        .map((post) => mapWordPressPostToSanity(post, 'in'));
     }
-    const rawPosts = await fetchAllWordPressPosts(`?region=${regionId}`);
-    return rawPosts
-      .filter((post) => isPostInRegion(post, regionId, 'in'))
-      .map((post) => mapWordPressPostToSanity(post, 'in'));
-  }
 
-  const query = regionId ? `?region=${regionId}` : '';
-  const rawPosts = await fetchAllWordPressPosts(query);
+    const query = regionId ? `?region=${regionId}` : '';
+    const rawPosts = await fetchAllWordPressPosts(query, LIST_POST_QUERY);
 
-  return rawPosts.map((post) => mapWordPressPostToSanity(post, cleanRegion));
+    return rawPosts.map((post) => mapWordPressPostToSanity(post, cleanRegion));
+  });
 }
 
 export async function getWpPostBySlugAndRegion(
@@ -294,8 +361,11 @@ export async function getWpRelatedPosts(
 }
 
 export async function getWpAllSlugsByRegion(region: string): Promise<string[]> {
-  const posts = await getWpPostsByRegion(region);
-  return posts.map((p) => p.slug);
+  const cleanRegion = (region || 'au').toLowerCase().trim();
+  return cachedWithFallback(`region-slugs:${cleanRegion}`, async () => {
+    const posts = await getWpPostsByRegion(cleanRegion);
+    return posts.map((p) => p.slug);
+  });
 }
 
 export async function getWpAllSlugsForSitemap(): Promise<
@@ -308,16 +378,18 @@ export async function getWpAllSlugsForSitemap(): Promise<
     imageUrl?: string;
   }>
 > {
-  const rawPosts = await fetchAllWordPressPosts('', SITEMAP_POST_QUERY);
-  return rawPosts.map((wp) => {
-    const mapped = mapWordPressPostToSanity(wp);
-    return {
-      slug: mapped.slug,
-      region: mapped.region,
-      publishedAt: mapped.publishedAt,
-      _updatedAt: mapped._updatedAt || mapped.publishedAt,
-      noindex: mapped.noindex,
-      imageUrl: mapped.imageUrl,
-    };
+  return cachedWithFallback('sitemap-slugs', async () => {
+    const rawPosts = await fetchAllWordPressPosts('', SITEMAP_POST_QUERY);
+    return rawPosts.map((wp) => {
+      const mapped = mapWordPressPostToSanity(wp);
+      return {
+        slug: mapped.slug,
+        region: mapped.region,
+        publishedAt: mapped.publishedAt,
+        _updatedAt: mapped._updatedAt || mapped.publishedAt,
+        noindex: mapped.noindex,
+        imageUrl: mapped.imageUrl,
+      };
+    });
   });
 }
