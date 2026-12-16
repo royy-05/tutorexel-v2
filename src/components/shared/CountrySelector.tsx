@@ -2,18 +2,20 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import { REGIONS_CONFIG } from "@/data/regions";
 
 export type Country = {
     code: string; // ISO 3166-1 alpha-2, lowercase — used for flagcdn.com
     name: string;
     currency: string; // ISO 4217 currency code
+    spellingEnrol: string;
 };
 
 export const COUNTRIES: Country[] = [
-    { code: "au", name: "Australia", currency: "AUD" },
-    { code: "us", name: "USA", currency: "USD" },
-    { code: "ca", name: "Canada", currency: "CAD" },
-    { code: "nz", name: "New Zealand", currency: "NZD" },
+    { code: "au", name: "Australia", currency: "AUD", spellingEnrol: REGIONS_CONFIG.au.spellingEnrol },
+    { code: "us", name: "USA", currency: "USD", spellingEnrol: REGIONS_CONFIG.us.spellingEnrol },
+    { code: "ca", name: "Canada", currency: "CAD", spellingEnrol: REGIONS_CONFIG.ca.spellingEnrol },
+    { code: "nz", name: "New Zealand", currency: "NZD", spellingEnrol: REGIONS_CONFIG.nz.spellingEnrol },
 ];
 
 function ChevronIcon() {

@@ -12,6 +12,7 @@ export type Country = {
   name: string;
   currency: string; // ISO 4217 currency code
   symbol?: string;
+  spellingEnrol: string;
 };
 
 export function getCountries(currentRegion?: string): Country[] {
@@ -20,6 +21,7 @@ export function getCountries(currentRegion?: string): Country[] {
     name: r.label,
     currency: r.currency,
     symbol: r.currencySymbol,
+    spellingEnrol: r.spellingEnrol,
   }));
 }
 
@@ -46,6 +48,7 @@ export default function CountryTabs({
         name: activeRegion.label,
         currency: activeRegion.currency,
         symbol: activeRegion.currencySymbol,
+        spellingEnrol: activeRegion.spellingEnrol,
       });
     }
   }, [activeRegion, onChange, selected.code]);
