@@ -176,7 +176,7 @@ export const CA_HOME_COPY = {
     eyebrow: "Simple Pricing",
     title: "Pick the Right Plan",
     line1: "Save 10%. Enroll today!",
-    line2: "Pay monthly in CAD. No lock-in. Cancel anytime.",
+    line2: "Pay monthly in CAD. No lock-in. Cancel with 2 weeks' notice.",
     plans: [
       {
         id: "live-online-coaching",
@@ -193,7 +193,7 @@ export const CA_HOME_COPY = {
           "1-hour personalized live lessons",
           "4 lessons per month, per subject",
           "1:1 tutoring available",
-          "Small groups available (max 3 students)",
+          "Small groups available (up to 4 students)",
           "Weekly practice worksheets",
           "Free assessment and progress report",
           "Regular term progress tests",
@@ -241,7 +241,7 @@ export const CA_HOME_COPY = {
           "12 live classes per month",
           "All 3 subjects: Math, English and Science",
           "1:1 tutoring available",
-          "Small groups available (max 3 students)",
+          "Small groups available (up to 4 students)",
           "Recorded lesson access",
           "Weekly progress reports",
           "WhatsApp support",
@@ -268,7 +268,7 @@ export const CA_HOME_COPY = {
       },
       {
         question: "How many students per class?",
-        answer: "Group classes have a maximum of 3 to 4 students, so every child gets real attention. One-on-one lessons are also available for a fully tailored approach.",
+        answer: "Group classes have up to 4 students, so every child gets real attention. One-on-one lessons are also available for a fully tailored approach.",
       },
       {
         question: "Can I cancel anytime?",

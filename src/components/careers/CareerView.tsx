@@ -155,7 +155,7 @@ export default function CareerView({ region = "au" }: CareerViewProps) {
   const whatYouDo = [
     region === "in"
       ? "Run engaging online lessons on Zoom, either one-to-one or in small groups of 4 to 6 students"
-      : "Run engaging online lessons on Zoom, either one-to-one or in small groups of up to 3 students",
+      : "Run engaging online lessons on Zoom, either one-to-one or in small groups of up to 4 students",
     `Teach from TutorExel's structured curriculum and lesson plans for your assigned ${yearOrGrade} and subject`,
     "Set and mark weekly worksheets that reinforce what was covered in each lesson",
     "Give constructive feedback and record student progress on our online platform",

@@ -197,7 +197,7 @@ export function createContactPageSchema(
   const defaultDesc = isUs
     ? "Questions about online tutoring for your child in Grades 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial class."
     : isNz
-    ? "Questions about online tutoring for your child in Years 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial class. We reply in 2 hours."
+    ? "Questions about online tutoring for your child in Years 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial class. We reply within 24 hours."
     : undefined;
 
   const resolvedDesc = description || defaultDesc;

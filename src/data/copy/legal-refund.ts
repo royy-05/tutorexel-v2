@@ -353,6 +353,6 @@ export const LEGAL_REFUND_COPY: LegalPageCopy = {
     "intro": "Please reach out to us and we will be happy to help.",
     "email": "info@tutorexel.com",
     "hasWhatsApp": true,
-    "responseTime": "Within 2 business days"
+    "responseTime": "Within 24 hours"
   }
 };

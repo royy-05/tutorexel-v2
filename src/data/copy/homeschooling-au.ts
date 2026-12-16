@@ -22,11 +22,11 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
     {
       label: "Format",
       value:
-        "Live one-hour lessons online, one-to-one or in a small group of up to 3 or 4. Every lesson comes with an eBook and quizzes.",
+        "Live one-hour lessons online, one-to-one or in a small group of up to 4. Every lesson comes with an eBook and quizzes.",
     },
     {
       label: "Commitment",
-      value: "Billed monthly. No long-term contract, and you can cancel anytime.",
+      value: "Billed monthly. No long-term contract, and you can cancel with 2 weeks' notice.",
     },
   ],
   subjectsSection: {
@@ -173,7 +173,7 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
       {
         title: "Setup 3: Your child learns in a small group",
         description:
-          "Groups are capped at 3 or 4. It's a chance to talk, ask questions and work with other kids, which many home educated students enjoy.",
+          "Groups are capped at 4. It's a chance to talk, ask questions and work with other kids, which many home educated students enjoy.",
       },
     ],
   },
@@ -279,7 +279,7 @@ export const HOMESCHOOLING_AU_COPY: HomeschoolingCopy = {
       {
         question: "Can we use TutorExel for just one subject?",
         answer:
-          "Yes. Many families start with Maths and add more later. You pay monthly for the lessons you take, and you can cancel anytime.",
+          "Yes. Many families start with Maths and add more later. You pay monthly for the lessons you take, and you can cancel with 2 weeks' notice.",
       },
       {
         question: "Will it work with the homeschooling curriculum we use?",

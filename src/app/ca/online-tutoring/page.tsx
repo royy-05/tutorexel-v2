@@ -70,7 +70,7 @@ const jsonLd = [
         name: "How large are the groups?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Lessons are one-on-one or in small groups of up to 3 students.",
+          text: "Lessons are one-on-one or in small groups of up to 4 students.",
         },
       },
       {
@@ -854,7 +854,7 @@ export default function CaOnlineTutoringCitiesPage() {
               <summary>
                 How large are the groups?<span aria-hidden="true" className="faq-ic"></span>
               </summary>
-              <p>Lessons are one-on-one or in small groups of up to 3 students.</p>
+              <p>Lessons are one-on-one or in small groups of up to 4 students.</p>
             </details>
             <details className="faq">
               <summary>

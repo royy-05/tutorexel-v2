@@ -52,7 +52,7 @@ export const AU_CONTACT_COPY: AuContactCopy = {
     emailHref: "mailto:info@tutorexel.com",
     whatsappText: "+61 469 833 028",
     whatsappHref: "https://wa.me/61469833028",
-    replyTime: "We usually reply within 2 hours",
+    replyTime: "We usually reply within 24 hours",
     replyTimeLabel: "Reply Time",
     emailLabel: "Email Us",
     whatsappLabel: "Message Us on WhatsApp",
@@ -105,7 +105,7 @@ export const AU_CONTACT_COPY: AuContactCopy = {
   whatHappensNext: {
     h2: "What Happens Next",
     steps: [
-      "We read your enquiry and match your child with a suitable tutor (within 2 hours).",
+      "We read your enquiry and match your child with a suitable tutor (within 24 hours).",
       "We book a free assessment to see where your child is up to.",
       "Your child joins a free trial class.",
       "You get a clear assessment report and a personalised learning plan.",

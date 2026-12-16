@@ -153,7 +153,7 @@ const pricingPlans: PricingPlan[] = [
       "1 hour personalized sessions",
       "4 sessions per month per subject",
       "1:1 personalised tutoring available",
-      "Group sessions available (max 3 students)",
+      "Group sessions available (up to 4 students)",
       "Weekly practice worksheets",
       "Free assessment & report",
       "Regular progress tests",
@@ -197,7 +197,7 @@ const pricingPlans: PricingPlan[] = [
       "12 live classes per month",
       "3 Subjects: Maths, English & Science",
       "1:1 personalised tutoring available",
-      "Group sessions available (max 3 students)",
+      "Group sessions available (up to 4 students)",
       "Recorded session access",
       "Weekly progress reports",
       "WhatsApp support",
@@ -317,14 +317,14 @@ const includedFeatures = [
   "Structured curriculum aligned to national standards",
   "Regular progress updates and parent communication",
   "Make-up sessions if your child misses a class",
-  "Cancel anytime with 2 weeks notice",
+  "Cancel with 2 weeks' notice",
 ];
 
 const faqItems = [
   {
     question: "Is there a minimum commitment?",
     answer:
-      "No long-term contracts. You pay monthly in advance and can cancel anytime with 2 weeks notice.",
+      "No long-term contracts. You pay monthly in advance and can cancel with 2 weeks' notice.",
   },
   {
     question: "What if my child misses a class?",
@@ -611,7 +611,7 @@ function PricingContent({ region }: { region: RegionCode }) {
                 ? NZ_PRICING_COPY.hero.subtitle
                 : isIn
                 ? "Transparent INR pricing for Classes 2 to 10 across CBSE and ICSE. Choose Group Classes, One-to-One Classes, or our 3-subject Premium Plan."
-                : "No contracts. No hidden fees. Cancel anytime with 2 weeks notice."}
+                : "No contracts. No hidden fees. Cancel with 2 weeks' notice."}
             </p>
           </div>
         </div>
@@ -851,9 +851,9 @@ function PricingContent({ region }: { region: RegionCode }) {
                   </div>
 
                   <div className="pricing-subcard pricing-subcard--orange">
-                    <h3 className="pricing-subcard__title">Group Coaching 3:1</h3>
+                    <h3 className="pricing-subcard__title">Group Coaching 4:1</h3>
                     <p className="pricing-subcard__desc">
-                      Small group sessions with max 3 students per tutor
+                      Small group sessions with up to 4 students per tutor
                     </p>
                     <div className="pricing-subcard__prices">
                       <div className="pricing-subcard__price-row">

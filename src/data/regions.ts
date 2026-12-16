@@ -213,7 +213,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
     pricing: {
       title: "Pick the Right Plan",
       discountText: "Save 10%. Enrol today!",
-      subtitle: "Pay monthly in AUD. No lock-in. Cancel anytime.",
+      subtitle: "Pay monthly in AUD. No lock-in. Cancel with 2 weeks' notice.",
       footnote: "Prices shown in AUD. See pricing for USA, Canada and New Zealand",
       plans: [
         {
@@ -229,7 +229,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
             "1-hour personalised live lessons",
             "4 lessons per month, per subject",
             "1:1 tutoring available",
-            "Small groups available (max 3 students)",
+            "Small groups available (up to 4 students)",
             "Weekly practice worksheets",
           ],
           moreFeatures: [
@@ -275,7 +275,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
             "12 live classes per month",
             "All 3 subjects: Maths, English and Science",
             "1:1 tutoring available",
-            "Small groups available (max 3 students)",
+            "Small groups available (up to 4 students)",
             "Recorded lesson access",
           ],
           moreFeatures: [
@@ -369,7 +369,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
     pricing: {
       title: "Choose Your Plan",
       discountText: "Save 10%. Enroll today!",
-      subtitle: "No contracts. No hidden fees. Cancel anytime.",
+      subtitle: "No contracts. No hidden fees. Cancel with 2 weeks' notice.",
       footnote: "Prices shown in USD. See pricing for Australia, Canada and New Zealand",
       plans: [
         {
@@ -385,7 +385,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
             "1 hour personalized sessions",
             "4 sessions per month per subject",
             "1:1 personalized tutoring available",
-            "Group sessions available (max 3 students)",
+            "Group sessions available (up to 4 students)",
             "Weekly practice worksheets",
           ],
           moreFeatures: [
@@ -431,7 +431,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
             "12 live classes per month",
             "3 Subjects: Math, English & Science",
             "1:1 personalized tutoring available",
-            "Group sessions available (max 3 students)",
+            "Group sessions available (up to 4 students)",
             "Recorded session access",
           ],
           moreFeatures: [
@@ -525,7 +525,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
     pricing: {
       title: "Choose Your Plan",
       discountText: "Save 10%. Enroll today!",
-      subtitle: "No contracts. No hidden fees. Cancel anytime.",
+      subtitle: "No contracts. No hidden fees. Cancel with 2 weeks' notice.",
       footnote: "Prices shown in CAD. See pricing for Australia, USA and New Zealand",
       plans: [
         {
@@ -541,7 +541,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
             "1 hour personalized sessions",
             "4 sessions per month per subject",
             "1:1 personalized tutoring available",
-            "Group sessions available (max 3 students)",
+            "Group sessions available (up to 4 students)",
             "Weekly practice worksheets",
           ],
           moreFeatures: [
@@ -587,7 +587,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
             "12 live classes per month",
             "3 Subjects: Math, English & Science",
             "1:1 personalized tutoring available",
-            "Group sessions available (max 3 students)",
+            "Group sessions available (up to 4 students)",
             "Recorded session access",
           ],
           moreFeatures: [
@@ -700,7 +700,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
     pricing: {
       title: "Choose Your Plan",
       discountText: "Save 10%. Enrol today!",
-      subtitle: "No contracts. No hidden fees. Cancel anytime.",
+      subtitle: "No contracts. No hidden fees. Cancel with 2 weeks' notice.",
       footnote: "Prices shown in NZD. See pricing for Australia, USA and Canada",
       plans: [
         {
@@ -716,7 +716,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
             "1 hour personalized sessions",
             "4 sessions per month per subject",
             "1:1 personalised tutoring available",
-            "Group sessions available (max 3 students)",
+            "Group sessions available (up to 4 students)",
             "Weekly practice worksheets",
           ],
           moreFeatures: [
@@ -762,7 +762,7 @@ export const REGIONS_CONFIG: Record<RegionCode, RegionConfig> = {
             "12 live classes per month",
             "3 Subjects: Maths, English & Science",
             "1:1 personalised tutoring available",
-            "Group sessions available (max 3 students)",
+            "Group sessions available (up to 4 students)",
             "Recorded session access",
           ],
           moreFeatures: [

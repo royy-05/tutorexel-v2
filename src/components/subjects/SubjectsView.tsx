@@ -216,7 +216,7 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
         },
         {
           title: "Small Groups or 1-on-1:",
-          description: "Up to 3 students per group, or private sessions.",
+          description: "Up to 4 students per group, or private sessions.",
         },
         {
           title: "Weekly Practice:",
@@ -239,7 +239,7 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
         },
         {
           title: "Small Groups or 1-on-1:",
-          description: "Up to 3 students per group, or private sessions.",
+          description: "Up to 4 students per group, or private sessions.",
         },
         {
           title: "Weekly Practice:",
@@ -261,7 +261,7 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
         },
         {
           title: "Small Groups or 1-on-1:",
-          description: "Maximum 3 students per group, or private sessions",
+          description: "Up to 4 students per group, or private sessions",
         },
         {
           title: "Weekly Practice:",
@@ -350,7 +350,7 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
                 <p className="subject-banner__feature-desc">
                   {isIn
                     ? "Small-group batches of 4 to 6 students, or fully personalised 1-on-1 sessions"
-                    : `Up to 3 students per group for ${regConfig.spellingPersonalised} attention, or private 1-on-1 sessions`}
+                    : `Up to 4 students per group for ${regConfig.spellingPersonalised} attention, or private 1-on-1 sessions`}
                 </p>
               </div>
               <div className="subject-banner__feature-card">

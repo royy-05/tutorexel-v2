@@ -400,7 +400,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
     let planDetails = "";
 
     if (formData.offering === "live-online-coaching") {
-      const classTypeLabel = formData.classType === "one-to-one" ? "One-to-One Session" : (isIndia ? "Group Class (4-6)" : "Group Class (3:1)");
+      const classTypeLabel = formData.classType === "one-to-one" ? "One-to-One Session" : (isIndia ? "Group Class (4-6)" : "Group Class (4:1)");
       planDetails = `Class Type: ${classTypeLabel}\nSubjects: ${subjects.join(", ")}`;
     } else if (formData.offering === "co-curricular") {
       const activityLabels = activities.map(a => a.charAt(0).toUpperCase() + a.slice(1)).join(", ");
@@ -841,7 +841,7 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                               onChange={handleChange}
                             />
                             <span className="enroll-form__radio-label">
-                              Group Class (3:1)
+                              Group Class (4:1)
                             </span>
                           </label>
                         </div>

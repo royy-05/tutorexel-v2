@@ -454,7 +454,9 @@ export async function POST(request: NextRequest) {
       classType: pricingSelection?.classType
         ? pricingSelection.classType === "one-to-one"
           ? "One-to-One Session"
-          : "Group Class (3:1)"
+          : region === "in"
+            ? "Group Class (3:1)"
+            : "Group Class (4:1)"
         : undefined,
       subjects: subjectList || undefined,
       activities: activityList || undefined,

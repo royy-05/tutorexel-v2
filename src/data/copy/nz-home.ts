@@ -17,7 +17,7 @@ export const NZ_HOME_COPY = {
     badges: [
       {
         id: "students",
-        title: "9,000+",
+        title: "+9k",
         subtitle: "Students Taught",
         icon: "/images/banner/star_icon.webp",
         iconAlt: "Students Taught",
@@ -178,7 +178,7 @@ export const NZ_HOME_COPY = {
     eyebrow: "Simple Pricing",
     title: "Pick the Right Plan",
     line1: "Save 10%. Enrol today!",
-    line2: "Pay monthly in NZD, GST included. No lock-in. Cancel anytime.",
+    line2: "Pay monthly in NZD, GST included. No lock-in. Cancel with 2 weeks' notice.",
     countryTabs: [
       { label: "Australia", href: "/pricing", code: "au", flag: "/images/flags/au.png" },
       { label: "USA", href: "/us/pricing", code: "us", flag: "/images/flags/us.png" },
@@ -201,7 +201,7 @@ export const NZ_HOME_COPY = {
           "1-hour personalised live lessons",
           "4 lessons per month, per subject",
           "1:1 tutoring available",
-          "Small groups available (max 3 students)",
+          "Small groups available (up to 4 students)",
           "Weekly practice worksheets",
           "Free assessment and progress report",
           "Regular term progress tests",
@@ -249,7 +249,7 @@ export const NZ_HOME_COPY = {
           "12 live classes per month",
           "All 3 subjects: Maths, English and Science",
           "1:1 tutoring available",
-          "Small groups available (max 3 students)",
+          "Small groups available (up to 4 students)",
           "Recorded lesson access",
           "Weekly progress reports",
           "WhatsApp support",
@@ -276,7 +276,7 @@ export const NZ_HOME_COPY = {
       },
       {
         question: "How many students per class?",
-        answer: "Group classes have a maximum of 3 to 4 students, so every child gets real attention. One-on-one lessons are also available for a fully tailored approach.",
+        answer: "Group classes have up to 4 students, so every child gets real attention. One-on-one lessons are also available for a fully tailored approach.",
       },
       {
         question: "Can I cancel anytime?",

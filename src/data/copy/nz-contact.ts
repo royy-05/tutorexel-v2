@@ -10,7 +10,7 @@ export const NZ_CONTACT_COPY = {
     emailLink: "mailto:info@tutorexel.com",
     whatsappNumber: "+61 469 833 028",
     whatsappLink: "https://wa.me/61469833028",
-    replyTime: "We usually reply within 2 hours",
+    replyTime: "We usually reply within 24 hours",
   },
   form: {
     title: "Got a Question?",
@@ -53,7 +53,7 @@ export const NZ_CONTACT_COPY = {
   whatHappensNext: {
     title: "What Happens Next",
     steps: [
-      "We read your enquiry and match your child with a suitable tutor (within 2 hours).",
+      "We read your enquiry and match your child with a suitable tutor (within 24 hours).",
       "We book a free assessment to see where your child is up to.",
       "Your child joins a free trial class.",
       "You get a clear assessment report and a personalised learning plan.",

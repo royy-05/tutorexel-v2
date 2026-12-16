@@ -37,7 +37,7 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/contact": {
       title: "Contact Us | Book a Free Online Tutoring Trial, Australia",
-      description: "Contact an online tutor about Years 2 to 10 maths, English or science by form, email or WhatsApp, and book a free 60-minute trial. We reply within 2 hours.",
+      description: "Contact an online tutor about Years 2 to 10 maths, English or science by form, email or WhatsApp, and book a free 60-minute trial. We reply within 24 hours.",
     },
     "/exam-prep": {
       title: "Exam Prep Online: NAPLAN, ICAS, OC and Selective Tests",
@@ -109,7 +109,7 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/pricing": {
       title: "Tutoring Prices Australia: About A$23 per Hour, No Lock-In",
-      description: "Tutoring prices per hour from about A$23: A$92 a month per subject for 4 live 1-hour lessons, 1-on-1 or groups of 3. No lock-in. Book a free trial.",
+      description: "Tutoring prices per hour from about A$23: A$92 a month per subject for 4 live 1-hour lessons, 1-on-1 or up to 4 students. No lock-in. Book a free trial.",
     },
     "/research": {
       title: "Tutoring Research Australia | Reports on Learning and NAPLAN",
@@ -125,11 +125,11 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects": {
       title: "Maths, English and Science Tutor Online | Years 2 to 10",
-      description: "Online maths, English and science tutoring for Years 2-10, matched to the Australian Curriculum. Small groups of 3 or 1-on-1 from A$92/month. Free trial.",
+      description: "Online maths, English and science tutoring for Years 2-10, matched to the Australian Curriculum. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-10": {
       title: "Year 10 Tutor Online Australia | Maths, English, Science",
-      description: "Year 10 tutor online for maths, English and science on the Australian Curriculum. 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 10 tutor online for maths, English and science on the Australian Curriculum. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-10/english": {
       title: "Year 10 English Tutor Online Australia | Free Trial",
@@ -145,23 +145,23 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/year-2": {
       title: "Year 2 Tutor Online Australia | Maths, English, Science",
-      description: "Year 2 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 2 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-2/english": {
       title: "Year 2 English Tutor Online Australia | Free Trial",
-      description: "Year 2 English tutor online for Australian students: phonics, reading and writing. Live 1-on-1 or groups of 3 from A$92/month. Book a free trial.",
+      description: "Year 2 English tutor online for Australian students: phonics, reading and writing. Live 1-on-1 or up to 4 students from A$92/month. Book a free trial.",
     },
     "/subjects/year-2/maths": {
       title: "Year 2 Maths Tutor Online Australia | Free Trial",
-      description: "Year 2 maths tutor online for Australian students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 2 maths tutor online for Australian students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-2/science": {
       title: "Year 2 Science Tutor Online Australia | Free Trial",
-      description: "Year 2 science tutor online for Australian students: sky patterns, sound and changing materials. Live 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 2 science tutor online for Australian students: sky patterns, sound and changing materials. Live 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-3": {
       title: "Year 3 Tutor Online Australia | Maths, English, Science",
-      description: "Year 3 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 3 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-3/english": {
       title: "Year 3 English Tutor Online | NAPLAN Prep, Free Trial",
@@ -173,11 +173,11 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/year-3/science": {
       title: "Year 3 Science Tutor Online Australia | Free Trial",
-      description: "Year 3 science tutor online for Australian students: life cycles, soils, heat and states of matter. Live 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 3 science tutor online for Australian students: life cycles, soils, heat and states of matter. Live 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-4": {
       title: "Year 4 Tutor Online Australia | Maths, English, Science",
-      description: "Year 4 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 4 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-4/english": {
       title: "Year 4 English Tutor Online Australia | Free Trial",
@@ -185,15 +185,15 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/year-4/maths": {
       title: "Year 4 Maths Tutor Online Australia | Free Trial",
-      description: "Year 4 maths tutor online for Australian students: decimals, fractions and times tables for Year 5 NAPLAN. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Year 4 maths tutor online for Australian students: decimals, fractions and times tables for Year 5 NAPLAN. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/year-4/science": {
       title: "Year 4 Science Tutor Online Australia | Free Trial",
-      description: "Year 4 science tutor online for Australian students: food chains, the water cycle, forces and materials. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Year 4 science tutor online for Australian students: food chains, the water cycle, forces and materials. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/year-5": {
       title: "Year 5 Tutor Online Australia | Maths, English, Science",
-      description: "Year 5 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 5 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-5/english": {
       title: "Year 5 English Tutor Online | NAPLAN Prep, Free Trial",
@@ -205,19 +205,19 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/year-5/science": {
       title: "Year 5 Science Tutor Online Australia | Free Trial",
-      description: "Year 5 science tutor online for Australian students: adaptations, erosion, light and states of matter. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Year 5 science tutor online for Australian students: adaptations, erosion, light and states of matter. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/year-6": {
       title: "Year 6 Tutor Online Australia | Maths, English, Science",
-      description: "Year 6 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 6 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-6/english": {
       title: "Year 6 English Tutor Online Australia | Free Trial",
-      description: "Year 6 English tutor online for Australian students: essay writing, grammar and reading analysis for Year 7. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Year 6 English tutor online for Australian students: essay writing, grammar and reading analysis for Year 7. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/year-6/maths": {
       title: "Year 6 Maths Tutor Online Australia | Free Trial",
-      description: "Year 6 maths tutor online for Australian students: integers, fractions, percentages and algebra for Year 7. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Year 6 maths tutor online for Australian students: integers, fractions, percentages and algebra for Year 7. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/year-6/science": {
       title: "Year 6 Science Tutor Online Australia | Free Trial",
@@ -225,7 +225,7 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/year-7": {
       title: "Year 7 Tutor Online Australia | Maths, English, Science",
-      description: "Year 7 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 7 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-7/english": {
       title: "Year 7 English Tutor Online | NAPLAN Prep, Free Trial",
@@ -237,15 +237,15 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/year-7/science": {
       title: "Year 7 Science Tutor Online Australia | Free Trial",
-      description: "Year 7 science tutor online for Australian students: classification, ecosystems, forces and particle theory. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Year 7 science tutor online for Australian students: classification, ecosystems, forces and particle theory. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/year-8": {
       title: "Year 8 Tutor Online Australia | Maths, English, Science",
-      description: "Year 8 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 8 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-8/english": {
       title: "Year 8 English Tutor Online Australia | Free Trial",
-      description: "Year 8 English tutor online for Australian students: analytical reading, persuasive writing and literature. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Year 8 English tutor online for Australian students: analytical reading, persuasive writing and literature. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/year-8/maths": {
       title: "Year 8 Maths Tutor Online Australia | Free Trial",
@@ -257,11 +257,11 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/year-9": {
       title: "Year 9 Tutor Online Australia | Maths, English, Science",
-      description: "Year 9 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or groups of 3 from A$92/month. Free trial.",
+      description: "Year 9 tutor online for maths, English and science on the Australian Curriculum with NAPLAN prep. 1-on-1 or up to 4 students from A$92/month. Free trial.",
     },
     "/subjects/year-9/english": {
       title: "Year 9 English Tutor Online | NAPLAN Prep, Free Trial",
-      description: "Year 9 English tutor online for Australian students: analytical writing, representation and NAPLAN writing. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Year 9 English tutor online for Australian students: analytical writing, representation and NAPLAN writing. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/year-9/maths": {
       title: "Year 9 Maths Tutor Online | NAPLAN Prep, Free Trial",
@@ -351,19 +351,19 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/online-tutoring/dallas": {
       title: "Tutoring Dallas: Online Math & Reading Tutor, Free Trial",
-      description: "Online tutoring for Dallas kids in Grades 2 to 10: STAAR math and reading prep with live TEKS tutors, 1-on-1 or groups of 3. From $84/month. Free trial.",
+      description: "Online tutoring for Dallas kids in Grades 2 to 10: STAAR math and reading prep with live TEKS tutors, 1-on-1 or up to 4 students. From $84/month. Free trial.",
     },
     "/online-tutoring/houston": {
       title: "Tutoring Houston: Online Math & Reading Tutor, Free Trial",
-      description: "Online tutoring for Houston kids in Grades 2 to 10: STAAR math and reading prep with live TEKS tutors, 1-on-1 or groups of 3. From $84/month. Free trial.",
+      description: "Online tutoring for Houston kids in Grades 2 to 10: STAAR math and reading prep with live TEKS tutors, 1-on-1 or up to 4 students. From $84/month. Free trial.",
     },
     "/online-tutoring/los-angeles": {
       title: "Tutoring Los Angeles: Online Math and Reading Tutor",
-      description: "Online tutoring for Los Angeles kids in Grades 2 to 10: CAASPP math and ELA prep with live tutors, 1-on-1 or groups of 3. From $84/month. Free trial.",
+      description: "Online tutoring for Los Angeles kids in Grades 2 to 10: CAASPP math and ELA prep with live tutors, 1-on-1 or up to 4 students. From $84/month. Free trial.",
     },
     "/online-tutoring/miami": {
       title: "Tutoring Miami: Online Math & Reading Tutor, Free Trial",
-      description: "Online tutoring for Miami kids in Grades 2 to 10: Florida FAST reading and math prep with live tutors, 1-on-1 or groups of 3. From $84/month. Free trial.",
+      description: "Online tutoring for Miami kids in Grades 2 to 10: Florida FAST reading and math prep with live tutors, 1-on-1 or up to 4 students. From $84/month. Free trial.",
     },
     "/online-tutoring/new-york": {
       title: "Tutoring New York: Online Math & Reading Tutor, Free Trial",
@@ -371,15 +371,15 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/online-tutoring/san-diego": {
       title: "Tutoring San Diego: Online Math & Reading Tutor, Free Trial",
-      description: "Online tutoring for San Diego kids in Grades 2 to 10: CAASPP math and ELA prep with live tutors, 1-on-1 or groups of 3. From $84/month. Free trial.",
+      description: "Online tutoring for San Diego kids in Grades 2 to 10: CAASPP math and ELA prep with live tutors, 1-on-1 or up to 4 students. From $84/month. Free trial.",
     },
     "/online-tutoring/san-jose": {
       title: "Tutoring San Jose: Online Math & Reading Tutor, Free Trial",
-      description: "Online tutoring for San Jose kids in Grades 2 to 10: CAASPP math and ELA prep with live tutors, 1-on-1 or groups of 3. From $84/month. Free trial.",
+      description: "Online tutoring for San Jose kids in Grades 2 to 10: CAASPP math and ELA prep with live tutors, 1-on-1 or up to 4 students. From $84/month. Free trial.",
     },
     "/pricing": {
       title: "Online Tutoring Prices | $84/Month, About $21 an Hour",
-      description: "Tutoring prices from about $21 an hour: $84 a month per subject for 4 live 1-hour lessons, 1-on-1 or groups of 3. No lock-in contract. Book a free trial.",
+      description: "Tutoring prices from about $21 an hour: $84 a month per subject for 4 live 1-hour lessons, 1-on-1 or up to 4 students. No lock-in contract. Book a free trial.",
     },
     "/research": {
       title: "US Tutoring Research and Reports | K-12 Learning Trends",
@@ -395,147 +395,147 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/grade-10": {
       title: "10th Grade Tutor Online | Math, Reading and Science",
-      description: "10th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or groups of 3 from $84/month. Free trial.",
+      description: "10th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or up to 4 students from $84/month. Free trial.",
     },
     "/subjects/grade-10/english": {
       title: "10th Grade English Tutor Online | ELA, Free Trial",
-      description: "10th grade English and ELA tutor online: rhetoric, analysis and essays. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "10th grade English and ELA tutor online: rhetoric, analysis and essays. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-10/math": {
       title: "Geometry Tutor Online for 10th Grade | Free Trial",
-      description: "Geometry tutor online for 10th graders: proofs, trigonometry and circles. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "Geometry tutor online for 10th graders: proofs, trigonometry and circles. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-10/science": {
       title: "10th Grade Science Tutor Online | NGSS, Free Trial",
-      description: "10th grade science tutor online for US kids: chemistry, physics, space and climate. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "10th grade science tutor online for US kids: chemistry, physics, space and climate. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-2": {
       title: "2nd Grade Tutor Online | Math, Reading and Science",
-      description: "2nd grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or groups of 3 from $84/month. Free trial.",
+      description: "2nd grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or up to 4 students from $84/month. Free trial.",
     },
     "/subjects/grade-2/english": {
       title: "2nd Grade Reading Tutor Online | ELA Help, Free Trial",
-      description: "2nd grade reading and ELA tutor online: phonics, fluent reading and early writing. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "2nd grade reading and ELA tutor online: phonics, fluent reading and early writing. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-2/math": {
       title: "2nd Grade Math Tutor Online | Common Core, Free Trial",
-      description: "2nd grade math tutor online for US kids: number sense, algebra, geometry and data. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "2nd grade math tutor online for US kids: number sense, algebra, geometry and data. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-2/science": {
       title: "2nd Grade Science Tutor Online | NGSS, Free Trial",
-      description: "2nd grade science tutor online for US kids: matter, plants, habitats and landforms. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "2nd grade science tutor online for US kids: matter, plants, habitats and landforms. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-3": {
       title: "3rd Grade Tutor Online | Math, Reading and Science",
-      description: "3rd grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or groups of 3 from $84/month. Free trial.",
+      description: "3rd grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or up to 4 students from $84/month. Free trial.",
     },
     "/subjects/grade-3/english": {
       title: "3rd Grade Reading Tutor Online | ELA Help, Free Trial",
-      description: "3rd grade reading and ELA tutor online: reading, writing and grammar. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "3rd grade reading and ELA tutor online: reading, writing and grammar. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-3/math": {
       title: "3rd Grade Math Tutor Online | Common Core, Free Trial",
-      description: "3rd grade math tutor online for US kids: multiplication, fractions and more. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "3rd grade math tutor online for US kids: multiplication, fractions and more. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-3/science": {
       title: "3rd Grade Science Tutor Online | NGSS, Free Trial",
-      description: "3rd grade science tutor online for US kids: life cycles, forces, weather and more. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "3rd grade science tutor online for US kids: life cycles, forces, weather and more. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-4": {
       title: "4th Grade Tutor Online | Math, Reading and Science",
-      description: "4th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or groups of 3 from $84/month. Free trial.",
+      description: "4th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or up to 4 students from $84/month. Free trial.",
     },
     "/subjects/grade-4/english": {
       title: "4th Grade Reading Tutor Online | ELA Help, Free Trial",
-      description: "4th grade reading and ELA tutor online: reading, writing and grammar. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "4th grade reading and ELA tutor online: reading, writing and grammar. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-4/math": {
       title: "4th Grade Math Tutor Online | Common Core, Free Trial",
-      description: "4th grade math tutor online for US kids: fractions, decimals and multi-digit operations. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "4th grade math tutor online for US kids: fractions, decimals and multi-digit operations. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-4/science": {
       title: "4th Grade Science Tutor Online | NGSS, Free Trial",
-      description: "4th grade science tutor online for US kids: energy, waves, Earth's surface and design. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "4th grade science tutor online for US kids: energy, waves, Earth's surface and design. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-5": {
       title: "5th Grade Tutor Online | Math, Reading and Science",
-      description: "5th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or groups of 3 from $84/month. Free trial.",
+      description: "5th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or up to 4 students from $84/month. Free trial.",
     },
     "/subjects/grade-5/english": {
       title: "5th Grade Reading Tutor Online | ELA Help, Free Trial",
-      description: "5th grade reading and ELA tutor online: reading, writing and grammar. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "5th grade reading and ELA tutor online: reading, writing and grammar. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-5/math": {
       title: "5th Grade Math Tutor Online | Common Core, Free Trial",
-      description: "5th grade math tutor online for US kids: decimals, fractions and volume. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "5th grade math tutor online for US kids: decimals, fractions and volume. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-5/science": {
       title: "5th Grade Science Tutor Online | NGSS, Free Trial",
-      description: "5th grade science tutor online for US kids: matter, ecosystems, Earth and space. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "5th grade science tutor online for US kids: matter, ecosystems, Earth and space. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-6": {
       title: "6th Grade Tutor Online | Math, Reading and Science",
-      description: "6th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or groups of 3 from $84/month. Free trial.",
+      description: "6th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or up to 4 students from $84/month. Free trial.",
     },
     "/subjects/grade-6/english": {
       title: "6th Grade English Tutor Online | ELA, Free Trial",
-      description: "6th grade English and ELA tutor online: reading, argument writing and grammar. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "6th grade English and ELA tutor online: reading, argument writing and grammar. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-6/math": {
       title: "6th Grade Math Tutor Online | Common Core, Free Trial",
-      description: "6th grade math tutor online for US kids: ratios, integers, algebra and statistics. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "6th grade math tutor online for US kids: ratios, integers, algebra and statistics. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-6/science": {
       title: "6th Grade Science Tutor Online | NGSS, Free Trial",
-      description: "6th grade science tutor online for US kids: ecosystems, space, matter and energy. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "6th grade science tutor online for US kids: ecosystems, space, matter and energy. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-7": {
       title: "7th Grade Tutor Online | Math, Reading and Science",
-      description: "7th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or groups of 3 from $84/month. Free trial.",
+      description: "7th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or up to 4 students from $84/month. Free trial.",
     },
     "/subjects/grade-7/english": {
       title: "7th Grade English Tutor Online | ELA, Free Trial",
-      description: "7th grade English and ELA tutor online: analysis, argument writing and grammar. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "7th grade English and ELA tutor online: analysis, argument writing and grammar. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-7/math": {
       title: "7th Grade Math Tutor Online | Common Core, Free Trial",
-      description: "7th grade math tutor online for US kids: proportions, rational numbers and equations. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "7th grade math tutor online for US kids: proportions, rational numbers and equations. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-7/science": {
       title: "7th Grade Science Tutor Online | NGSS, Free Trial",
-      description: "7th grade science tutor online for US kids: cells, body systems, genetics and evolution. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "7th grade science tutor online for US kids: cells, body systems, genetics and evolution. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-8": {
       title: "8th Grade Tutor Online | Math, Reading and Science",
-      description: "8th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or groups of 3 from $84/month. Free trial.",
+      description: "8th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or up to 4 students from $84/month. Free trial.",
     },
     "/subjects/grade-8/english": {
       title: "8th Grade English Tutor Online | ELA, Free Trial",
-      description: "8th grade English and ELA tutor online: analysis, argument writing and grammar. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "8th grade English and ELA tutor online: analysis, argument writing and grammar. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-8/math": {
       title: "8th Grade Math Tutor Online | Common Core, Free Trial",
-      description: "8th grade math tutor online for US kids: linear equations, functions and geometry. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "8th grade math tutor online for US kids: linear equations, functions and geometry. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-8/science": {
       title: "8th Grade Science Tutor Online | NGSS, Free Trial",
-      description: "8th grade science tutor online for US kids: matter, forces, energy, waves and Earth science. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "8th grade science tutor online for US kids: matter, forces, energy, waves and Earth science. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-9": {
       title: "9th Grade Tutor Online | Math, Reading and Science",
-      description: "9th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or groups of 3 from $84/month. Free trial.",
+      description: "9th grade tutoring online in math, reading and science, aligned to Common Core and state tests. Live 1-on-1 or up to 4 students from $84/month. Free trial.",
     },
     "/subjects/grade-9/english": {
       title: "9th Grade English Tutor Online | ELA, Free Trial",
-      description: "9th grade English and ELA tutor online: analysis, argument and writing. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "9th grade English and ELA tutor online: analysis, argument and writing. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-9/math": {
       title: "Algebra 1 Tutor Online for 9th Grade | Free Trial",
-      description: "Algebra 1 tutor online for 9th graders: quadratics, systems and modeling. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "Algebra 1 tutor online for 9th graders: quadratics, systems and modeling. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subjects/grade-9/science": {
       title: "9th Grade Science Tutor Online | NGSS, Free Trial",
-      description: "9th grade science tutor online for US kids: cells, genetics and evolution. Live 1-on-1 or groups of 3 from $84/month. Book a free trial.",
+      description: "9th grade science tutor online for US kids: cells, genetics and evolution. Live 1-on-1 or up to 4 students from $84/month. Book a free trial.",
     },
     "/subscription": {
       title: "Math and Reading Worksheets and eBooks, Grades 2 to 10",
@@ -617,7 +617,7 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/online-tutoring/calgary": {
       title: "Tutoring Calgary: Online Math & English Tutor, Free Trial",
-      description: "Online tutoring for Calgary students in Grades 2 to 10: Alberta curriculum math, English and science plus PAT prep. From C$92/month, 1-on-1 or groups of 3.",
+      description: "Online tutoring for Calgary students in Grades 2 to 10: Alberta curriculum math, English and science plus PAT prep. From C$92/month, 1-on-1 or up to 4 students.",
     },
     "/online-tutoring/edmonton": {
       title: "Online Tutoring in Edmonton | Math, English & Science",
@@ -637,11 +637,11 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/online-tutoring/vancouver": {
       title: "Tutoring Vancouver: Online Math & English Tutor, Free Trial",
-      description: "Online tutoring for Vancouver students in Grades 2 to 10: BC curriculum math, English and science plus FSA prep. From C$92/month, 1-on-1 or groups of 3.",
+      description: "Online tutoring for Vancouver students in Grades 2 to 10: BC curriculum math, English and science plus FSA prep. From C$92/month, 1-on-1 or up to 4 students.",
     },
     "/pricing": {
       title: "Tutoring Prices Canada: About C$23 per Hour, No Lock-In",
-      description: "Tutoring prices per hour from about C$23: C$92 a month per subject for 4 live 1-hour lessons, 1-on-1 or groups of 3. No lock-in. Book a free trial.",
+      description: "Tutoring prices per hour from about C$23: C$92 a month per subject for 4 live 1-hour lessons, 1-on-1 or up to 4 students. No lock-in. Book a free trial.",
     },
     "/research": {
       title: "Canadian Tutoring Research and Reports | Learning Trends",
@@ -657,7 +657,7 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/grade-10": {
       title: "Grade 10 Tutor Online Canada | Math, English, Science",
-      description: "Grade 10 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or groups of 3 from C$92/month. Free trial.",
+      description: "Grade 10 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or up to 4 students from C$92/month. Free trial.",
     },
     "/subjects/grade-10/english": {
       title: "Grade 10 English Tutor Online | OSSLT Prep, Free Trial",
@@ -665,7 +665,7 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/grade-10/math": {
       title: "Grade 10 Math Tutor Online Canada | Free Trial",
-      description: "Grade 10 math tutor online, matched to your province's curriculum: quadratics, trigonometry and geometry. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 10 math tutor online, matched to your province's curriculum: quadratics, trigonometry and geometry. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-10/science": {
       title: "Grade 10 Science Tutor Online Canada | Free Trial",
@@ -673,39 +673,39 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/grade-2": {
       title: "Grade 2 Tutor Online Canada | Math, English, Science",
-      description: "Grade 2 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or groups of 3 from C$92/month. Book a free trial.",
+      description: "Grade 2 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or up to 4 students from C$92/month. Book a free trial.",
     },
     "/subjects/grade-2/english": {
       title: "Grade 2 English Tutor Online Canada | Free Trial",
-      description: "Grade 2 English tutor online, matched to your province's curriculum: phonics, reading, writing and spelling. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 2 English tutor online, matched to your province's curriculum: phonics, reading, writing and spelling. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-2/math": {
       title: "Grade 2 Math Tutor Online Canada | Free Trial",
-      description: "Grade 2 math tutor online, matched to your province's curriculum: number sense, algebra, geometry and data. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 2 math tutor online, matched to your province's curriculum: number sense, algebra, geometry and data. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-2/science": {
       title: "Grade 2 Science Tutor Online Canada | Free Trial",
-      description: "Grade 2 science tutor online, matched to your province's curriculum: animals, materials, water and machines. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 2 science tutor online, matched to your province's curriculum: animals, materials, water and machines. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-3": {
       title: "Grade 3 Tutor Online Canada | Math, English, Science",
-      description: "Grade 3 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or groups of 3 from C$92/month. Book a free trial.",
+      description: "Grade 3 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or up to 4 students from C$92/month. Book a free trial.",
     },
     "/subjects/grade-3/english": {
       title: "Grade 3 English Tutor Online Canada | EQAO Prep, Free Trial",
-      description: "Grade 3 English tutor online, matched to your province's curriculum: reading, writing, grammar and spelling. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 3 English tutor online, matched to your province's curriculum: reading, writing, grammar and spelling. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-3/math": {
       title: "Grade 3 Math Tutor Online Canada | EQAO Prep, Free Trial",
-      description: "Grade 3 math tutor online, matched to your province's curriculum: multiplication, fractions, money and time. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 3 math tutor online, matched to your province's curriculum: multiplication, fractions, money and time. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-3/science": {
       title: "Grade 3 Science Tutor Online Canada | Free Trial",
-      description: "Grade 3 science tutor online, matched to your province's curriculum: plants, structures, forces and soil. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 3 science tutor online, matched to your province's curriculum: plants, structures, forces and soil. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-4": {
       title: "Grade 4 Tutor Online Canada | Math, English, Science",
-      description: "Grade 4 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or groups of 3 from C$92/month. Book a free trial.",
+      description: "Grade 4 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or up to 4 students from C$92/month. Book a free trial.",
     },
     "/subjects/grade-4/english": {
       title: "Grade 4 English Tutor Online Canada | Free Trial",
@@ -721,15 +721,15 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/grade-5": {
       title: "Grade 5 Tutor Online Canada | Math, English, Science",
-      description: "Grade 5 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or groups of 3 from C$92/month. Book a free trial.",
+      description: "Grade 5 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or up to 4 students from C$92/month. Book a free trial.",
     },
     "/subjects/grade-5/english": {
       title: "Grade 5 English Tutor Online Canada | Free Trial",
-      description: "Grade 5 English tutor online, matched to your province's curriculum: reading, writing, grammar and spelling. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 5 English tutor online, matched to your province's curriculum: reading, writing, grammar and spelling. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-5/math": {
       title: "Grade 5 Math Tutor Online Canada | Free Trial",
-      description: "Grade 5 math tutor online, matched to your province's curriculum: decimals, fractions, percent and volume. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 5 math tutor online, matched to your province's curriculum: decimals, fractions, percent and volume. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-5/science": {
       title: "Grade 5 Science Tutor Online Canada | Free Trial",
@@ -737,15 +737,15 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/grade-6": {
       title: "Grade 6 Tutor Online Canada | Math, English, Science",
-      description: "Grade 6 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or groups of 3 from C$92/month. Book a free trial.",
+      description: "Grade 6 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or up to 4 students from C$92/month. Book a free trial.",
     },
     "/subjects/grade-6/english": {
       title: "Grade 6 English Tutor Online Canada | EQAO Prep, Free Trial",
-      description: "Grade 6 English tutor online, matched to your province's curriculum: reading, essays, grammar and spelling. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 6 English tutor online, matched to your province's curriculum: reading, essays, grammar and spelling. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-6/math": {
       title: "Grade 6 Math Tutor Online Canada | EQAO Prep, Free Trial",
-      description: "Grade 6 math tutor online, matched to your province's curriculum: fractions, percent, ratios and algebra. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 6 math tutor online, matched to your province's curriculum: fractions, percent, ratios and algebra. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-6/science": {
       title: "Grade 6 Science Tutor Online Canada | Free Trial",
@@ -753,15 +753,15 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/grade-7": {
       title: "Grade 7 Tutor Online Canada | Math, English, Science",
-      description: "Grade 7 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or groups of 3 from C$92/month. Book a free trial.",
+      description: "Grade 7 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or up to 4 students from C$92/month. Book a free trial.",
     },
     "/subjects/grade-7/english": {
       title: "Grade 7 English Tutor Online Canada | Free Trial",
-      description: "Grade 7 English tutor online, matched to your province's curriculum: analysis, essays, grammar and spelling. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 7 English tutor online, matched to your province's curriculum: analysis, essays, grammar and spelling. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-7/math": {
       title: "Grade 7 Math Tutor Online Canada | Free Trial",
-      description: "Grade 7 math tutor online, matched to your province's curriculum: integers, ratios, percent and algebra. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 7 math tutor online, matched to your province's curriculum: integers, ratios, percent and algebra. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-7/science": {
       title: "Grade 7 Science Tutor Online Canada | Free Trial",
@@ -769,7 +769,7 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/grade-8": {
       title: "Grade 8 Tutor Online Canada | Math, English, Science",
-      description: "Grade 8 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or groups of 3 from C$92/month. Book a free trial.",
+      description: "Grade 8 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or up to 4 students from C$92/month. Book a free trial.",
     },
     "/subjects/grade-8/english": {
       title: "Grade 8 English Tutor Online Canada | Free Trial",
@@ -785,15 +785,15 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects/grade-9": {
       title: "Grade 9 Tutor Online Canada | Math, English, Science",
-      description: "Grade 9 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or groups of 3 from C$92/month. Book a free trial.",
+      description: "Grade 9 tutoring online in math, English and science, matched to your province's curriculum. Live 1-on-1 or up to 4 students from C$92/month. Book a free trial.",
     },
     "/subjects/grade-9/english": {
       title: "Grade 9 English Tutor Online Canada | Free Trial",
-      description: "Grade 9 English tutor online, matched to your province's curriculum: analysis, argument and essay writing. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 9 English tutor online, matched to your province's curriculum: analysis, argument and essay writing. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-9/math": {
       title: "Grade 9 Math Tutor Online Canada | EQAO Prep, Free Trial",
-      description: "Grade 9 math tutor online, matched to your province's curriculum: quadratics, trigonometry and probability. Live 1-on-1 or groups of 3. Book a free trial.",
+      description: "Grade 9 math tutor online, matched to your province's curriculum: quadratics, trigonometry and probability. Live 1-on-1 or up to 4 students. Book a free trial.",
     },
     "/subjects/grade-9/science": {
       title: "Grade 9 Science Tutor Online Canada | Free Trial",
@@ -891,7 +891,7 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/pricing": {
       title: "Online Tutoring Prices NZ | NZ$100/Month, 4 Live Lessons",
-      description: "Tutoring prices in NZ from about NZ$25 an hour: NZ$100 a month per subject for 4 live 1-hour lessons, 1-on-1 or groups of 3. No lock-in. Free trial.",
+      description: "Tutoring prices in NZ from about NZ$25 an hour: NZ$100 a month per subject for 4 live 1-hour lessons, 1-on-1 or up to 4 students. No lock-in. Free trial.",
     },
     "/research": {
       title: "NZ Tutoring Research and Reports | Learning Trends",
@@ -903,151 +903,151 @@ export const SHEET_META: Record<string, Record<string, SheetMetaItem>> = {
     },
     "/subjects": {
       title: "Maths, English and Science Tutor Online NZ | Years 2-10",
-      description: "Online maths, English and science tutoring for Years 2 to 10, aligned to the NZ Curriculum. Small groups of 3 or 1-on-1 from NZ$100/month. Free trial.",
+      description: "Online maths, English and science tutoring for Years 2 to 10, aligned to the NZ Curriculum. 1-on-1 or up to 4 students from NZ$100/month. Free trial.",
     },
     "/subjects/year-10": {
       title: "Year 10 Tutor Online NZ | Maths, English and Science",
-      description: "Year 10 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial class.",
+      description: "Year 10 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial class.",
     },
     "/subjects/year-10/english": {
       title: "Year 10 English Tutor Online NZ | NCEA Ready, Free Trial",
-      description: "Year 10 English tutor online for Kiwi students: analysis, argument and writing. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 10 English tutor online for Kiwi students: analysis, argument and writing. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-10/maths": {
       title: "Year 10 Maths Tutor Online NZ | NCEA Ready, Free Trial",
-      description: "Year 10 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 10 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-10/science": {
       title: "Year 10 Science Tutor Online NZ | NCEA Ready, Free Trial",
-      description: "Year 10 science tutor online for Kiwi students: genetics, space, climate, forces and chemistry. Live 1-on-1 or groups of 3 from NZ$100/month. Free trial.",
+      description: "Year 10 science tutor online for Kiwi students: genetics, space, climate, forces and chemistry. Live 1-on-1 or up to 4 students from NZ$100/month. Free trial.",
     },
     "/subjects/year-2": {
       title: "Year 2 Tutor Online NZ | Maths, English and Science",
-      description: "Year 2 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial class.",
+      description: "Year 2 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial class.",
     },
     "/subjects/year-2/english": {
       title: "Year 2 English Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 2 English tutor online for Kiwi students: phonics, reading and writing. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 2 English tutor online for Kiwi students: phonics, reading and writing. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-2/maths": {
       title: "Year 2 Maths Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 2 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 2 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-2/science": {
       title: "Year 2 Science Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 2 science tutor online for Kiwi students: animals, materials, water and machines. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 2 science tutor online for Kiwi students: animals, materials, water and machines. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-3": {
       title: "Year 3 Tutor Online NZ | Maths, English and Science",
-      description: "Year 3 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial class.",
+      description: "Year 3 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial class.",
     },
     "/subjects/year-3/english": {
       title: "Year 3 English Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 3 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 3 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-3/maths": {
       title: "Year 3 Maths Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 3 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 3 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-3/science": {
       title: "Year 3 Science Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 3 science tutor online for Kiwi students: plants, structures, forces and soil. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 3 science tutor online for Kiwi students: plants, structures, forces and soil. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-4": {
       title: "Year 4 Tutor Online NZ | Maths, English and Science",
-      description: "Year 4 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial class.",
+      description: "Year 4 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial class.",
     },
     "/subjects/year-4/english": {
       title: "Year 4 English Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 4 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 4 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-4/maths": {
       title: "Year 4 Maths Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 4 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 4 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-4/science": {
       title: "Year 4 Science Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 4 science tutor online for Kiwi students: habitats, light, sound, gears and rocks. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 4 science tutor online for Kiwi students: habitats, light, sound, gears and rocks. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-5": {
       title: "Year 5 Tutor Online NZ | Maths, English and Science",
-      description: "Year 5 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial class.",
+      description: "Year 5 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial class.",
     },
     "/subjects/year-5/english": {
       title: "Year 5 English Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 5 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 5 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-5/maths": {
       title: "Year 5 Maths Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 5 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 5 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-5/science": {
       title: "Year 5 Science Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 5 science tutor online for Kiwi students: body systems, matter, forces and energy. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 5 science tutor online for Kiwi students: body systems, matter, forces and energy. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-6": {
       title: "Year 6 Tutor Online NZ | Maths, English and Science",
-      description: "Year 6 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial class.",
+      description: "Year 6 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial class.",
     },
     "/subjects/year-6/english": {
       title: "Year 6 English Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 6 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 6 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-6/maths": {
       title: "Year 6 Maths Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 6 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 6 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-6/science": {
       title: "Year 6 Science Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 6 science tutor online for Kiwi students: biodiversity, electricity, flight and space. Live 1-on-1 or groups of 3 from NZ$100/month. Free trial.",
+      description: "Year 6 science tutor online for Kiwi students: biodiversity, electricity, flight and space. Live 1-on-1 or up to 4 students from NZ$100/month. Free trial.",
     },
     "/subjects/year-7": {
       title: "Year 7 Tutor Online NZ | Maths, English and Science",
-      description: "Year 7 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial class.",
+      description: "Year 7 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial class.",
     },
     "/subjects/year-7/english": {
       title: "Year 7 English Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 7 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 7 English tutor online for Kiwi students: reading, writing and grammar. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-7/maths": {
       title: "Year 7 Maths Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 7 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 7 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-7/science": {
       title: "Year 7 Science Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 7 science tutor online for Kiwi students: ecosystems, mixtures, machines and Earth. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 7 science tutor online for Kiwi students: ecosystems, mixtures, machines and Earth. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-8": {
       title: "Year 8 Tutor Online NZ | Maths, English and Science",
-      description: "Year 8 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial class.",
+      description: "Year 8 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial class.",
     },
     "/subjects/year-8/english": {
       title: "Year 8 English Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 8 English tutor online for Kiwi students: analysis, argument and writing. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 8 English tutor online for Kiwi students: analysis, argument and writing. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-8/maths": {
       title: "Year 8 Maths Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 8 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 8 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-8/science": {
       title: "Year 8 Science Tutor Online NZ | NZ Curriculum, Free Trial",
-      description: "Year 8 science tutor online for Kiwi students: cells, Earth science, energy and matter. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 8 science tutor online for Kiwi students: cells, Earth science, energy and matter. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-9": {
       title: "Year 9 Tutor Online NZ | Maths, English and Science",
-      description: "Year 9 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial class.",
+      description: "Year 9 tutoring online in maths, English and science, aligned to the NZ Curriculum. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial class.",
     },
     "/subjects/year-9/english": {
       title: "Year 9 English Tutor Online NZ | NCEA Ready, Free Trial",
-      description: "Year 9 English tutor online for Kiwi students: analysis, argument and writing. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 9 English tutor online for Kiwi students: analysis, argument and writing. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-9/maths": {
       title: "Year 9 Maths Tutor Online NZ | NCEA Ready, Free Trial",
-      description: "Year 9 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or groups of 3 from NZ$100/month. Book a free trial.",
+      description: "Year 9 maths tutor online for Kiwi students: number, algebra, measurement and statistics. Live 1-on-1 or up to 4 students from NZ$100/month. Book a free trial.",
     },
     "/subjects/year-9/science": {
       title: "Year 9 Science Tutor Online NZ | NCEA Ready, Free Trial",
-      description: "Year 9 science tutor online for Kiwi students: body systems, carbon cycle, energy and atoms. Live 1-on-1 or groups of 3 from NZ$100/month. Free trial.",
+      description: "Year 9 science tutor online for Kiwi students: body systems, carbon cycle, energy and atoms. Live 1-on-1 or up to 4 students from NZ$100/month. Free trial.",
     },
     "/subscription": {
       title: "Maths and English Worksheets and eBooks NZ, Years 2 to 10",

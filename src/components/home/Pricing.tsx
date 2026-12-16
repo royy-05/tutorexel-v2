@@ -54,7 +54,7 @@ const pricingPlans: PricingPlan[] = [
       '1 hour personalized sessions',
       '4 sessions per month per subject',
       '1:1 personalised tutoring available',
-      'Group sessions available (max 3 students)',
+      'Group sessions available (up to 4 students)',
       'Weekly practice worksheets',
       'Free assessment & report',
       'Regular progress tests',
@@ -98,7 +98,7 @@ const pricingPlans: PricingPlan[] = [
       '12 live classes per month',
       '3 Subjects - Maths, English & Science',
       '1:1 personalised tutoring available',
-      'Group sessions available (max 3 students)',
+      'Group sessions available (up to 4 students)',
       'Recorded session access',
       'Weekly progress reports',
       'WhatsApp support',
@@ -512,7 +512,7 @@ export default function Pricing({ region = 'au' }: PricingProps = {}) {
             Save <strong>10%</strong> on Premium Plan!
           </div>
           <p className="section-header__subtitle">
-            No contracts. No hidden fees. Cancel anytime.
+            No contracts. No hidden fees. Cancel with 2 weeks&apos; notice.
           </p>
         </div>
 

@@ -48,7 +48,7 @@ const inAfterSubmitSteps = [
 ];
 
 const afterSubmitSteps = [
-  "We review your form and match your child with the right tutor (within 2 hours).",
+  "We review your form and match your child with the right tutor (within 24 hours).",
   "We schedule a free assessment to understand your child's current level.",
   "Your child attends their first free trial class.",
   "You receive a detailed assessment report and personalised learning plan.",
@@ -330,7 +330,7 @@ export default function ContactView({ region }: { region: RegionCode }) {
                         ? NZ_CONTACT_COPY.contactDetails.replyTime
                         : isIn
                         ? "Support available during IST hours"
-                        : "We typically respond within 2 hours"}
+                        : "We typically respond within 24 hours"}
                     </p>
                   </div>
                 </div>
@@ -361,7 +361,9 @@ export default function ContactView({ region }: { region: RegionCode }) {
                   </div>
                   <h2 className="contact-form-success__title">Thank You!</h2>
                   <p className="contact-form-success__message">
-                    Your inquiry has been submitted successfully. Our team will contact you within 2 hours during business hours.
+                    {isIn
+                      ? "Your inquiry has been submitted successfully. Our team will contact you within 2 hours during business hours."
+                      : "Your inquiry has been submitted successfully. Our team will contact you within 24 hours during business hours."}
                   </p>
                 </div>
               ) : (

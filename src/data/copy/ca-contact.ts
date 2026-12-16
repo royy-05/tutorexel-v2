@@ -69,7 +69,7 @@ export const CA_CONTACT_COPY: CaContactCopy = {
     },
     replyTime: {
       label: "Reply Time",
-      value: "We usually reply within 2 hours",
+      value: "We usually reply within 24 hours",
     },
   },
   form: {
@@ -117,12 +117,12 @@ export const CA_CONTACT_COPY: CaContactCopy = {
     termsConsentSuffix: ".",
     successTitle: "Thank You!",
     successMessage:
-      "Your inquiry has been submitted successfully. Our team will contact you within 2 hours during business hours.",
+      "Your inquiry has been submitted successfully. Our team will contact you within 24 hours during business hours.",
   },
   whatHappensNext: {
     title: "What Happens Next",
     steps: [
-      "We read your enquiry and match your child with a suitable tutor (within 2 hours).",
+      "We read your enquiry and match your child with a suitable tutor (within 24 hours).",
       "We book a free assessment to see where your child is up to.",
       "Your child joins a free trial class.",
       "You get a clear assessment report and a personalized learning plan.",

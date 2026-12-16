@@ -3,7 +3,7 @@
 /* --- Hero Banner (site-wide pattern) --- */
 .guitar-hero {
   position: relative;
-  padding: 160px 0 80px;
+  padding: 116px 0 76px;
   background-color: #FFF9F5;
   background-image: linear-gradient(180deg, #FFFAF7 0%, #FFF5EE 30%, #FFFFFF 100%);
   overflow: hidden;
@@ -60,7 +60,7 @@
   font-weight: 500;
   color: #232323;
   line-height: 1.15;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   letter-spacing: -2.72px;
 }
 
@@ -87,7 +87,7 @@
   color: #515151;
   line-height: 1.4;
   max-width: 896px;
-  margin: 0 auto 40px;
+  margin: 0 auto 28px;
 }
 
 .guitar-hero__actions {
@@ -547,7 +547,7 @@
 /* ===== Responsive ===== */
 @media (max-width: 991px) {
   .guitar-hero {
-    padding: 140px 0 60px;
+    padding: 108px 0 64px;
   }
 
   .guitar-hero__title {
@@ -598,7 +598,7 @@
 
 @media (max-width: 767px) {
   .guitar-hero {
-    padding: 120px 0 50px;
+    padding: 96px 0 64px;
   }
 
   .guitar-hero__title {

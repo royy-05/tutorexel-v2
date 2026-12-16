@@ -70,10 +70,19 @@ const testimonialsData = [
   },
 ];
 
+const testimonialsByRegion: Record<RegionCode, typeof testimonialsData> = {
+  au: testimonialsData,
+  us: [],
+  ca: [],
+  nz: [],
+  in: [],
+};
+
 export default function Testimonials({ region }: TestimonialsProps = {}) {
   const pathname = usePathname() || '';
   const currentRegion = region || getCurrentRegion(pathname);
   const config = REGIONS_CONFIG[currentRegion] || REGIONS_CONFIG.au;
+  const items = testimonialsByRegion[currentRegion] || [];
 
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
@@ -87,8 +96,12 @@ export default function Testimonials({ region }: TestimonialsProps = {}) {
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
+  if (!config.showTestimonials || items.length === 0) {
+    return null;
+  }
+
   const itemsPerSlide = isMobile ? 1 : 2;
-  const slidesCount = Math.ceil(testimonialsData.length / itemsPerSlide);
+  const slidesCount = Math.ceil(items.length / itemsPerSlide);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slidesCount);
@@ -102,19 +115,10 @@ export default function Testimonials({ region }: TestimonialsProps = {}) {
     setCurrentSlide(index);
   };
 
-  const visibleTestimonials = testimonialsData.slice(
+  const visibleTestimonials = items.slice(
     currentSlide * itemsPerSlide,
     currentSlide * itemsPerSlide + itemsPerSlide
   );
-
-  if (currentRegion === 'in') {
-    // needs verified India testimonials
-    return null;
-  }
-
-  if (!config.showTestimonials) {
-    return null;
-  }
 
   return (
     <section className="testimonials section">

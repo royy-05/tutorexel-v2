@@ -5,18 +5,18 @@ import { type RegionCode } from "@/data/regions";
 import "@/app/results/results.css";
 
 const stats = [
-  { value: "500+", label: "Students taught", variant: "orange" as const },
+  { value: "+9k", label: "Students taught", variant: "orange" as const },
   {
     value: "15+",
     label: "Years of teaching experience",
     variant: "dark" as const,
   },
   {
-    value: "92%",
+    value: "95%",
     label: "Students with improved grades",
     variant: "orange" as const,
   },
-  { value: "4.8/5", label: "Average parent rating", variant: "orange" as const },
+  { value: "4.9/5", label: "Average parent rating", variant: "orange" as const },
 ];
 
 export default function ResultsView({ region }: { region: RegionCode }) {

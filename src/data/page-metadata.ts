@@ -99,11 +99,11 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
   "/contact": {
     "au": {
       "title": "Contact TutorExel | Online Tutoring Australia | Free Trial",
-      "description": "Questions about online tutoring for your child in Years 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial class. We reply in 2 hours."
+      "description": "Questions about online tutoring for your child in Years 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial. We reply within 24 hours."
     },
     "us": {
       "title": "Contact TutorExel | Online Tutoring USA | Free Trial",
-      "description": "Questions about online tutoring for your child in Grades 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial class. We reply in 2 hours."
+      "description": "Questions about online tutoring for your child in Grades 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial. We reply within 24 hours."
     },
     "ca": {
       "title": "Contact TutorExel | Online Tutoring Canada | Free Trial",

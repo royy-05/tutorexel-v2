@@ -159,6 +159,7 @@ export default function Hero({ region = 'au' }: HeroProps = {}) {
                     </div>
                     <div className="hero__avatar hero__avatar--count"><span>+9k</span></div>
                   </div>
+                  <span className="hero__social-proof-label">Students Taught</span>
                 </div>
               </>
             ) : isNz ? (
@@ -197,6 +198,7 @@ export default function Hero({ region = 'au' }: HeroProps = {}) {
                     </div>
                     <div className="hero__avatar hero__avatar--count"><span>+9k</span></div>
                   </div>
+                  <span className="hero__social-proof-label">Students Taught</span>
                 </div>
               </>
             ) : isCa ? (
@@ -235,6 +237,7 @@ export default function Hero({ region = 'au' }: HeroProps = {}) {
                     </div>
                     <div className="hero__avatar hero__avatar--count"><span>+9k</span></div>
                   </div>
+                  <span className="hero__social-proof-label">Students Taught</span>
                 </div>
               </>
             ) : isAu ? (
@@ -273,6 +276,7 @@ export default function Hero({ region = 'au' }: HeroProps = {}) {
                     </div>
                     <div className="hero__avatar hero__avatar--count"><span>+9k</span></div>
                   </div>
+                  <span className="hero__social-proof-label">Students Taught</span>
                 </div>
               </>
             ) : (
@@ -296,6 +300,7 @@ export default function Hero({ region = 'au' }: HeroProps = {}) {
                     <div className="hero__avatar"><img src="/images/avatars/family-4.svg" alt="" aria-hidden="true" width={40} height={40} loading="lazy" /></div>
                     <div className="hero__avatar hero__avatar--count"><span>+9k</span></div>
                   </div>
+                  <span className="hero__social-proof-label">Students Taught</span>
                 </div>
               </>
             )}

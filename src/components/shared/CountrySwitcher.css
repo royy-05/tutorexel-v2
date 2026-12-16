@@ -1,8 +1,8 @@
 /* Floating Country Switcher - Bottom Left */
 .country-switcher {
   position: fixed;
-  bottom: 24px;
-  left: 24px;
+  bottom: 16px;
+  left: 16px;
   z-index: 990;
   font-family: var(--font-poppins, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
 }
@@ -11,17 +11,17 @@
 .country-switcher__pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid #E2E8F0;
-  padding: 8px 14px;
+  padding: 6px 12px;
   border-radius: 9999px;
   box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08), 0 1px 3px rgba(15, 23, 42, 0.05);
   cursor: pointer;
   color: #1A2E3B;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
   outline: none;
@@ -136,13 +136,14 @@
 /* Mobile Responsiveness */
 @media (max-width: 640px) {
   .country-switcher {
-    bottom: 16px;
-    left: 16px;
+    bottom: 12px;
+    left: 12px;
   }
 
   .country-switcher__pill {
-    padding: 7px 12px;
+    padding: 6px 10px;
     font-size: 12px;
+    gap: 5px;
   }
 
   .country-switcher__dropdown {

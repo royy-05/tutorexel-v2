@@ -11,7 +11,7 @@ export const US_CONTACT_COPY = {
     emailLabel: "Email Us",
     whatsappLabel: "Message Us on WhatsApp",
     replyTimeLabel: "Reply Time",
-    replyTimeText: "We usually reply within 2 hours",
+    replyTimeText: "We usually reply within 24 hours",
   },
   form: {
     title: "Got a Question?",
@@ -46,7 +46,7 @@ export const US_CONTACT_COPY = {
   whatHappensNext: {
     title: "What Happens Next",
     steps: [
-      "We read your inquiry and match your child with a suitable tutor (within 2 hours).",
+      "We read your inquiry and match your child with a suitable tutor (within 24 hours).",
       "We book a free assessment to see where your child is up to.",
       "Your child joins a free trial class.",
       "You get a clear assessment report and a personalized learning plan.",

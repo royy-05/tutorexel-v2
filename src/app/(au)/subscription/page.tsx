@@ -1,6 +1,6 @@
 import Image from "next/image";
+import Link from "next/link";
 import { buildMetadata } from "@/utils/seo";
-import CTA from "@/components/home/CTA";
 import "@/app/subscription/subscription.css";
 
 export const metadata = buildMetadata({
@@ -34,7 +34,7 @@ const resources = [
   {
     icon: "\uD83D\uDCCB",
     title: "Mock Tests",
-    description: "NAPLAN-style practice for Years 3, 5 and 7, plus term tests for every year level. Build test confidence and spot the topics that need more work.",
+    description: "NAPLAN-style practice for Years 3, 5, 7 and 9, plus term tests for every year level. Build test confidence and spot the topics that need more work.",
     features: [
       "NAPLAN-style online format",
       "Timed practice tests",
@@ -72,10 +72,6 @@ const benefits = [
   {
     title: "New Content Every Month",
     desc: "Fresh worksheets and mock tests arrive each month, so practice keeps pace with the school year.",
-  },
-  {
-    title: "Start Straight Away",
-    desc: "Download and begin at once. There is no waiting for a tutor or booking a time.",
   },
   {
     title: "Great Value",
@@ -136,17 +132,40 @@ export default function SubscriptionPage() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "8px",
+                gap: "12px",
                 marginTop: "20px",
-                background: "rgba(212,101,74,0.1)",
-                padding: "10px 24px",
-                borderRadius: "24px",
-                border: "1px solid rgba(212,101,74,0.2)",
+                flexWrap: "wrap",
+                justifyContent: "center",
               }}
             >
-              <span style={{ fontSize: "14px", color: "#d4654a", fontWeight: 600 }}>
+              <span
+                style={{
+                  fontSize: "14px",
+                  color: "#d4654a",
+                  fontWeight: 600,
+                  background: "rgba(212,101,74,0.1)",
+                  padding: "10px 24px",
+                  borderRadius: "24px",
+                  border: "1px solid rgba(212,101,74,0.2)",
+                }}
+              >
                 Coming Soon
               </span>
+              <Link
+                href="/contact"
+                style={{
+                  fontSize: "14px",
+                  color: "#1a2e3b",
+                  fontWeight: 600,
+                  padding: "10px 22px",
+                  borderRadius: "24px",
+                  border: "1px solid #d7d2c8",
+                  background: "#ffffff",
+                  textDecoration: "none",
+                }}
+              >
+                Contact Us
+              </Link>
             </div>
           </div>
         </div>
@@ -300,7 +319,7 @@ export default function SubscriptionPage() {
       </section>
 
       {/* Why Self Learning */}
-      <section style={{ padding: "48px 0" }}>
+      <section style={{ padding: "48px 0 80px" }}>
         <div className="container">
           <div style={{ textAlign: "center", marginBottom: "32px" }}>
             <p
@@ -363,120 +382,6 @@ export default function SubscriptionPage() {
           </div>
         </div>
       </section>
-
-      {/* How It Works */}
-      <section style={{ padding: "48px 0", background: "#f7f5f0", color: "#1a2e3b" }}>
-        <div className="container">
-          <div style={{ textAlign: "center", marginBottom: "32px" }}>
-            <h2
-              style={{
-                fontFamily: "var(--font-poppins)",
-                fontSize: "28px",
-                fontWeight: 700,
-                marginBottom: "8px",
-              }}
-            >
-              How It Works
-            </h2>
-            <p style={{ fontSize: "14px", color: "#5a6b78" }}>
-              Three simple steps to get started
-            </p>
-          </div>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))",
-              gap: "20px",
-              maxWidth: "750px",
-              margin: "0 auto",
-            }}
-          >
-            <div style={{ textAlign: "center" }}>
-              <div
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "50%",
-                  background: "#d4654a",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  margin: "0 auto 12px",
-                  fontSize: "20px",
-                  fontWeight: 700,
-                  color: "#fff",
-                }}
-              >
-                1
-              </div>
-              <h3 style={{ fontSize: "16px", fontWeight: 700, marginBottom: "4px" }}>
-                Subscribe
-              </h3>
-              <p style={{ fontSize: "13px", color: "#5a6b78" }}>
-                Choose a plan and unlock the whole resource library straight away.
-              </p>
-            </div>
-            <div style={{ textAlign: "center" }}>
-              <div
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "50%",
-                  background: "#3d8b7a",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  margin: "0 auto 12px",
-                  fontSize: "20px",
-                  fontWeight: 700,
-                  color: "#fff",
-                }}
-              >
-                2
-              </div>
-              <h3 style={{ fontSize: "16px", fontWeight: 700, marginBottom: "4px" }}>
-                Download
-              </h3>
-              <p style={{ fontSize: "13px", color: "#5a6b78" }}>
-                Pick your child&apos;s year level and subject, then download the eBooks, worksheets and tests.
-              </p>
-            </div>
-            <div style={{ textAlign: "center" }}>
-              <div
-                style={{
-                  width: "48px",
-                  height: "48px",
-                  borderRadius: "50%",
-                  background: "#c4963a",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  margin: "0 auto 12px",
-                  fontSize: "20px",
-                  fontWeight: 700,
-                  color: "#fff",
-                }}
-              >
-                3
-              </div>
-              <h3 style={{ fontSize: "16px", fontWeight: 700, marginBottom: "4px" }}>
-                Study and Practise
-              </h3>
-              <p style={{ fontSize: "13px", color: "#5a6b78" }}>
-                Work through the materials at your own pace and use the mock tests to see how your child is going.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <CTA
-        region="au"
-        title="Ready to See Your Child Excel?"
-        description="Join the Australian families who trust TutorExel with their child's learning. Book your free trial lesson today, no credit card required."
-        buttonText="Book a Free Lesson"
-      />
     </>
   );
 }

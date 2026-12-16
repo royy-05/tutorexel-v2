@@ -190,6 +190,13 @@ span.about-hero__title-star img {
   color: var(--color-white);
 }
 
+.about-hero__avatars-label {
+  margin-left: 10px;
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-subheading);
+}
+
 /* ===== Our Story Section ===== */
 .about-story {
   background: var(--color-white);

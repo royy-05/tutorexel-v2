@@ -156,7 +156,7 @@
   background-color: #232323;
   width: 100%;
   max-width: 100%;
-  padding: var(--spacing-6) 0;
+  padding: var(--spacing-6) 0 112px;
 }
 
 .footer__address {
@@ -222,7 +222,7 @@
   }
 
   .footer__bottom {
-    padding: var(--spacing-6) 0 96px;
+    padding: var(--spacing-6) 0 120px;
   }
 }
 
@@ -307,7 +307,7 @@
   }
 
   .footer__bottom {
-    padding: var(--spacing-5) 0 120px;
+    padding: var(--spacing-5) 0 136px;
   }
 
   .footer__address {
@@ -347,7 +347,7 @@
   }
 
   .footer__bottom {
-    padding: var(--spacing-4) 0 128px;
+    padding: var(--spacing-4) 0 140px;
   }
 
   .footer__address {

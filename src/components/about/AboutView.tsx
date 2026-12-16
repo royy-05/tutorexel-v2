@@ -246,6 +246,7 @@ export default function AboutView({ region }: { region: RegionCode }) {
                 <div className="about-hero__avatar about-hero__avatar--count">
                   <span>+9k</span>
                 </div>
+                <span className="about-hero__avatars-label">Students Taught</span>
               </div>
             )}
           </div>

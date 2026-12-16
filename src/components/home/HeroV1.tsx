@@ -76,7 +76,7 @@ export default function HeroV1() {
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-              <span>Cancel anytime</span>
+              <span>Cancel with 2 weeks&apos; notice</span>
             </li>
             <li>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
@@ -120,7 +120,7 @@ export default function HeroV1() {
               </span>
               <div className="hero-v1__trust-text">
                 <span className="hero-v1__trust-value">No Lock-in</span>
-                <span className="hero-v1__trust-label">Cancel Anytime</span>
+                <span className="hero-v1__trust-label">2 Weeks&apos; Notice</span>
               </div>
             </div>
           </div>

@@ -20,7 +20,7 @@ export const US_PRICING_COPY = {
           "Weekly 1-hour live lessons",
           "4 lessons a month, matched to your child's school curriculum",
           "One-on-one tutoring available",
-          "Small group option (max 3 students)",
+          "Small group option (up to 4 students)",
           "Weekly practice worksheets",
           "Free assessment and report",
           "Regular progress quizzes",
@@ -60,7 +60,7 @@ export const US_PRICING_COPY = {
           "12 live lessons a month",
           "3 subjects: Math, English and Science",
           "One-on-one tutoring available",
-          "Small group option (max 3 students)",
+          "Small group option (up to 4 students)",
           "Recorded lessons to rewatch",
           "Weekly progress reports",
           "WhatsApp support",
@@ -78,7 +78,7 @@ export const US_PRICING_COPY = {
       "Lessons matched to your child's school curriculum and state standards",
       "Regular progress updates and parent communication",
       "Make-up lessons if your child misses a class",
-      "Cancel anytime with 2 weeks' notice",
+      "Cancel with 2 weeks' notice",
     ],
   },
   faq: {
@@ -86,7 +86,7 @@ export const US_PRICING_COPY = {
     items: [
       {
         question: "Is there a minimum commitment?",
-        answer: "No lock-in contracts. You pay monthly in advance and can cancel anytime with 2 weeks' notice.",
+        answer: "No lock-in contracts. You pay monthly in advance and can cancel with 2 weeks' notice.",
       },
       {
         question: "What if my child misses a class?",

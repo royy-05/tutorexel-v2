@@ -14,7 +14,7 @@ export default function ContactLayout({
 }) {
   const contactPageSchema = createContactPageSchema(
     "https://www.tutorexel.com/nz/contact",
-    "Questions about online tutoring for your child in Years 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial class. We reply in 2 hours."
+    "Questions about online tutoring for your child in Years 2 to 10? Contact TutorExel by form, email or WhatsApp and book a free trial class. We reply within 24 hours."
   );
 
   const breadcrumbSchema = createBreadcrumbSchema([

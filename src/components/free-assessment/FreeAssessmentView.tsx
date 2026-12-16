@@ -406,7 +406,7 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
               <div className="assessment-report__header">
                 <h3 className="assessment-report__title">Mathematics Assessment</h3>
                 <p className="assessment-report__student">
-                  {isIndia ? "Sample Report (Class 5 · CBSE/ICSE)" : "Student: Aryan · September 16, 2025"}
+                  {isIndia ? "Sample Report (Class 5 · CBSE/ICSE)" : "Student: Aryan"}
                 </p>
               </div>
 
@@ -464,7 +464,7 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
               <div className="assessment-report__header">
                 <h3 className="assessment-report__title">English Assessment</h3>
                 <p className="assessment-report__student">
-                  {isIndia ? "Sample Report (Class 5 · CBSE/ICSE)" : "Student: Aryan · September 24, 2025"}
+                  {isIndia ? "Sample Report (Class 5 · CBSE/ICSE)" : "Student: Aryan"}
                 </p>
               </div>
 
@@ -514,7 +514,11 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
 
               <div className="assessment-report__rec-box">
                 <div className="assessment-report__rec-title">Recommendation</div>
-                <div className="assessment-report__rec-text">{activeEnglishInsights.recommendation}</div>
+                <div className="assessment-report__rec-text">
+                  {isIndia
+                    ? activeEnglishInsights.recommendation
+                    : activeEnglishInsights.recommendation.replace(/Year 4/g, `${regConfig.yearLabel} 4`)}
+                </div>
               </div>
             </div>
           </div>

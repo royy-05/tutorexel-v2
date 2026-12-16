@@ -32,12 +32,12 @@ const defaultFaqData = [
   {
     question: 'How many students per class?',
     answer:
-      'Our group sessions have a maximum of 3-4 students to ensure personalised attention. We also offer one-on-one sessions for a fully individualised experience.',
+      'Our group sessions have up to 4 students to ensure personalised attention. We also offer one-on-one sessions for a fully individualised experience.',
   },
   {
     question: 'Can I cancel anytime?',
     answer:
-      'Yes, you can cancel anytime with 2 weeks notice. There are no long-term contracts or cancellation fees.',
+      'Yes, you can cancel with 2 weeks\' notice. There are no long-term contracts or cancellation fees.',
   },
   {
     question: 'When are classes scheduled?',
