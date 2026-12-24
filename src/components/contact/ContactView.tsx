@@ -8,6 +8,8 @@ import { pushUTMToGHL } from "@/utils/utm";
 import { trackContactSubmit } from "@/utils/analytics";
 import { getRegionConfig, COMPANY_ADDRESS, type RegionCode } from "@/data/regions";
 import { isValidIndianMobile } from "@/lib/form-validation";
+import { getAttributionForSubmit } from "@/lib/attribution";
+import LeadForm from "@/components/forms/LeadForm";
 import { AU_CONTACT_COPY } from "@/data/copy/au-contact";
 import { US_CONTACT_COPY } from "@/data/copy/us-contact";
 import { CA_CONTACT_COPY } from "@/data/copy/ca-contact";
@@ -141,10 +143,11 @@ export default function ContactView({ region }: { region: RegionCode }) {
 
     setSubmitting(true);
     try {
+      const attribution = getAttributionForSubmit(region);
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, region }),
+        body: JSON.stringify({ ...attribution, ...formData, region }),
       });
 
       if (res.ok) {
@@ -199,20 +202,44 @@ export default function ContactView({ region }: { region: RegionCode }) {
             <h1 className="contact-banner__title">
               {isAu ? (
                 <>
-                  Get in Touch with our{" "}
+                  Contact Us:{" "}
                   <span className="contact-banner__title-highlight">
-                    Friendly Team
+                    Book a Free Online Tutoring Trial
                   </span>
+                  , Australia
                   <span className="contact-banner__title-star">
                     <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
                   </span>
                 </>
-              ) : isUs || isCa || isNz ? (
+              ) : isUs ? (
                 <>
-                  Ready to Help Your{" "}
+                  Contact Us:{" "}
                   <span className="contact-banner__title-highlight">
-                    Child Get Ahead?
+                    Book a Free Online Tutoring Trial
                   </span>
+                  , USA
+                  <span className="contact-banner__title-star">
+                    <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
+                  </span>
+                </>
+              ) : isCa ? (
+                <>
+                  Contact Us:{" "}
+                  <span className="contact-banner__title-highlight">
+                    Book a Free Online Tutoring Trial
+                  </span>
+                  , Canada
+                  <span className="contact-banner__title-star">
+                    <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
+                  </span>
+                </>
+              ) : isNz ? (
+                <>
+                  Contact Us:{" "}
+                  <span className="contact-banner__title-highlight">
+                    Book a Free Online Tutoring Trial
+                  </span>
+                  , NZ
                   <span className="contact-banner__title-star">
                     <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
                   </span>
@@ -354,16 +381,78 @@ export default function ContactView({ region }: { region: RegionCode }) {
             </div>
 
             <div className="contact-form-card">
-              {submitted ? (
+              {!isIn ? (
+                <>
+                  <h2 className="contact-form-card__title">
+                    {isAu
+                      ? AU_CONTACT_COPY.form.h2
+                      : isUs
+                      ? US_CONTACT_COPY.form.title
+                      : isCa
+                      ? CA_CONTACT_COPY.form.title
+                      : isNz
+                      ? NZ_CONTACT_COPY.form.title
+                      : "Got a Question?"}
+                  </h2>
+                  <p className="contact-form-card__subtitle">
+                    {isAu
+                      ? AU_CONTACT_COPY.form.subtitle
+                      : isUs
+                      ? US_CONTACT_COPY.form.subtitle
+                      : isCa
+                      ? CA_CONTACT_COPY.form.subtitle
+                      : isNz
+                      ? NZ_CONTACT_COPY.form.subtitle
+                      : "Ask us anything about lessons, plans or the free trial. We will reply within 24 hours."}
+                  </p>
+                  <LeadForm
+                    submitType="contact"
+                    region={region}
+                    variant="contact"
+                    submitLabel={
+                      isAu
+                        ? AU_CONTACT_COPY.form.submitButton
+                        : isUs
+                        ? US_CONTACT_COPY.form.submitButtonText
+                        : isCa
+                        ? CA_CONTACT_COPY.form.submitButtonText
+                        : isNz
+                        ? NZ_CONTACT_COPY.form.submitButton
+                        : "Book Your Free Trial Class"
+                    }
+                    footerNote={
+                      <p className="contact-form__terms">
+                        {isCa ? (
+                          <>
+                            {CA_CONTACT_COPY.form.termsConsentPrefix}
+                            <RegionLink href="/terms" region={region}>
+                              {CA_CONTACT_COPY.form.termsLinkText}
+                            </RegionLink>
+                            {CA_CONTACT_COPY.form.termsConsentMiddle}
+                            <RegionLink href="/privacy" region={region}>
+                              {CA_CONTACT_COPY.form.privacyLinkText}
+                            </RegionLink>
+                            {CA_CONTACT_COPY.form.termsConsentSuffix}
+                          </>
+                        ) : (
+                          <>
+                            By submitting this form, you agree to our{" "}
+                            <RegionLink href="/terms" region={region}>Terms &amp; Conditions</RegionLink> and{" "}
+                            <RegionLink href="/privacy" region={region}>Privacy Policy</RegionLink>.
+                          </>
+                        )}
+                      </p>
+                    }
+                  />
+                </>
+              ) : submitted ? (
                 <div className="contact-form-success">
                   <div className="contact-form-success__icon">
                     <CheckCircle size={48} />
                   </div>
                   <h2 className="contact-form-success__title">Thank You!</h2>
                   <p className="contact-form-success__message">
-                    {isIn
-                      ? "Your inquiry has been submitted successfully. Our team will contact you within 2 hours during business hours."
-                      : "Your inquiry has been submitted successfully. Our team will contact you within 24 hours during business hours."}
+                    Your inquiry has been submitted successfully. Our team will contact you within 2 hours during business hours.
                   </p>
                 </div>
               ) : (

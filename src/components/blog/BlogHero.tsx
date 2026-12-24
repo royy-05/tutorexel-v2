@@ -184,10 +184,42 @@ export default function BlogHero({
 
       <div className="wrap blog-banner__content">
         <h1 className="blog-banner__title">
-          {regionConfig.hero.title}{" "}
-          <span className="blog-banner__title-highlight">
-            {regionConfig.hero.titleHighlight}
-          </span>
+          {regionConfig.code === "au" ? (
+            <>
+              NAPLAN Tips,{" "}
+              <span className="blog-banner__title-highlight">
+                Study Guides and Parent Advice
+              </span>
+            </>
+          ) : regionConfig.code === "ca" ? (
+            <>
+              EQAO, OSSLT and PAT Study Guides:{" "}
+              <span className="blog-banner__title-highlight">
+                Canadian Parent Blog
+              </span>
+            </>
+          ) : regionConfig.code === "nz" ? (
+            <>
+              NZ Parent Guides:{" "}
+              <span className="blog-banner__title-highlight">
+                Maths, Tutoring and Study Tips
+              </span>
+            </>
+          ) : regionConfig.code === "us" ? (
+            <>
+              State Test Guides:{" "}
+              <span className="blog-banner__title-highlight">
+                STAAR, FAST, CAASPP Study Tips
+              </span>
+            </>
+          ) : (
+            <>
+              {regionConfig.hero.title}{" "}
+              <span className="blog-banner__title-highlight">
+                {regionConfig.hero.titleHighlight}
+              </span>
+            </>
+          )}
           <svg
             className="blog-banner__title-star"
             viewBox="0 0 24 24"

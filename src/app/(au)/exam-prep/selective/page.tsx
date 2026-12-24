@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./selective.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -548,20 +549,20 @@ export default function SelectivePreparationPage() {
               <p className="q-text">A rectangle is 12 cm long and 5 cm wide. What is its area?</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
-                  <span className="qk">A</span>17 cm²
+                  <span className="qk">A</span>17 cmÂ²
                 </button>
                 <button className="qopt" data-ok="0">
-                  <span className="qk">B</span>34 cm²
+                  <span className="qk">B</span>34 cmÂ²
                 </button>
                 <button className="qopt" data-ok="1">
-                  <span className="qk">C</span>60 cm²
+                  <span className="qk">C</span>60 cmÂ²
                 </button>
                 <button className="qopt" data-ok="0">
-                  <span className="qk">D</span>120 cm²
+                  <span className="qk">D</span>120 cmÂ²
                 </button>
               </div>
               <p className="q-why" hidden>
-                The correct answer is C (60 cm²).
+                The correct answer is C (60 cmÂ²).
               </p>
             </div>
           </div>
@@ -693,7 +694,7 @@ export default function SelectivePreparationPage() {
             </div>
             <div className="qcard">
               <span className="q-tag">Try a sample question</span>
-              <p className="q-text">Solve for x: 4x − 3 = 21</p>
+              <p className="q-text">Solve for x: 4x âˆ’ 3 = 21</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
                   <span className="qk">A</span>4
@@ -976,6 +977,7 @@ export default function SelectivePreparationPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="au" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

@@ -6,7 +6,7 @@ export const AU_CO_CURRICULAR_COPY: MusicHubCopy = {
     description: "Live one-on-one piano and guitar lessons for Aussie students, following the Trinity College London syllabus. Initial to Grade 8. Book a free trial lesson.",
   },
   hero: {
-    h1: "Learn Music from Home Across Australia",
+    h1: "Online Music Lessons Australia: Piano & Guitar",
     text: "Piano and guitar lessons that follow the Trinity College London syllabus. Live one-on-one online classes with qualified tutors, wherever you live in Australia.",
     primaryCta: {
       text: "Book a Free Trial Lesson",

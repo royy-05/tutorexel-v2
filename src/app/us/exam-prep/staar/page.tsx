@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./staar.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -420,7 +421,7 @@ export default function UsStaarPage() {
             </div>
             <div className="qcard">
               <span className="q-tag">Try a sample question</span>
-              <p className="q-text">What is 8 × 7?</p>
+              <p className="q-text">What is 8 Ã— 7?</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
                   <span className="qk">A</span>54
@@ -805,6 +806,7 @@ export default function UsStaarPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="us" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

@@ -98,7 +98,7 @@ export const US_GRADE_PAGES_DATA: Record<string, UsGradePageData> = {
       "canonical": "https://www.tutorexel.com/us/subjects/grade-2"
     },
     "hero": {
-      "h1": "Grade 2 Math, English and Science Tutoring in the USA",
+      "h1": "2nd Grade Tutor Online: Math, Reading and Science",
       "subheading": "Forty live online lessons per subject, aligned to US state standards for Grade 2. Taught 1-on-1 or in small groups by qualified tutors who personalize every lesson.",
       "primaryBtn": "Try a Free Grade 2 Lesson",
       "secondaryBtn": "Book Free Assessment"
@@ -900,7 +900,7 @@ export const US_GRADE_PAGES_DATA: Record<string, UsGradePageData> = {
       "canonical": "https://www.tutorexel.com/us/subjects/grade-3"
     },
     "hero": {
-      "h1": "Grade 3 Math, English and Science Tutoring in the USA",
+      "h1": "3rd Grade Tutor Online: Math, Reading and Science",
       "subheading": "Forty live online lessons per subject, aligned to US state standards and ready for Grade 3 state tests. Taught in personalized 1-on-1 or small group classes by qualified tutors.",
       "primaryBtn": "Try a Free Grade 3 Lesson",
       "secondaryBtn": "Book Free Assessment"
@@ -1702,7 +1702,7 @@ export const US_GRADE_PAGES_DATA: Record<string, UsGradePageData> = {
       "canonical": "https://www.tutorexel.com/us/subjects/grade-4"
     },
     "hero": {
-      "h1": "Grade 4 Math, English and Science Tutoring in the USA",
+      "h1": "4th Grade Tutor Online: Math, Reading and Science",
       "subheading": "Forty live online lessons per subject, aligned to US state standards. Taught in personalized 1-on-1 or small group classes by qualified tutors.",
       "primaryBtn": "Try a Free Grade 4 Lesson",
       "secondaryBtn": "Book Free Assessment"
@@ -2504,7 +2504,7 @@ export const US_GRADE_PAGES_DATA: Record<string, UsGradePageData> = {
       "canonical": "https://www.tutorexel.com/us/subjects/grade-5"
     },
     "hero": {
-      "h1": "Grade 5 Math, English and Science Tutoring in the USA",
+      "h1": "5th Grade Tutor Online: Math, Reading and Science",
       "subheading": "Forty live online lessons per subject, aligned to US state standards for Grade 5. Taught in personalized 1-on-1 or small group classes by qualified tutors.",
       "primaryBtn": "Try a Free Grade 5 Lesson",
       "secondaryBtn": "Book Free Assessment"
@@ -3306,7 +3306,7 @@ export const US_GRADE_PAGES_DATA: Record<string, UsGradePageData> = {
       "canonical": "https://www.tutorexel.com/us/subjects/grade-6"
     },
     "hero": {
-      "h1": "Grade 6 Math, English and Science Tutoring in the USA",
+      "h1": "6th Grade Tutor Online: Math, Reading and Science",
       "subheading": "Forty live online lessons per subject, aligned to US state standards. Taught in personalized 1-on-1 or small group classes by qualified tutors, from ratios to cells.",
       "primaryBtn": "Try a Free Grade 6 Lesson",
       "secondaryBtn": "Book Free Assessment"
@@ -4108,7 +4108,7 @@ export const US_GRADE_PAGES_DATA: Record<string, UsGradePageData> = {
       "canonical": "https://www.tutorexel.com/us/subjects/grade-7"
     },
     "hero": {
-      "h1": "Grade 7 Math, English and Science Tutoring in the USA",
+      "h1": "7th Grade Tutor Online: Math, Reading and Science",
       "subheading": "Forty live online lessons per subject, aligned to US state standards for Grade 7. Taught in personalized 1-on-1 or small group classes by qualified tutors.",
       "primaryBtn": "Try a Free Grade 7 Lesson",
       "secondaryBtn": "Book Free Assessment"
@@ -4910,7 +4910,7 @@ export const US_GRADE_PAGES_DATA: Record<string, UsGradePageData> = {
       "canonical": "https://www.tutorexel.com/us/subjects/grade-8"
     },
     "hero": {
-      "h1": "Grade 8 Math, English and Science Tutoring in the USA",
+      "h1": "8th Grade Tutor Online: Math, Reading and Science",
       "subheading": "Forty live online lessons per subject, aligned to US state standards. Pre-Algebra or Algebra I placement and PSAT 8/9 readiness, in 1-on-1 or small group classes with qualified tutors.",
       "primaryBtn": "Try a Free Grade 8 Lesson",
       "secondaryBtn": "Book Free Assessment"
@@ -5712,7 +5712,7 @@ export const US_GRADE_PAGES_DATA: Record<string, UsGradePageData> = {
       "canonical": "https://www.tutorexel.com/us/subjects/grade-9"
     },
     "hero": {
-      "h1": "Grade 9 Math, English and Science Tutoring in the USA",
+      "h1": "9th Grade Tutor Online: Math, Reading and Science",
       "subheading": "Forty live online lessons per subject, aligned to US state standards. Taught in personalized 1-on-1 or small group classes by qualified tutors for a strong start to high school.",
       "primaryBtn": "Try a Free Grade 9 Lesson",
       "secondaryBtn": "Book Free Assessment"
@@ -6514,7 +6514,7 @@ export const US_GRADE_PAGES_DATA: Record<string, UsGradePageData> = {
       "canonical": "https://www.tutorexel.com/us/subjects/grade-10"
     },
     "hero": {
-      "h1": "Grade 10 Math, English and Science Tutoring in the USA",
+      "h1": "10th Grade Tutor Online: Math, Reading and Science",
       "subheading": "Forty live online lessons per subject, aligned to US state standards. Geometry or Algebra II, Chemistry and PSAT 10, SAT and ACT readiness, in 1-on-1 or small group classes.",
       "primaryBtn": "Try a Free Grade 10 Lesson",
       "secondaryBtn": "Book Free Assessment"

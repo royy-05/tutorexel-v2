@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./pat.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -140,7 +141,7 @@ export default function CaAlbertaPatPage() {
               Grades 6 and 9
             </span>
             <h1 className="hub-title">
-              Online <span className="grad">Alberta PAT Prep</span> for Students
+              <span className="grad">Alberta PAT</span> Practice Test and Prep: Grades 6 and 9, 2027
             </h1>
             <p className="hub-sub">
               Live online prep for Alberta's Provincial Achievement Tests in Grades 6 and 9.
@@ -491,7 +492,7 @@ export default function CaAlbertaPatPage() {
             </div>
             <div className="qcard">
               <span className="q-tag">Try a sample question</span>
-              <p className="q-text">Solve for x: 4x − 5 = 19</p>
+              <p className="q-text">Solve for x: 4x âˆ’ 5 = 19</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
                   <span className="qk">A</span>4
@@ -757,6 +758,7 @@ export default function CaAlbertaPatPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="ca" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

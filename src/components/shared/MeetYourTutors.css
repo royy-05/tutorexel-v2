@@ -1,0 +1,71 @@
+.meet-tutors {
+  padding: 48px 0;
+  background: #ffffff;
+}
+
+.meet-tutors__header {
+  margin-bottom: 24px;
+}
+
+.meet-tutors__eyebrow {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #d9551f;
+}
+
+.meet-tutors__title {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 700;
+  color: #1f2937;
+  line-height: 1.2;
+}
+
+.meet-tutors__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.meet-tutors__card {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.meet-tutors__name {
+  margin: 0 0 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.meet-tutors__role {
+  margin: 0 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #d9551f;
+}
+
+.meet-tutors__subjects {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+.meet-tutors__bio {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #374151;
+}
+
+@media (max-width: 900px) {
+  .meet-tutors__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./fast.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -494,7 +495,7 @@ export default function UsFastPage() {
             </div>
             <div className="qcard">
               <span className="q-tag">Try a sample question</span>
-              <p className="q-text">Solve for x: 2x − 5 = 11</p>
+              <p className="q-text">Solve for x: 2x âˆ’ 5 = 11</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
                   <span className="qk">A</span>3
@@ -807,6 +808,7 @@ export default function UsFastPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="us" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

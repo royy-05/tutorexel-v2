@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./dunedin.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -947,7 +948,7 @@ export default function NzDunedinCityPage() {
                 <span className="cp-txt">
                   <b>Auckland</b>
                   <span>
-                    Auckland · <span data-tz="Pacific/Auckland">--:--</span>
+                    Auckland Â· <span data-tz="Pacific/Auckland">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -984,7 +985,7 @@ export default function NzDunedinCityPage() {
                 <span className="cp-txt">
                   <b>Wellington</b>
                   <span>
-                    Wellington · <span data-tz="Pacific/Auckland">--:--</span>
+                    Wellington Â· <span data-tz="Pacific/Auckland">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1021,7 +1022,7 @@ export default function NzDunedinCityPage() {
                 <span className="cp-txt">
                   <b>Christchurch</b>
                   <span>
-                    Canterbury · <span data-tz="Pacific/Auckland">--:--</span>
+                    Canterbury Â· <span data-tz="Pacific/Auckland">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1058,7 +1059,7 @@ export default function NzDunedinCityPage() {
                 <span className="cp-txt">
                   <b>Hamilton</b>
                   <span>
-                    Waikato · <span data-tz="Pacific/Auckland">--:--</span>
+                    Waikato Â· <span data-tz="Pacific/Auckland">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1095,7 +1096,7 @@ export default function NzDunedinCityPage() {
                 <span className="cp-txt">
                   <b>Tauranga</b>
                   <span>
-                    Bay of Plenty · <span data-tz="Pacific/Auckland">--:--</span>
+                    Bay of Plenty Â· <span data-tz="Pacific/Auckland">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1117,6 +1118,7 @@ export default function NzDunedinCityPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="nz" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

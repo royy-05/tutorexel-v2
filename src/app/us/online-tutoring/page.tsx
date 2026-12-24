@@ -140,7 +140,7 @@ export default function UsOnlineTutoringCitiesPage() {
             Live online lessons for families in every state
           </span>
           <h1 className="hub-title">
-            Online Tutoring for Families <span className="grad">Across the United States</span>
+            Virtual Tutoring Near You: <span className="grad">Online Tutors</span> in 8 US Cities
           </h1>
           <p className="hub-sub">
             Live math, English and science lessons for Grades 2 to 10, matched to your state

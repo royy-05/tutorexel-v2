@@ -11,6 +11,7 @@ import { usePathname } from "next/navigation";
 import Header from "./Header";
 import Footer from "./Footer";
 import FloatingCTA from "./FloatingCTA";
+import MobileBottomBar from "./MobileBottomBar";
 import UTMCapture from "./UTMCapture";
 import JsonLd from "@/components/seo/JsonLd";
 import { getOrganizationSchema } from "@/utils/schema";
@@ -29,6 +30,7 @@ export default function ConditionalChrome({
   const isNoHeader = NO_HEADER_PREFIXES.some((p) => pathname.startsWith(p));
   const currentRegion = getCurrentRegion(pathname);
   const organizationSchema = getOrganizationSchema(currentRegion);
+  const hasMobileBar = !isStandalone && currentRegion !== "in";
 
   if (isStandalone) {
     return <main>{children}</main>;
@@ -36,22 +38,24 @@ export default function ConditionalChrome({
 
   if (isNoHeader) {
     return (
-      <>
+      <div className={hasMobileBar ? "page-has-mobile-bar" : undefined}>
         <JsonLd data={organizationSchema} />
         <main>{children}</main>
         <Footer />
-      </>
+        {hasMobileBar && <MobileBottomBar />}
+      </div>
     );
   }
 
   return (
-    <>
+    <div className={hasMobileBar ? "page-has-mobile-bar" : undefined}>
       <JsonLd data={organizationSchema} />
       <Header />
       <main>{children}</main>
       <Footer />
       <UTMCapture />
       <FloatingCTA />
-    </>
+      {hasMobileBar && <MobileBottomBar />}
+    </div>
   );
 }

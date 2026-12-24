@@ -33,6 +33,33 @@ export function rewriteStagingOriginUrl(url: string): string {
   return url;
 }
 
+/**
+ * Rewrites WordPress staging image URLs to go through tutorexel.com's /api/og-image
+ * proxy so og:image and inline images remain accessible to search crawlers.
+ */
+export function proxyWpImageUrl(url: string, absolute: boolean = true): string {
+  if (!url) return url;
+  const trimmed = url.trim();
+  if (!trimmed.toLowerCase().includes(STAGING_HOST)) {
+    return trimmed;
+  }
+  if (trimmed.includes("/api/og-image?url=")) {
+    return trimmed;
+  }
+  let normalized = trimmed.startsWith("//") ? `https:${trimmed}` : trimmed;
+  normalized = normalized.replace(/^http:\/\//i, "https://");
+  try {
+    const u = new URL(normalized);
+    if (!u.pathname.startsWith("/wp-content/uploads/")) {
+      return trimmed;
+    }
+  } catch {
+    return trimmed;
+  }
+  const prefix = absolute ? CANONICAL_ORIGIN : "";
+  return `${prefix}/api/og-image?url=${encodeURIComponent(normalized)}`;
+}
+
 function rewriteSingleHref(href: string, region: string, slug?: string): string {
   if (!href) return href;
   const trimmed = href.trim();
@@ -130,11 +157,20 @@ export function rewriteBlogContentLinks(
   const region = options.region || "au";
   const slug = options.slug;
 
-  return html.replace(
+  const withRewrittenLinks = html.replace(
     /<a\b([^>]*?)href\s*=\s*(["'])([^"']*?)\2([^>]*)>/gi,
     (_match, pre: string, quote: string, href: string, post: string) => {
       const nextHref = rewriteSingleHref(href, region, slug);
       return `<a${pre}href=${quote}${nextHref}${quote}${post}>`;
+    }
+  );
+
+  // Proxy inline WP staging images through /api/og-image
+  return withRewrittenLinks.replace(
+    /(<(?:img|source)\b[^>]*?\s(?:src|data-src)\s*=\s*)(["'])([^"']*?)\2/gi,
+    (_match, prefix: string, quote: string, src: string) => {
+      const proxied = proxyWpImageUrl(src, false);
+      return `${prefix}${quote}${proxied}${quote}`;
     }
   );
 }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { RegionConfig } from "@/data/regions";
 import { getRegionalHref } from "@/utils/regionalLinks";
+import { trackLead } from "@/lib/track";
 
 interface BlogFinalCtaProps {
   regionConfig: RegionConfig;
@@ -67,6 +68,9 @@ export default function BlogFinalCta({ regionConfig }: BlogFinalCtaProps) {
                 href={finalCta.phoneHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  if (code !== "in") trackLead("whatsapp", { region: code });
+                }}
               >
                 <svg
                   width="18"

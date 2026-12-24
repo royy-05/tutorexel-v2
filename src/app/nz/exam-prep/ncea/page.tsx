@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./ncea.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -140,7 +141,7 @@ export default function NzNceaPage() {
               Years 9 and 10
             </span>
             <h1 className="hub-title">
-              Online <span className="grad">NCEA Readiness</span> for New Zealand Students
+              <span className="grad">NCEA Literacy and Numeracy</span> Prep Online: Years 9 and 10
             </h1>
             <p className="hub-sub">
               Get your child ready for NCEA literacy and numeracy. Live online lessons build the
@@ -731,6 +732,7 @@ export default function NzNceaPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="nz" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

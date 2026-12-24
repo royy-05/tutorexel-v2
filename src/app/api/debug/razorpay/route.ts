@@ -1,14 +1,15 @@
 /**
  * Razorpay diagnostic endpoint.
  * Tests payment link creation with current config.
- * Visit: /api/debug/razorpay?password=Admin@123
+ * Auth: GEO_ADMIN_PASSWORD env var via ?password=...
  */
 
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(request: NextRequest) {
   const pwd = request.nextUrl.searchParams.get("password") || "";
-  if (!pwd || pwd !== process.env.GEO_ADMIN_PASSWORD) {
+  const expected = process.env.GEO_ADMIN_PASSWORD;
+  if (!expected || !pwd || pwd !== expected) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

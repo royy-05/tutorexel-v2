@@ -139,7 +139,7 @@ export default function CaExamPrepHubPage() {
             Exam prep for Canadian students
           </span>
           <h1 className="hub-title">
-            EQAO, FSA, CEMC and Private School <span className="grad">Exam Prep</span>
+            EQAO, OSSLT, PAT and FSA <span className="grad">Test Prep</span> Online
           </h1>
           <p className="hub-sub">
             Get ready for provincial assessments with live online math and English lessons for

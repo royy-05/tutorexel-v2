@@ -7,6 +7,9 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { PAGE_AVAILABILITY, getNearestAvailablePath, type RegionCode } from "@/data/page-availability";
 import { resolveBlogLinkRedirect } from "@/data/redirects-blog-links";
+import { resolveSeoRedirect } from "@/data/redirects-seo";
+import { getCachedWpSlugRegionMap } from "@/lib/wordpress/edge-slug-cache";
+import { isRegionPublic } from "@/data/regions";
 
 // ─── Blog redirect map ───────────────────────────────────────────────────────
 const oldIdToSlug: Record<string, string> = {
@@ -37,7 +40,65 @@ const oldIdToSlug: Record<string, string> = {
 // ─── Middleware ──────────────────────────────────────────────────────────────
 const CANONICAL_HOST = "www.tutorexel.com";
 
-export function middleware(request: NextRequest) {
+// Real first-segment routes that must never be shadowed by bare slug blog lookup
+const REAL_ROUTE_SEGMENTS = new Set([
+  "about",
+  "pricing",
+  "contact",
+  "careers",
+  "enroll",
+  "free-assessment",
+  "free-trial",
+  "free-trial-booking",
+  "thank-you",
+  "login",
+  "links",
+  "privacy",
+  "terms",
+  "refund",
+  "cookies",
+  "results",
+  "subscription",
+  "blog",
+  "subjects",
+  "co-curricular",
+  "homeschooling",
+  "exam-prep",
+  "online-tutoring",
+  "mock-test",
+  "online-maths-tutor",
+  "online-english-tutor",
+  "online-math-tutor",
+  "online-reading-tutor",
+  "research",
+  "home-v1",
+  "blocked",
+  "admin",
+  "api",
+  "us",
+  "ca",
+  "nz",
+  "au",
+  "in",
+  "term-condition",
+  "prep-zone",
+]);
+
+function resolveFinalRedirectTarget(path: string): { to: string; status: 301 | 308 } | null {
+  const seo = resolveSeoRedirect(path);
+  if (seo) {
+    const link = resolveBlogLinkRedirect(seo.to);
+    return { to: link || seo.to, status: seo.status };
+  }
+  const link = resolveBlogLinkRedirect(path);
+  if (link) {
+    const chainedSeo = resolveSeoRedirect(link);
+    return { to: chainedSeo?.to || link, status: chainedSeo?.status || 308 };
+  }
+  return null;
+}
+
+export async function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
   // One canonical origin: send the bare tutorexel.com domain to https://www.tutorexel.com in a
@@ -148,7 +209,16 @@ export function middleware(request: NextRequest) {
     if (rest === "/subjects/science") {
       return NextResponse.redirect(new URL("/subjects" + search, request.url), 301);
     }
-    return NextResponse.redirect(new URL(rest + search, request.url), 301);
+    const chained = resolveFinalRedirectTarget(rest);
+    const finalDest = chained ? chained.to : rest;
+    return NextResponse.redirect(new URL(finalDest + search, request.url), 301);
+  }
+
+  // Item 25 & Item 27: Root 404 exam-prep/grade redirects & permanent blog merge 301s
+  const seoHit = resolveSeoRedirect(cleanPath);
+  if (seoHit) {
+    const chainedLink = resolveBlogLinkRedirect(seoHit.to);
+    return NextResponse.redirect(new URL((chainedLink || seoHit.to) + search, request.url), seoHit.status);
   }
 
   // Redirect /us/grade-N and /ca/grade-N to /subjects/grade-N, and /nz/year-N to /nz/subjects/year-N
@@ -168,7 +238,54 @@ export function middleware(request: NextRequest) {
   // Permanent (308) redirects for blog article link fixes (docs/redirect-map.csv + STAAR guide)
   const blogLinkTarget = resolveBlogLinkRedirect(cleanPath);
   if (blogLinkTarget) {
-    return NextResponse.redirect(new URL(blogLinkTarget + search, request.url), 308);
+    const chainedSeo = resolveSeoRedirect(blogLinkTarget);
+    return NextResponse.redirect(
+      new URL((chainedSeo?.to || blogLinkTarget) + search, request.url),
+      chainedSeo?.status || 308
+    );
+  }
+
+  // Item 23: Cross-region blog posts on wrong region prefix (/blog/:slug or /(us|ca|nz)/blog/:slug)
+  const blogPostMatch = cleanPath.match(/^\/(?:(us|ca|nz)\/)?blog\/([a-z0-9-]+)$/i);
+  if (blogPostMatch) {
+    const reqRegion = (blogPostMatch[1] || "au").toLowerCase();
+    const slug = blogPostMatch[2].toLowerCase();
+    const slugRegionMap = await getCachedWpSlugRegionMap();
+    const ownerRegion = slugRegionMap.get(slug);
+    if (ownerRegion && ownerRegion !== reqRegion && isRegionPublic(ownerRegion)) {
+      const targetBase = ownerRegion === "au" ? `/blog/${slug}` : `/${ownerRegion}/blog/${slug}`;
+      const finalTarget = resolveFinalRedirectTarget(targetBase);
+      return NextResponse.redirect(new URL((finalTarget?.to || targetBase) + search, request.url), 301);
+    }
+  }
+
+  // Item 22 & Item 25: Missing /blog/ prefix (/:slug, /us/:slug, /ca/:slug, /nz/:slug)
+  // Check real routes first so we never shadow an existing Next.js route.
+  const bareSlugMatch = cleanPath.match(/^\/(?:(us|ca|nz)\/)?([a-z0-9-]+)$/i);
+  if (bareSlugMatch && !/\.[a-z0-9]+$/i.test(cleanPath)) {
+    const reqRegion = (bareSlugMatch[1] || "au").toLowerCase();
+    const candidateSlug = bareSlugMatch[2].toLowerCase();
+    const isRealRoute =
+      REAL_ROUTE_SEGMENTS.has(candidateSlug) ||
+      PAGE_AVAILABILITY.some((p) => p.path === `/${candidateSlug}`);
+
+    if (!isRealRoute) {
+      const slugRegionMap = await getCachedWpSlugRegionMap();
+      if (slugRegionMap.has(candidateSlug)) {
+        const ownerRegion = slugRegionMap.get(candidateSlug);
+        const resolvedRegion =
+          ownerRegion && isRegionPublic(ownerRegion) ? ownerRegion : reqRegion;
+        const destBase =
+          resolvedRegion === "au"
+            ? `/blog/${candidateSlug}`
+            : `/${resolvedRegion}/blog/${candidateSlug}`;
+        const finalTarget = resolveFinalRedirectTarget(destBase);
+        return NextResponse.redirect(
+          new URL((finalTarget?.to || destBase) + search, request.url),
+          finalTarget?.status || 301
+        );
+      }
+    }
   }
 
   let response: NextResponse | null = null;
@@ -209,7 +326,7 @@ export function middleware(request: NextRequest) {
     response = NextResponse.next();
   }
 
-  if (isPreview) {
+  if (isPreview || cleanPath === "/admin" || cleanPath.startsWith("/admin/")) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import CTA from "@/components/home/CTA";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import BookTrialButton from "@/components/home/BookTrialButton";
 import JsonLd from "@/components/seo/JsonLd";
 import { createBreadcrumbSchema, createFaqSchema } from "@/utils/schema";
@@ -347,6 +348,9 @@ export default async function CityPage({
           </div>
         </div>
       </section>
+
+      {/* ===== Price Strip, Key Facts, Tutors & Testimonials ===== */}
+      <TemplateTrustBlocks region="au" includeTestimonials />
 
       {/* ===== CTA Section ===== */}
       <CTA />

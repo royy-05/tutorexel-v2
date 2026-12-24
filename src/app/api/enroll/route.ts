@@ -1,8 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { computePricing, type ClassType, type Offering } from "@/lib/pricing";
 import { findActiveByCode, incrementUsage } from "@/lib/coupons-store";
 import { applyCoupon } from "@/lib/coupons-apply";
-import { logSubmission } from "@/lib/submissions-store";
+import { logSubmission, sanitizeAttributionInput } from "@/lib/submissions-store";
 import { getRegionConfig, type RegionCode } from "@/data/regions";
 import {
   sendEnrollmentWelcomeEmail,
@@ -298,6 +298,7 @@ export async function POST(request: NextRequest) {
       : "au";
     const regConfig = getRegionConfig(region);
     const currency = regConfig.currency;
+    const attribution = sanitizeAttributionInput(body as Record<string, unknown>, region);
 
     if (region === "in") {
       if (!board || (board !== "CBSE" && board !== "ICSE")) {
@@ -470,59 +471,54 @@ export async function POST(request: NextRequest) {
       discountAmount,
     };
 
-    let teamEmailOk = false;
+    // 1. Save submission to store FIRST
     try {
-      teamEmailOk = await sendEnrollmentTeamNotification(emailParams);
-    } catch (err) {
-      console.error(`[enroll ${region.toUpperCase()}] Failed to send team lead email:`, err);
-      teamEmailOk = false;
-    }
-
-    try {
-      await sendEnrollmentWelcomeEmail(emailParams);
-    } catch (err) {
-      console.error(`[enroll ${region.toUpperCase()}] Failed to send customer welcome email:`, err);
-    }
-
-    // 2. Save submission to store in isolated try/catch
-    let storedOk = false;
-    try {
-      const storePayload = {
-        ...enrollData,
-        ...(!teamEmailOk && { emailFailed: true }),
-      };
-      await logSubmission("enroll", storePayload);
-      storedOk = true;
+      await logSubmission(region === "in" ? "enroll" : "enrol", enrollData, attribution);
     } catch (err) {
       console.error(`[enroll ${region.toUpperCase()}] Failed to save submission to store:`, err);
-      storedOk = false;
-    }
-
-    // 3. Call server-side webhook in isolated try/catch
-    try {
-      await sendEnrollmentWebhook(enrollData);
-    } catch (err) {
-      console.error(`[enroll ${region.toUpperCase()}] Failed to call webhook:`, err);
-    }
-
-    // 4. Trigger GHL automation
-    processEnrollment({
-      parentName: parentName.trim(),
-      email: cleanEmail,
-      offering: offering.trim(),
-      amount: String(chargeAmount || serverTotal || 0),
-      region,
-      board: board ? String(board).trim() : undefined,
-      whatsappOptIn: Boolean(whatsappOptIn),
-    }).catch((err) => console.error(`[enroll ${region.toUpperCase()}] Failed GHL automation:`, err));
-
-    // Return success only if stored OR team email sent
-    if (!storedOk && !teamEmailOk) {
       return NextResponse.json(
         { error: "Failed to process enrolment. Please try again later." },
         { status: 500 }
       );
     }
+
+    // 2. Dispatch notifications & GHL non-blocking via after()
+    after(async () => {
+      try {
+        const teamEmailOk = await sendEnrollmentTeamNotification(emailParams);
+        if (!teamEmailOk) {
+          console.error(`[enroll ${region.toUpperCase()}] Team lead email returned false`);
+        }
+      } catch (err) {
+        console.error(`[enroll ${region.toUpperCase()}] Failed to send team lead email:`, err);
+      }
+
+      try {
+        await sendEnrollmentWelcomeEmail(emailParams);
+      } catch (err) {
+        console.error(`[enroll ${region.toUpperCase()}] Failed to send customer welcome email:`, err);
+      }
+
+      try {
+        await sendEnrollmentWebhook(enrollData);
+      } catch (err) {
+        console.error(`[enroll ${region.toUpperCase()}] Failed to call webhook:`, err);
+      }
+
+      try {
+        await processEnrollment({
+          parentName: parentName.trim(),
+          email: cleanEmail,
+          offering: offering.trim(),
+          amount: String(chargeAmount || serverTotal || 0),
+          region,
+          board: board ? String(board).trim() : undefined,
+          whatsappOptIn: Boolean(whatsappOptIn),
+        });
+      } catch (err) {
+        console.error(`[enroll ${region.toUpperCase()}] Failed GHL automation:`, err);
+      }
+    });
 
     return NextResponse.json({
       success: true,

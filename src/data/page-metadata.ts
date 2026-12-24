@@ -1276,6 +1276,18 @@ export const PAGE_META_REGISTRY: Record<string, Partial<Record<RegionCode, PageM
       "description": "Online STAAR test prep for Texas students in Grades 3 to 8. TEKS-aligned math and reading lessons, practice tests and mock tests. Book a free assessment today."
     }
   },
+  "/mock-test/staar": {
+    "us": {
+      "title": "Free STAAR Mock Tests | Grades 3 to 8 Texas | TutorExel",
+      "description": "Practice free online STAAR mock tests for Texas students in Grades 3 to 8 across math and Reading Language Arts. Unlock full mock tests with a free account."
+    }
+  },
+  "/mock-test/eqao": {
+    "ca": {
+      "title": "Free EQAO Mock Tests | Grades 3, 6 & 9 Ontario | TutorExel",
+      "description": "Practise free online EQAO mock tests for Ontario students in Grades 3, 6 and 9 across reading, writing and math. Unlock online mock tests at no cost today."
+    }
+  },
   "/exam-prep/caaspp": {
     "us": {
       "title": "CAASPP Test Prep Online California | Grades 3 to 8",
@@ -1880,6 +1892,10 @@ export const AU_MARKET_UNIQUE_META: Record<string, PageMetaItem> = {
   "/exam-prep/naplan": {
     "title": "NAPLAN Preparation Online | TutorExel Australia",
     "description": "Targeted NAPLAN tutoring for Years 3, 5, and 7. Master numeracy, reading, writing, and language conventions with structured tests and expert feedback."
+  },
+  "/mock-test": {
+    "title": "Free Online Mock Tests | NAPLAN, STAAR, EQAO | TutorExel",
+    "description": "Explore free online mock tests for students across Australia, the USA and Canada, covering NAPLAN, STAAR and EQAO practice tests. Book a free assessment."
   },
   "/mock-test/naplan": {
     "title": "Free NAPLAN Mock Tests for Years 3, 5, 7 and 9 | TutorExel",

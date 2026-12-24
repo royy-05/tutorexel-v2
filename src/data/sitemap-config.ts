@@ -3,7 +3,7 @@ import { isRegionPublic } from "@/data/regions";
 import { REGION_LOCALE_MAP, type Region } from "@/utils/seo";
 import { getAllSlugsForSitemap } from "@/lib/blog-data";
 import { safeRedisGet } from "@/lib/admin-redis";
-import { rewriteStagingOriginUrl } from "@/lib/blog-links";
+import { rewriteStagingOriginUrl, proxyWpImageUrl } from "@/lib/blog-links";
 import { buildBlogLanguages } from "@/lib/blog-alternates";
 
 export const SITEMAP_BASE_URL = "https://www.tutorexel.com";
@@ -39,6 +39,11 @@ const EXCLUDED_PATHS = new Set([
   "/co-curricular/guitar/enquire",
   "/co-curricular/piano/enquire",
   "/free-trial-booking",
+  // Keep TODO tutor hubs out of sitemap until copy is supplied
+  "/online-maths-tutor",
+  "/online-english-tutor",
+  "/online-math-tutor",
+  "/online-reading-tutor",
 ]);
 
 const PAGE_IMAGES_MAP: Record<string, string[]> = {
@@ -61,8 +66,15 @@ const PAGE_IMAGES_MAP: Record<string, string[]> = {
   "/blog": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
   "/subjects": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
   "/exam-prep": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
+  "/mock-test": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
   "/mock-test/naplan": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
+  "/mock-test/staar": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
+  "/mock-test/eqao": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
   "/online-tutoring": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
+  "/online-maths-tutor": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
+  "/online-english-tutor": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
+  "/online-math-tutor": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
+  "/online-reading-tutor": [`${SITEMAP_BASE_URL}/images/og-hero.jpg`],
 };
 
 export interface SitemapUrlEntry {
@@ -202,7 +214,7 @@ export async function getRegionSitemapUrls(region: RegionCode): Promise<SitemapU
 
     const images: string[] = [];
     if (post.imageUrl) {
-      images.push(post.imageUrl);
+      images.push(proxyWpImageUrl(post.imageUrl, true));
     } else {
       images.push(`${SITEMAP_BASE_URL}/images/og-hero.jpg`);
     }

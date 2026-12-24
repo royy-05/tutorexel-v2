@@ -6,7 +6,7 @@ import { useParams, notFound } from "next/navigation";
 import RegionLink from "@/components/shared/RegionLink";
 import { useRegion } from "@/hooks/useRegion";
 import { useRegionalRouter } from "@/hooks/useRegionalRouter";
-import Testimonials from "@/components/home/Testimonials";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import CTA from "@/components/home/CTA";
 import BookTrialButton from "@/components/home/BookTrialButton";
 import { createCourseSchema, createBreadcrumbSchema } from "@/utils/schema";
@@ -726,8 +726,8 @@ export default function SubjectDetailView({ region, yearData, learningOutcomes: 
         </div>
       </section>
 
-      {/* ===== Testimonials ===== */}
-      {regConfig.showTestimonials && <Testimonials region={effectiveRegion} />}
+      {/* ===== Price Strip, Key Facts, Tutors & Testimonials ===== */}
+      <TemplateTrustBlocks region={effectiveRegion} includeTestimonials={regConfig.showTestimonials} />
 
       {/* ===== Explore More ===== */}
       <section className="detail-explore section">

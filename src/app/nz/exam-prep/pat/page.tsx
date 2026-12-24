@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./pat.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -140,7 +141,7 @@ export default function NzPatPage() {
               Years 3 to 10
             </span>
             <h1 className="hub-title">
-              Online <span className="grad">PAT Support</span> for New Zealand Students
+              PAT Test NZ: <span className="grad">Maths and Reading Practice</span>, Years 3 to 10
             </h1>
             <p className="hub-sub">
               Live online maths and reading tutoring that builds the skills the Progressive
@@ -419,7 +420,7 @@ export default function NzPatPage() {
             </div>
             <div className="qcard">
               <span className="q-tag">Try a sample question</span>
-              <p className="q-text">What is 8 × 6?</p>
+              <p className="q-text">What is 8 Ã— 6?</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
                   <span className="qk">A</span>42
@@ -738,6 +739,7 @@ export default function NzPatPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="nz" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

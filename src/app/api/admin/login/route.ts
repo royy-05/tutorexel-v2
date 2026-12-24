@@ -5,6 +5,7 @@ import {
   checkLoginRateLimit,
   createSessionToken,
   isStateChangeAllowed,
+  verifyAdminPassword,
 } from "@/lib/admin-auth";
 
 export const runtime = "nodejs";
@@ -18,10 +19,10 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Check rate limit per IP
+  // Check rate limit per IP (first value of x-forwarded-for, else x-real-ip)
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    request.headers.get("x-real-ip") ||
+    request.headers.get("x-real-ip")?.trim() ||
     "127.0.0.1";
 
   const rate = await checkLoginRateLimit(ip);
@@ -69,8 +70,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Compare passwords safely
-  if (password !== expectedPassword) {
+  // Constant-time hashed password comparison
+  if (!verifyAdminPassword(password)) {
     return NextResponse.json({ error: "Invalid admin password" }, { status: 401 });
   }
 

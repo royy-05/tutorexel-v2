@@ -11,7 +11,7 @@ import {
   SUB,
   type QuestionItem,
 } from "@/data/naplanMockTests";
-import { FREE_ASSESSMENT_URL, LOGIN_URL } from "@/utils/externalLinks";
+import LeadForm from "@/components/forms/LeadForm";
 
 const DOMAINS = ["Numeracy", "Reading", "Conventions", "Writing"] as const;
 type DomainType = (typeof DOMAINS)[number];
@@ -35,19 +35,7 @@ export default function NaplanMockTestView() {
   // Modal state
   const [modalOpen, setModalOpen] = useState(false);
   const [modalYear, setModalYear] = useState<string>("Year 3");
-  const [parentName, setParentName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [honeypot, setHoneypot] = useState("");
-  const [errors, setErrors] = useState<{
-    name?: string;
-    email?: string;
-    phone?: string;
-    year?: string;
-    form?: string;
-  }>({});
-  const [submitting, setSubmitting] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
+  const [modalKey, setModalKey] = useState(0);
 
   // Sync year tab to modal year default
   useEffect(() => {
@@ -74,8 +62,7 @@ export default function NaplanMockTestView() {
 
   const openModal = (targetYear?: string) => {
     setModalYear(targetYear || `Year ${yr}`);
-    setErrors({});
-    setSubmitted(false);
+    setModalKey((k) => k + 1);
     setModalOpen(true);
   };
 
@@ -89,63 +76,6 @@ export default function NaplanMockTestView() {
 
   const togglePassage = (n: number) => {
     setPassagesVisible((prev) => ({ ...prev, [n]: !prev[n] }));
-  };
-
-  const handleFormSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const newErrors: typeof errors = {};
-
-    if (!parentName.trim() || parentName.trim().length < 2) {
-      newErrors.name = "Please enter your name.";
-    }
-    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim())) {
-      newErrors.email = "Please enter a valid email.";
-    }
-    const cleanPhone = phone.replace(/\D/g, "");
-    if (!cleanPhone || cleanPhone.length < 8) {
-      newErrors.phone = "Please enter a valid phone number.";
-    }
-    if (!modalYear) {
-      newErrors.year = "Please choose a year level.";
-    }
-
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    setSubmitting(true);
-    setErrors({});
-
-    try {
-      const res = await fetch("/api/free-assessment", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          parentName: parentName.trim(),
-          studentName: parentName.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          yearLevel: modalYear,
-          subject: "NAPLAN Mock Test",
-          region: "au",
-          website: honeypot,
-          source: "NAPLAN Free Mock Test",
-        }),
-      });
-
-      if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
-        throw new Error(data.error || "Submission failed. Please try again.");
-      }
-
-      setSubmitted(true);
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Something went wrong. Please try again.";
-      setErrors({ form: msg });
-    } finally {
-      setSubmitting(false);
-    }
   };
 
   // Active question data
@@ -166,7 +96,7 @@ export default function NaplanMockTestView() {
               <nav className="mt-crumb" aria-label="Breadcrumb">
                 <Link href="/">Home</Link>
                 <span>/</span>
-                <Link href="/mock-test/naplan">Mock Test</Link>
+                <Link href="/mock-test">Mock Test</Link>
                 <span>/</span>
                 <b>NAPLAN Free Mock Tests</b>
               </nav>
@@ -177,7 +107,7 @@ export default function NaplanMockTestView() {
               </span>
 
               <h1>
-                Free <span className="mt-grad">NAPLAN Mock Tests</span> for Years 3, 5, 7 and 9
+                Free <span className="mt-grad">NAPLAN Practice Test</span> Online: Years 3, 5, 7 and 9
               </h1>
 
               <p className="mt-lead">
@@ -900,147 +830,31 @@ export default function NaplanMockTestView() {
               </svg>
             </button>
 
-            {!submitted ? (
-              <div>
-                <div className="mt-modal-icon">
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M9 4h6l1 2h3v14H5V6h3z" />
-                    <path d="M9 13l2 2 4-4" />
-                  </svg>
-                </div>
-                <h2 id="modal-title">Claim Your Free NAPLAN Mock Tests</h2>
-                <p className="mt-modal-sub">
-                  Tell us a little about your child and we will unlock all mock tests for Years 3, 5, 7 and 9.
-                </p>
-
-                <form className="mt-form" onSubmit={handleFormSubmit} noValidate>
-                  {/* Honeypot field for anti-bot protection */}
-                  <input
-                    type="text"
-                    name="website"
-                    value={honeypot}
-                    onChange={(e) => setHoneypot(e.target.value)}
-                    style={{ display: "none" }}
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
-
-                  <label htmlFor="f-name">
-                    Parent or student name
-                    <input
-                      id="f-name"
-                      name="name"
-                      type="text"
-                      autoComplete="name"
-                      placeholder="Your full name"
-                      value={parentName}
-                      onChange={(e) => setParentName(e.target.value)}
-                      aria-invalid={!!errors.name}
-                      required
-                    />
-                    {errors.name && <span className="mt-err">{errors.name}</span>}
-                  </label>
-
-                  <label htmlFor="f-email">
-                    Email address
-                    <input
-                      id="f-email"
-                      name="email"
-                      type="email"
-                      autoComplete="email"
-                      placeholder="you@example.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      aria-invalid={!!errors.email}
-                      required
-                    />
-                    {errors.email && <span className="mt-err">{errors.email}</span>}
-                  </label>
-
-                  <div className="mt-row2">
-                    <label htmlFor="f-phone">
-                      Mobile number
-                      <input
-                        id="f-phone"
-                        name="phone"
-                        type="tel"
-                        autoComplete="tel"
-                        placeholder="04xx xxx xxx"
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        aria-invalid={!!errors.phone}
-                        required
-                      />
-                      {errors.phone && <span className="mt-err">{errors.phone}</span>}
-                    </label>
-
-                    <label htmlFor="f-year">
-                      Year level
-                      <select
-                        id="f-year"
-                        name="year"
-                        value={modalYear}
-                        onChange={(e) => setModalYear(e.target.value)}
-                        aria-invalid={!!errors.year}
-                        required
-                      >
-                        <option value="">Select</option>
-                        <option value="Year 3">Year 3</option>
-                        <option value="Year 5">Year 5</option>
-                        <option value="Year 7">Year 7</option>
-                        <option value="Year 9">Year 9</option>
-                      </select>
-                      {errors.year && <span className="mt-err">{errors.year}</span>}
-                    </label>
-                  </div>
-
-                  {errors.form && <span className="mt-err">{errors.form}</span>}
-
-                  <button
-                    className="mt-btn mt-btn-primary"
-                    type="submit"
-                    disabled={submitting}
-                  >
-                    {submitting ? "Unlocking..." : "Unlock Free Mock Tests"}
-                  </button>
-
-                  <p className="mt-fine">
-                    Free. No credit card needed. We never share your details.
-                  </p>
-                </form>
+            <div>
+              <div className="mt-modal-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M9 4h6l1 2h3v14H5V6h3z" />
+                  <path d="M9 13l2 2 4-4" />
+                </svg>
               </div>
-            ) : (
-              <div className="mt-done">
-                <div className="mt-modal-icon mt-modal-icon-success">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12.5l4.5 4.5L19 7.5" />
-                  </svg>
-                </div>
-                <h2>You Are All Set!</h2>
-                <p>
-                  Next, create your free account and log in. Your NAPLAN mock tests will be waiting for you.
-                </p>
-                <a
-                  className="mt-btn mt-btn-primary"
-                  href={FREE_ASSESSMENT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ width: "100%", marginBottom: "14px" }}
-                >
-                  Go to Sign Up
-                </a>
-                <div>
-                  <a
-                    href={LOGIN_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    style={{ fontSize: "14px", color: "var(--primary)", textDecoration: "underline" }}
-                  >
-                    Already have an account? Log in
-                  </a>
-                </div>
-              </div>
-            )}
+              <h2 id="modal-title">Claim Your Free NAPLAN Mock Tests</h2>
+              <p className="mt-modal-sub">
+                Tell us a little about your child and we will unlock all mock tests for Years 3, 5, 7 and 9.
+              </p>
+
+              <LeadForm
+                key={modalKey}
+                submitType="mock_test"
+                region="au"
+                variant="modal"
+                yearOptions={["Year 3", "Year 5", "Year 7", "Year 9"]}
+                defaultYear={modalYear}
+                source="NAPLAN Free Mock Test"
+                thankYouTitle="You Are All Set!"
+                thankYouMessage="Next, open your free NAPLAN mock tests using the button below."
+                thankYouCtaLabel="Take your free mock test"
+              />
+            </div>
           </div>
         </div>
       )}

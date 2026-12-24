@@ -6,7 +6,7 @@ export const CA_CO_CURRICULAR_COPY: MusicHubCopy = {
     description: "Live one-on-one piano and guitar lessons for Canadian students, following the Trinity College London syllabus. Initial to Grade 8. Book a free trial lesson.",
   },
   hero: {
-    h1: "Learn Music from Home Across Canada",
+    h1: "Online Music Lessons Canada: Piano and Guitar",
     text: "Piano and guitar lessons that follow the Trinity College London syllabus. Live one-on-one online classes with qualified tutors, from coast to coast.",
     primaryCta: {
       text: "Book a Free Trial Lesson",

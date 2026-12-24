@@ -12,7 +12,8 @@ export async function GET(request: NextRequest) {
     request.headers.get("x-admin-password") ||
     request.nextUrl.searchParams.get("password") ||
     "";
-  if (!pwd || pwd !== process.env.GEO_ADMIN_PASSWORD) {
+  const expected = process.env.GEO_ADMIN_PASSWORD;
+  if (!expected || !pwd || pwd !== expected) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

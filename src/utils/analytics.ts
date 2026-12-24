@@ -31,13 +31,8 @@ export function trackEvent({ action, category, label, value }: GtagEvent) {
 
 // ─── Conversion Events ───
 
-/** Enrolment form submitted successfully */
+/** Enrolment form submitted successfully (purchase fires separately via PurchaseTracker only on confirmed payment) */
 export function trackEnrollment(offering: string, amount: number | null) {
-  gtag("event", "purchase", {
-    currency: "AUD",
-    value: amount ?? 0,
-    items: [{ item_name: offering }],
-  });
   trackEvent({
     action: "form_submit",
     category: "enrollment",

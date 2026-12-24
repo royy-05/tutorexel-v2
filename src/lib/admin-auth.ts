@@ -144,15 +144,42 @@ export function isStateChangeAllowed(request: NextRequest | Request): boolean {
   return true;
 }
 
+const LOGIN_RATE_LIMIT_MAX = 5;
+const LOGIN_RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000;
+const memoryLoginRateMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkMemoryLoginRateLimit(ip: string): { allowed: boolean; remaining: number } {
+  const now = Date.now();
+  if (memoryLoginRateMap.size > 500) {
+    for (const [k, entry] of memoryLoginRateMap) {
+      if (now >= entry.resetAt) {
+        memoryLoginRateMap.delete(k);
+      }
+    }
+  }
+
+  const existing = memoryLoginRateMap.get(ip);
+  if (!existing || now >= existing.resetAt) {
+    memoryLoginRateMap.set(ip, { count: 1, resetAt: now + LOGIN_RATE_LIMIT_WINDOW_MS });
+    return { allowed: true, remaining: LOGIN_RATE_LIMIT_MAX - 1 };
+  }
+
+  existing.count += 1;
+  return {
+    allowed: existing.count <= LOGIN_RATE_LIMIT_MAX,
+    remaining: Math.max(0, LOGIN_RATE_LIMIT_MAX - existing.count),
+  };
+}
+
 /**
- * Rate limits login attempts to 5 per 15 minutes per IP address using Redis.
+ * Rate limits login attempts to 5 per 15 minutes per IP address using Redis,
+ * falling back to an in-memory fixed-window limiter if Redis is unavailable.
  */
 export async function checkLoginRateLimit(
   ip: string
 ): Promise<{ allowed: boolean; remaining: number }> {
   if (!redis) {
-    // If Redis is not connected, allow with warning
-    return { allowed: true, remaining: 5 };
+    return checkMemoryLoginRateLimit(ip);
   }
 
   const key = `admin:rate:login:${ip}`;
@@ -161,20 +188,27 @@ export async function checkLoginRateLimit(
     if (attempts === 1) {
       await redis.expire(key, 15 * 60); // 15 minutes
     }
-    const remaining = Math.max(0, 5 - attempts);
+    const remaining = Math.max(0, LOGIN_RATE_LIMIT_MAX - attempts);
     return {
-      allowed: attempts <= 5,
+      allowed: attempts <= LOGIN_RATE_LIMIT_MAX,
       remaining,
     };
-  } catch {
-    // Fail safe if Redis throws
-    return { allowed: true, remaining: 5 };
+  } catch (err) {
+    console.warn("[admin-auth] Redis rate limit failed, falling back to in-memory limiter:", err);
+    return checkMemoryLoginRateLimit(ip);
   }
 }
 
+export function verifyAdminPassword(candidate: string): boolean {
+  const expected = process.env.ADMIN_PASSWORD;
+  if (!candidate || !expected || expected.trim().length === 0) {
+    return false;
+  }
+  return safeEqual(candidate, expected);
+}
+
 function safeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-  return diff === 0;
+  const hashA = crypto.createHash("sha256").update(a).digest();
+  const hashB = crypto.createHash("sha256").update(b).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
 }

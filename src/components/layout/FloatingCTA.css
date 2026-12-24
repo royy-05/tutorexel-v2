@@ -76,6 +76,12 @@
   50% { box-shadow: 0 4px 30px rgba(255, 107, 53, 0.6); }
 }
 
+@media (max-width: 767px) {
+  .floating-cta-stack--hide-mobile {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .floating-cta-stack {
     bottom: 12px;

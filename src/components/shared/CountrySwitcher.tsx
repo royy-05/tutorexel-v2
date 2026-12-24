@@ -210,7 +210,10 @@ export default function CountrySwitcher() {
     countries.find((c) => c.code.toLowerCase() === currentRegion.toLowerCase()) || countries[0];
 
   return (
-    <div className="country-switcher" ref={containerRef}>
+    <div
+      className={`country-switcher${currentRegion !== "in" ? " country-switcher--with-mobile-bar" : ""}`}
+      ref={containerRef}
+    >
       {/* Expanded Dropdown Options */}
       {isOpen && (
         <div className="country-switcher__dropdown" role="listbox" aria-label="Select Country">

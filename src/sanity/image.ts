@@ -1,5 +1,6 @@
 import { createImageUrlBuilder } from '@sanity/image-url';
 import { client } from './client';
+import { proxyWpImageUrl } from '@/lib/blog-links';
 
 const builder = createImageUrlBuilder(client);
 
@@ -39,23 +40,23 @@ export function getPostImageUrl(
   fallback: string = '/images/blog/blog1.webp'
 ): string {
   if (typeof mainImage === 'string' && mainImage.length > 0) {
-    return mainImage;
+    return proxyWpImageUrl(mainImage, true);
   }
   if (mainImage && typeof mainImage.url === 'string' && mainImage.url.length > 0) {
-    return mainImage.url;
+    return proxyWpImageUrl(mainImage.url, true);
   }
   if (mainImage && typeof mainImage.source_url === 'string' && mainImage.source_url.length > 0) {
-    return mainImage.source_url;
+    return proxyWpImageUrl(mainImage.source_url, true);
   }
   if (mainImage && mainImage.asset && mainImage.asset._ref) {
     try {
-      return builder.image(mainImage).auto('format').fit('max').url();
+      return proxyWpImageUrl(builder.image(mainImage).auto('format').fit('max').url(), true);
     } catch {
       // fallback if builder fails
     }
   }
   if (imageUrl && imageUrl.length > 0) {
-    return imageUrl;
+    return proxyWpImageUrl(imageUrl, true);
   }
   return fallback;
 }

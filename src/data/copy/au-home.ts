@@ -1,4 +1,5 @@
 import { PRICING_DATA } from "@/data/pricing";
+import { TUTOREXEL_FACTS } from "@/data/facts";
 
 export const AU_HOME_COPY = {
   meta: {
@@ -165,7 +166,7 @@ export const AU_HOME_COPY = {
     eyebrow: "Simple Pricing",
     title: "Pick the Right Plan",
     line1: "Save 10%. Enrol today!",
-    line2: "Pay monthly in AUD. No lock-in. Cancel with 2 weeks' notice.",
+    line2: `Pay monthly in AUD. No lock-in. Cancel with ${TUTOREXEL_FACTS.cancelNotice}.`,
     regionTabs: [
       { code: "us", name: "USA", href: "/us", active: false },
       { code: "au", name: "Australia", href: "/", active: true },
@@ -188,7 +189,7 @@ export const AU_HOME_COPY = {
           "1-hour personalised live lessons",
           "4 lessons per month, per subject",
           "1:1 tutoring available",
-          "Small groups available (up to 4 students)",
+          `Small groups available (up to ${TUTOREXEL_FACTS.maxGroupSize} students)`,
           "Weekly practice worksheets",
           "Free assessment and progress report",
           "Regular term progress tests",
@@ -236,7 +237,7 @@ export const AU_HOME_COPY = {
           "12 live classes per month",
           "All 3 subjects: Maths, English and Science",
           "1:1 tutoring available",
-          "Small groups available (up to 4 students)",
+          `Small groups available (up to ${TUTOREXEL_FACTS.maxGroupSize} students)`,
           "Recorded lesson access",
           "Weekly progress reports",
           "WhatsApp support",

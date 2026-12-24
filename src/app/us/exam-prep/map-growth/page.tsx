@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./map-growth.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -811,6 +812,7 @@ export default function UsMapGrowthPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="us" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

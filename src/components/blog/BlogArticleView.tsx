@@ -18,6 +18,7 @@ import WordPressHtmlRenderer from "./WordPressHtmlRenderer";
 import PresetIconSvg from "./BlogBlockIcons";
 import { getRegionConfig } from "@/data/regions";
 import { decodeBlogText } from "@/lib/text-utils";
+import { trackLead } from "@/lib/track";
 import "@/app/blog/[slug]/blog-article.css";
 
 interface BlogArticleViewProps {
@@ -1259,6 +1260,9 @@ export default function BlogArticleView({
                 href={`https://wa.me/${regConfig.phone.replace(/[^0-9]/g, "")}`}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  if (region !== "in") trackLead("whatsapp", { region });
+                }}
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -1464,6 +1468,9 @@ export default function BlogArticleView({
                     href={`https://wa.me/${regConfig.phone.replace(/[^0-9]/g, "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => {
+                      if (region !== "in") trackLead("whatsapp", { region });
+                    }}
                   >
                     <svg
                       width="18"

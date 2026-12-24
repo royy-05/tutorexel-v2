@@ -2,32 +2,66 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-type SubmissionType = "free-trial" | "contact" | "enroll" | "free-assessment" | "careers" | "co-curricular" | "calendly";
+type SubmissionType =
+  | "free_assessment"
+  | "free-assessment"
+  | "mock_test"
+  | "free-trial"
+  | "contact"
+  | "enrol"
+  | "enroll"
+  | "careers"
+  | "co-curricular"
+  | "calendly";
 
 interface Submission {
   id: string;
   type: SubmissionType;
   timestamp: string;
   trashedAt?: string;
+  region?: string;
+  page_url?: string;
+  referrer?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  gclid?: string;
+  device?: string;
+  first_landing_page?: string;
+  is_test?: boolean;
   data: Record<string, string | number | boolean | null | undefined>;
 }
 
 const TYPE_LABELS: Record<string, string> = {
-  "free-trial": "Free Trial", contact: "Contact", enroll: "Enrolment",
-  "free-assessment": "Free Assessment", careers: "Career",
-  "co-curricular": "Co-Curricular", calendly: "Calendly",
+  free_assessment: "Free Assessment",
+  "free-assessment": "Free Assessment",
+  mock_test: "Mock Test",
+  "free-trial": "Free Trial",
+  contact: "Contact",
+  enrol: "Enrolment",
+  enroll: "Enrolment",
+  careers: "Career",
+  "co-curricular": "Co-Curricular",
+  calendly: "Calendly",
 };
 
 const TYPE_COLORS: Record<string, string> = {
-  "free-trial": "#16a34a", contact: "#2563eb", enroll: "#d97706",
-  "free-assessment": "#7c3aed", careers: "#db2777",
-  "co-curricular": "#0891b2", calendly: "#ea580c",
+  free_assessment: "#7c3aed",
+  "free-assessment": "#7c3aed",
+  mock_test: "#0f766e",
+  "free-trial": "#16a34a",
+  contact: "#2563eb",
+  enrol: "#d97706",
+  enroll: "#d97706",
+  careers: "#db2777",
+  "co-curricular": "#0891b2",
+  calendly: "#ea580c",
 };
 
 const s: Record<string, React.CSSProperties> = {
   page: { minHeight: "100vh", background: "#f0f4f8", fontFamily: "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif", display: "flex", alignItems: "center", justifyContent: "center", padding: 24 },
   loginCard: { background: "#fff", borderRadius: 16, padding: "40px 36px", boxShadow: "0 8px 32px rgba(0,0,0,0.08)", width: "100%", maxWidth: 400 },
-  card: { background: "#fff", borderRadius: 16, padding: "32px 36px", boxShadow: "0 8px 32px rgba(0,0,0,0.08)", width: "100%", maxWidth: 1200 },
+  card: { background: "#fff", borderRadius: 16, padding: "32px 36px", boxShadow: "0 8px 32px rgba(0,0,0,0.08)", width: "100%", maxWidth: 1280 },
   logo: { fontSize: 32, marginBottom: 8 },
   title: { fontSize: 22, fontWeight: 700, color: "#111827", marginBottom: 4 },
   subtitle: { fontSize: 14, color: "#6b7280", marginBottom: 24 },
@@ -50,8 +84,8 @@ export default function SubmissionsPage() {
   const [loading, setLoading] = useState(false);
   const [view, setView] = useState<"active" | "trash">("active");
   const [filter, setFilter] = useState<string>("all");
+  const [regionFilter, setRegionFilter] = useState<string>("all");
   const [search, setSearch] = useState("");
-  const [expanded, setExpanded] = useState<string | null>(null);
   const [viewSub, setViewSub] = useState<Submission | null>(null);
   const [toast, setToast] = useState<{ msg: string; err?: boolean } | null>(null);
   const [storedPwd, setStoredPwd] = useState("");
@@ -65,7 +99,9 @@ export default function SubmissionsPage() {
   const fetchAll = useCallback(async (pwd: string) => {
     setLoading(true);
     try {
-      const res = await fetch("/api/submissions", { headers: { "x-admin-password": pwd } });
+      const res = await fetch("/api/submissions", {
+        headers: pwd ? { "x-admin-password": pwd } : undefined,
+      });
       if (!res.ok) throw new Error("Unauthorized");
       const data = await res.json();
       setSubmissions(data.submissions || []);
@@ -77,7 +113,7 @@ export default function SubmissionsPage() {
     }
   }, []);
 
-  // Restore session on mount: check cookie first or sessionStorage
+  // Restore session on mount: check cookie first
   useEffect(() => {
     fetch("/api/submissions")
       .then((res) => {
@@ -95,8 +131,27 @@ export default function SubmissionsPage() {
 
   const handleLogin = async () => {
     setLoginError("");
-    const res = await fetch("/api/submissions", { headers: { "x-admin-password": password } });
-    if (!res.ok) { setLoginError("Incorrect password"); return; }
+    const loginRes = await fetch("/api/admin/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-admin-action": "1",
+      },
+      body: JSON.stringify({ password }),
+    });
+    if (loginRes.status === 429) {
+      setLoginError("Too many attempts. Please wait 15 minutes and try again.");
+      return;
+    }
+    if (!loginRes.ok) {
+      setLoginError("Incorrect password");
+      return;
+    }
+    const res = await fetch("/api/submissions");
+    if (!res.ok) {
+      setLoginError("Failed to load submissions");
+      return;
+    }
     const data = await res.json();
     setSubmissions(data.submissions || []);
     setTrashed(data.trashed || []);
@@ -112,7 +167,6 @@ export default function SubmissionsPage() {
   }, [authed, storedPwd, fetchAll]);
 
   // Actions
-
   const moveToTrash = async (id: string) => {
     const res = await fetch(`/api/submissions/${id}`, {
       method: "DELETE",
@@ -137,7 +191,8 @@ export default function SubmissionsPage() {
       const sub = trashed.find((s) => s.id === id);
       if (sub) {
         setTrashed((p) => p.filter((s) => s.id !== id));
-        const { trashedAt: _, ...clean } = sub;
+        const { trashedAt: _trashedAt, ...clean } = sub;
+        void _trashedAt;
         setSubmissions((p) => [clean, ...p]);
       }
       showToast("Restored");
@@ -168,13 +223,45 @@ export default function SubmissionsPage() {
     const rows = filtered;
     if (rows.length === 0) return;
     const allKeys = Array.from(new Set(rows.flatMap((r) => Object.keys(r.data))));
-    const headers = ["Date & Time", "Form Type", ...allKeys];
+    const headers = [
+      "Date & Time",
+      "Form Type",
+      "Region",
+      "Device",
+      "UTM Source",
+      "UTM Medium",
+      "UTM Campaign",
+      "GCLID",
+      "First Landing",
+      "Page URL",
+      "Referrer",
+      "Is Test",
+      ...allKeys,
+    ];
+    const esc = (raw: unknown) => {
+      const v = String(raw ?? "");
+      return v.includes(",") || v.includes('"') ? `"${v.replace(/"/g, '""')}"` : v;
+    };
     const lines = rows.map((r) =>
-      [new Date(r.timestamp).toLocaleString("en-AU"), r.type,
-        ...allKeys.map((k) => { const v = String(r.data[k] ?? ""); return v.includes(",") || v.includes('"') ? `"${v.replace(/"/g, '""')}"` : v; })
-      ].join(",")
+      [
+        new Date(r.timestamp).toLocaleString("en-AU"),
+        r.type,
+        r.region || r.data.region || "",
+        r.device || r.data.device || "",
+        r.utm_source || r.data.utm_source || "",
+        r.utm_medium || r.data.utm_medium || "",
+        r.utm_campaign || r.data.utm_campaign || "",
+        r.gclid || r.data.gclid || "",
+        r.first_landing_page || r.data.first_landing_page || "",
+        r.page_url || r.data.page_url || "",
+        r.referrer || r.data.referrer || "",
+        r.is_test ? "test" : "",
+        ...allKeys.map((k) => r.data[k] ?? ""),
+      ]
+        .map(esc)
+        .join(",")
     );
-    const csv = [headers.join(","), ...lines].join("\n");
+    const csv = [headers.map(esc).join(","), ...lines].join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -229,14 +316,30 @@ export default function SubmissionsPage() {
   const trashList = view === "trash" ? trashed : [];
   const currentList = view === "active" ? activeList : trashList;
 
-  const filtered = currentList.filter((s) => {
-    const matchType = filter === "all" || s.type === filter;
-    const matchSearch = !search || Object.values(s.data).some((v) => String(v ?? "").toLowerCase().includes(search.toLowerCase())) || s.type.includes(search.toLowerCase());
-    return matchType && matchSearch;
+  const filtered = currentList.filter((sub) => {
+    const matchType =
+      filter === "all" ||
+      sub.type === filter ||
+      (filter === "free-assessment" && sub.type === "free_assessment") ||
+      (filter === "enroll" && sub.type === "enrol");
+    const subRegion = String(sub.region || sub.data.region || "au").toLowerCase();
+    const matchRegion = regionFilter === "all" || subRegion === regionFilter;
+    const matchSearch =
+      !search ||
+      Object.values(sub.data).some((v) => String(v ?? "").toLowerCase().includes(search.toLowerCase())) ||
+      sub.type.includes(search.toLowerCase()) ||
+      String(sub.utm_source ?? "").toLowerCase().includes(search.toLowerCase()) ||
+      String(sub.first_landing_page ?? "").toLowerCase().includes(search.toLowerCase());
+    return matchType && matchRegion && matchSearch;
   });
 
+  const parentLeadCount = submissions.filter((sub) => sub.type !== "careers" && !sub.is_test).length;
   const counts: Record<string, number> = { all: submissions.length };
-  submissions.forEach((s) => { counts[s.type] = (counts[s.type] || 0) + 1; });
+  submissions.forEach((sub) => {
+    counts[sub.type] = (counts[sub.type] || 0) + 1;
+    if (sub.type === "free_assessment") counts["free-assessment"] = (counts["free-assessment"] || 0) + 1;
+    if (sub.type === "enrol") counts["enroll"] = (counts["enroll"] || 0) + 1;
+  });
 
   // ── Login Screen ──
   if (!authed) {
@@ -265,7 +368,7 @@ export default function SubmissionsPage() {
           <div>
             <h1 style={{ fontSize: 24, fontWeight: 700, color: "#111827", margin: 0 }}>TutorExel: Form Submissions</h1>
             <p style={{ fontSize: 14, color: "#6b7280", margin: "4px 0 0" }}>
-              {submissions.length} submission{submissions.length !== 1 ? "s" : ""} · {trashed.length} in trash · auto-refreshes every 30s
+              {parentLeadCount} parent lead{parentLeadCount !== 1 ? "s" : ""} (excluding careers &amp; tests) · {submissions.length} total · {trashed.length} in trash · auto-refreshes every 30s
             </p>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
@@ -281,8 +384,8 @@ export default function SubmissionsPage() {
         </div>
 
         {/* Filter Pills + Trash Tab */}
-        <div style={{ display: "flex", flexWrap: "wrap" as const, gap: 8, marginBottom: 20, alignItems: "center" }}>
-          {(["all", "free-trial", "contact", "enroll", "free-assessment", "careers", "co-curricular"] as const).map((t) => (
+        <div style={{ display: "flex", flexWrap: "wrap" as const, gap: 8, marginBottom: 14, alignItems: "center" }}>
+          {(["all", "free-assessment", "mock_test", "free-trial", "contact", "enroll", "careers", "co-curricular"] as const).map((t) => (
             <button key={t} onClick={() => { setView("active"); setFilter(t); }} style={{ padding: "6px 14px", borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: "pointer", border: view === "active" && filter === t ? "none" : "1px solid #e5e7eb", background: view === "active" && filter === t ? (t === "all" ? "#111827" : TYPE_COLORS[t] || "#111827") : "#fff", color: view === "active" && filter === t ? "#fff" : "#374151" }}>
               {t === "all" ? "All" : TYPE_LABELS[t] || t} ({counts[t] || 0})
             </button>
@@ -308,8 +411,23 @@ export default function SubmissionsPage() {
           </div>
         )}
 
-        {/* Search */}
-        <input style={{ ...s.input, marginBottom: 20, maxWidth: 360 }} placeholder="Search by name, email, phone..." value={search} onChange={(e) => setSearch(e.target.value)} />
+        {/* Region filter & Search */}
+        <div style={{ display: "flex", flexWrap: "wrap" as const, gap: 12, marginBottom: 20, alignItems: "center" }}>
+          <input style={{ ...s.input, maxWidth: 360 }} placeholder="Search by name, email, phone, UTM..." value={search} onChange={(e) => setSearch(e.target.value)} />
+          <select
+            aria-label="Filter by region"
+            value={regionFilter}
+            onChange={(e) => setRegionFilter(e.target.value)}
+            style={{ ...s.input, width: "auto", minWidth: 150 }}
+          >
+            <option value="all">All Regions</option>
+            <option value="au">AU</option>
+            <option value="us">US</option>
+            <option value="ca">CA</option>
+            <option value="nz">NZ</option>
+            <option value="in">IN</option>
+          </select>
+        </div>
 
         {/* Table */}
         {loading ? (
@@ -323,7 +441,7 @@ export default function SubmissionsPage() {
             <table style={{ width: "100%", borderCollapse: "collapse" as const, fontSize: 13 }}>
               <thead>
                 <tr style={{ background: "#f9fafb" }}>
-                  {["Date & Time", "Form Type", "Name", "Email", "Phone", "Actions"].map((h) => (
+                  {["Date & Time", "Form Type", "Region", "Name", "Email", "Phone", "Device", "UTM Source", "First Landing", "Test", "Actions"].map((h) => (
                     <th key={h} style={{ padding: "10px 12px", textAlign: "left" as const, fontWeight: 600, color: "#374151", borderBottom: "2px solid #e5e7eb", whiteSpace: "nowrap" as const }}>{h}</th>
                   ))}
                 </tr>
@@ -334,6 +452,10 @@ export default function SubmissionsPage() {
                   const name = String(d.parentName || d.fullName || d.name || "-");
                   const email = String(d.email || "-");
                   const phone = String(d.phone || "-");
+                  const subRegion = String(sub.region || d.region || "-").toUpperCase();
+                  const device = String(sub.device || d.device || "-");
+                  const utmSource = String(sub.utm_source || d.utm_source || "-");
+                  const firstLanding = String(sub.first_landing_page || d.first_landing_page || "-");
                   return (
                     <tr key={sub.id} style={{ borderBottom: "1px solid #f3f4f6", background: "#fff" }}>
                       <td style={{ padding: "10px 12px", color: "#6b7280", whiteSpace: "nowrap" as const }}>
@@ -350,9 +472,20 @@ export default function SubmissionsPage() {
                           </span>
                         )}
                       </td>
+                      <td style={{ padding: "10px 12px", color: "#374151", fontWeight: 600 }}>{subRegion}</td>
                       <td style={{ padding: "10px 12px", fontWeight: 500, color: "#111827" }}>{name}</td>
                       <td style={{ padding: "10px 12px", color: "#2563eb" }}><a href={`mailto:${email}`} style={{ color: "inherit", textDecoration: "none" }}>{email}</a></td>
                       <td style={{ padding: "10px 12px", color: "#374151" }}>{phone}</td>
+                      <td style={{ padding: "10px 12px", color: "#6b7280", whiteSpace: "nowrap" as const }}>{device}</td>
+                      <td style={{ padding: "10px 12px", color: "#6b7280", whiteSpace: "nowrap" as const }}>{utmSource}</td>
+                      <td style={{ padding: "10px 12px", color: "#6b7280", maxWidth: 180, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" as const }} title={firstLanding}>{firstLanding}</td>
+                      <td style={{ padding: "10px 12px" }}>
+                        {sub.is_test ? (
+                          <span style={{ background: "#fef3c7", color: "#92400e", padding: "2px 8px", borderRadius: 8, fontSize: 11, fontWeight: 700 }}>test</span>
+                        ) : (
+                          "-"
+                        )}
+                      </td>
                       <td style={{ padding: "10px 12px" }}>
                         <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                           <button title="View details" style={{ background: "#f0f9ff", color: "#0369a1", border: "1px solid #bae6fd", borderRadius: 8, padding: "5px 12px", fontSize: 12, fontWeight: 600, cursor: "pointer" }} onClick={() => setViewSub(sub)}>
@@ -399,6 +532,23 @@ export default function SubmissionsPage() {
             {/* Modal body */}
             <div style={{ padding: "20px 24px 28px" }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "22px 32px" }}>
+                {[
+                  ...(viewSub.region ? [["Region", viewSub.region.toUpperCase()]] : []),
+                  ...(viewSub.device ? [["Device", viewSub.device]] : []),
+                  ...(viewSub.utm_source ? [["UTM Source", viewSub.utm_source]] : []),
+                  ...(viewSub.utm_medium ? [["UTM Medium", viewSub.utm_medium]] : []),
+                  ...(viewSub.utm_campaign ? [["UTM Campaign", viewSub.utm_campaign]] : []),
+                  ...(viewSub.gclid ? [["GCLID", viewSub.gclid]] : []),
+                  ...(viewSub.first_landing_page ? [["First Landing", viewSub.first_landing_page]] : []),
+                  ...(viewSub.page_url ? [["Page URL", viewSub.page_url]] : []),
+                  ...(viewSub.referrer ? [["Referrer", viewSub.referrer]] : []),
+                  ...(viewSub.is_test ? [["Test Entry", "Yes"]] : []),
+                ].map(([label, val]) => (
+                  <div key={label} style={{ gridColumn: String(val).length > 60 ? "1 / -1" : undefined }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 6 }}>{label}</div>
+                    <div style={{ fontSize: 15, color: "#111827", wordBreak: "break-word" as const, lineHeight: 1.5, fontWeight: 500 }}>{val}</div>
+                  </div>
+                ))}
                 {Object.entries(viewSub.data).filter(([, v]) => v !== null && v !== undefined && v !== "").map(([k, v]) => (
                   <div key={k} style={{ gridColumn: String(v).length > 60 ? "1 / -1" : undefined }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 6 }}>{k.replace(/([A-Z])/g, " $1").replace(/^./, s => s.toUpperCase()).trim()}</div>

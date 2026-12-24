@@ -163,26 +163,31 @@ export default function AboutView({ region }: { region: RegionCode }) {
             <h1 className="about-hero__title">
               {isAu ? (
                 <>
-                  Built by Educators. Trusted{" "}
-                  <br />
-                  by{" "}
-                  <span className="about-hero__title-highlight">Aussie Families</span>{" "}
+                  About Us:{" "}
+                  <span className="about-hero__title-highlight">Qualified Online Tutors</span>{" "}
+                  for Years 2 to 10{" "}
                   <span className="about-hero__title-star">
                     <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
                   </span>
                 </>
               ) : isUs ? (
                 <>
-                  Built by Educators. Trusted{" "}
-                  <br />
-                  by{" "}
-                  <span className="about-hero__title-highlight">American Families</span>{" "}
+                  About Us:{" "}
+                  <span className="about-hero__title-highlight">Online Tutors for US Students</span>
+                  , Grades 2 to 10{" "}
                   <span className="about-hero__title-star">
                     <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
                   </span>
                 </>
               ) : isCa ? (
-                CA_ABOUT_COPY.hero.title
+                <>
+                  About Us:{" "}
+                  <span className="about-hero__title-highlight">Online Tutors for Canadian Students</span>
+                  , Grades 2 to 10{" "}
+                  <span className="about-hero__title-star">
+                    <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
+                  </span>
+                </>
               ) : isIn ? (
                 <>
                   Built by Educators. Trusted{" "}
@@ -195,10 +200,9 @@ export default function AboutView({ region }: { region: RegionCode }) {
                 </>
               ) : isNz ? (
                 <>
-                  Built by Educators. Trusted{" "}
-                  <br />
-                  by{" "}
-                  <span className="about-hero__title-highlight">Kiwi Families</span>{" "}
+                  About Us:{" "}
+                  <span className="about-hero__title-highlight">Online Tutors</span>{" "}
+                  for New Zealand Students{" "}
                   <span className="about-hero__title-star">
                     <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
                   </span>

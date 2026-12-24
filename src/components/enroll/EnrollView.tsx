@@ -9,6 +9,8 @@ import { trackEnrollment } from "@/utils/analytics";
 import { pushUTMToGHL } from "@/utils/utm";
 import { computePricing, type ClassType, type Offering } from "@/lib/pricing";
 import { isValidIndianMobile } from "@/lib/form-validation";
+import { getAttributionForSubmit } from "@/lib/attribution";
+import { trackLead } from "@/lib/track";
 import { COUNTRIES, getCountries, type Country } from "@/components/shared/CountryTabs";
 import "@/app/enroll/enroll.css";
 
@@ -416,7 +418,9 @@ function EnrollForm({ region }: { region?: RegionCode }) {
       "premium-plan": "Premium Plan"
     };
 
+    const attribution = getAttributionForSubmit(currentRegion);
     const submissionData = {
+      ...attribution,
       website: formData.website || "",
       parentName: formData.parentName,
       email: formData.email,
@@ -465,9 +469,32 @@ function EnrollForm({ region }: { region?: RegionCode }) {
         throw new Error("Failed to submit enrolment");
       }
 
-      // Track enrollment/lead conversion in GA4
-      trackEnrollment(formData.offering, totalAmount);
-      pushUTMToGHL(formData.email);
+      if (!formData.website.trim()) {
+        if (!isIndia) {
+          trackLead("enrol", {
+            region: currentRegion,
+            year_level: formData.yearGroup || undefined,
+          });
+          if (typeof window !== "undefined") {
+            try {
+              const orderMeta = JSON.stringify({
+                receiptId: data.receiptId || undefined,
+                value: data.finalAmount ?? data.serverTotal ?? totalAmount ?? undefined,
+                currency: data.currency || selectedCountry.currency,
+              });
+              window.sessionStorage.setItem("te_pending_order", orderMeta);
+              if (data.receiptId) {
+                window.sessionStorage.setItem(`te_pending_order_${data.receiptId}`, orderMeta);
+              }
+            } catch {
+              // Ignore sessionStorage restriction
+            }
+          }
+        } else {
+          trackEnrollment(formData.offering, totalAmount);
+        }
+        pushUTMToGHL(formData.email);
+      }
 
       setSubmitting(false);
       setSubmitted(true);

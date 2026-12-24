@@ -2,7 +2,7 @@ import { SubjectCopyData } from "./subject-copy-types";
 
 export const usGrade10MathsCopy: SubjectCopyData = {
   "hero": {
-    "h1": "10th Grade Math Tutoring in the USA",
+    "h1": "Geometry Tutor Online for 10th Grade",
     "subheading": "10th Grade Math Tutoring, Geometry",
     "text": "40 structured online sessions covering the full 10th grade Geometry course, aligned to Common Core high school geometry. Delivered live in personalized 1-on-1 or small group classes by qualified tutors.",
     "primaryCtaText": "Try a Free 10th Grade Lesson",

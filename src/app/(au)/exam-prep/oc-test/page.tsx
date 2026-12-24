@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./oc-test.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -693,7 +694,7 @@ export default function OcTestPreparationPage() {
             </div>
             <div className="qcard">
               <span className="q-tag">Try a sample question</span>
-              <p className="q-text">What is 6 × 7?</p>
+              <p className="q-text">What is 6 Ã— 7?</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
                   <span className="qk">A</span>36
@@ -981,6 +982,7 @@ export default function OcTestPreparationPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="au" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

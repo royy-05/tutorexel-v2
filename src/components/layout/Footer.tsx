@@ -6,7 +6,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { REGIONS, REGIONS_CONFIG, COMPANY_ADDRESS } from "@/data/regions";
 import { useFreeTrialModal } from "./FreeTrialModalProvider";
-import { FREE_ASSESSMENT_URL } from "@/utils/externalLinks";
 import { getRegionalHref, getCurrentRegion, getYearHubHref } from "@/utils/regionalLinks";
 import ProvinceChips from "@/components/shared/ProvinceChips";
 import "./Footer.css";
@@ -375,14 +374,7 @@ export default function Footer() {
                     >
                       Free Trial
                     </button>
-                    {/* Free Assessment - External link (new tab) */}
-                    <a
-                      href={FREE_ASSESSMENT_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Free Assessment
-                    </a>
+                    <Link href={toHref("/free-assessment")}>Free Assessment</Link>
                   </>
                 )}
                 {supportLinks.map((link) => (

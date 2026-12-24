@@ -87,8 +87,16 @@ export default function ResultsView({ region }: { region: RegionCode }) {
         <div className="container">
           <div className="results-hero__content">
             <h1 className="results-hero__title">
-              Real Learners. Real Growth.{" "}
-              <span className="results-hero__title-highlight">Real Wins.</span>
+              Online Tutoring Results:{" "}
+              <span className="results-hero__title-highlight">
+                {region === "us"
+                  ? "Real Student Progress in the US"
+                  : region === "ca"
+                  ? "Student Progress in Canada"
+                  : region === "nz"
+                  ? "Student Progress in New Zealand"
+                  : "Real Student Progress, Australia"}
+              </span>
             </h1>
             <p className="results-hero__subtitle">
               See how structured, curriculum-matched tutoring helps students in Australia,

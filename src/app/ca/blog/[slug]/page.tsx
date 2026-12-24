@@ -1,13 +1,15 @@
 import { Metadata } from "next";
 import { buildMetadata, REGION_OG_LOCALE_MAP, INDEXABLE_ROBOTS, NOINDEX_ROBOTS, blogMetaTitle, blogMetaDescription } from "@/utils/seo";
 import { getBlogAlternates } from "@/lib/blog-alternates";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { createBlogPostingSchema, createBreadcrumbSchema } from "@/utils/schema";
 import {
   getPostBySlugAndRegion,
   getRelatedPosts,
+  resolveCrossRegionBlogRedirect,
 } from "@/lib/blog-data";
+import { type Region } from "@/utils/seo";
 import { getPostImageUrl } from "@/sanity/image";
 import BlogArticleView from "@/components/blog/BlogArticleView";
 import { blogs as localBlogs } from "@/data/blogs";
@@ -26,7 +28,17 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlugAndRegion(slug, "ca");
-  if (!post) return { title: "Post Not Found | TutorExel" };
+  if (!post) {
+    const cross = await resolveCrossRegionBlogRedirect(slug, "ca");
+    if (cross) {
+      return {
+        title: "Redirecting... | TutorExel",
+        robots: NOINDEX_ROBOTS,
+        alternates: await getBlogAlternates(slug, cross.region as Region),
+      };
+    }
+    return { title: "Post Not Found | TutorExel" };
+  }
 
   const isSample = slug === "sample-article-ca" || slug.startsWith("sample-article");
   if (isSample || post.noindex) {
@@ -73,6 +85,10 @@ export default async function CaBlogPostPage({ params }: Props) {
   const post = await getPostBySlugAndRegion(slug, "ca");
 
   if (!post) {
+    const cross = await resolveCrossRegionBlogRedirect(slug, "ca");
+    if (cross) {
+      permanentRedirect(cross.path);
+    }
     notFound();
   }
 

@@ -105,8 +105,8 @@ export default function AustralianTutoringReport2026Page() {
           <div className="report-banner__content">
             <span className="report-banner__badge">Research Report</span>
             <h1 className="report-banner__title">
-              2026 State of Tutoring{" "}
-              <span className="report-banner__title-highlight">in Australia</span>
+              Australian Tutoring Report 2026:{" "}
+              <span className="report-banner__title-highlight">Statistics, Parent Survey</span>
             </h1>
             <p className="report-banner__subtitle">
               A comprehensive look at the Australian tutoring market, parent preferences, and the shift to online learning.

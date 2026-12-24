@@ -49,8 +49,18 @@ export function mapWordPressPostToSanity(
   const envInId = process.env.WP_REGION_ID_IN ? parseInt(process.env.WP_REGION_ID_IN, 10) : undefined;
   const inId = typeof envInId === 'number' && !isNaN(envInId) && envInId > 0 ? envInId : undefined;
 
-  if (inId && Array.isArray(wp.region) && wp.region.includes(inId)) {
-    postRegion = 'in';
+  if (Array.isArray(wp.region) && wp.region.length > 0) {
+    if (inId && wp.region.includes(inId)) {
+      postRegion = 'in';
+    } else if (wp.region.includes(12)) {
+      postRegion = 'us';
+    } else if (wp.region.includes(13)) {
+      postRegion = 'ca';
+    } else if (wp.region.includes(14)) {
+      postRegion = 'nz';
+    } else if (wp.region.includes(11)) {
+      postRegion = 'au';
+    }
   }
 
   if (wp._embedded && Array.isArray(wp._embedded['wp:term'])) {

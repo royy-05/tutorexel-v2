@@ -208,6 +208,27 @@ function isPostInRegion(
   return false;
 }
 
+function resolvePostOwnRegion(
+  post: WordPressRawPost,
+  regionMap: Record<string, number>
+): string | null {
+  if (post._embedded && Array.isArray(post._embedded['wp:term'])) {
+    const regTerm = post._embedded['wp:term'].flat().find((t) => t && t.taxonomy === 'region');
+    const slug = regTerm?.slug?.toLowerCase();
+    if (slug && ['au', 'us', 'ca', 'nz', 'in'].includes(slug)) {
+      return slug;
+    }
+  }
+  if (Array.isArray(post.region) && post.region.length > 0) {
+    for (const [slug, id] of Object.entries(regionMap)) {
+      if (['au', 'us', 'ca', 'nz', 'in'].includes(slug) && post.region.includes(id)) {
+        return slug;
+      }
+    }
+  }
+  return null;
+}
+
 /**
  * Query string for list cards/related posts: omits full content and tx_sections
  * so paginated list payloads stay compact.
@@ -342,7 +363,43 @@ export async function getWpPostBySlugAndRegion(
     return null;
   }
 
+  // Only serve fallback when post has NO region data at all; cross-region posts
+  // return null so callers can 301/permanentRedirect to the owning region URL.
+  const ownRegion = resolvePostOwnRegion(posts[0], regionMap);
+  if (ownRegion && ownRegion !== cleanRegion) {
+    return null;
+  }
+
   return mapWordPressPostToSanity(posts[0], cleanRegion);
+}
+
+/**
+ * Returns the canonical owning region ("au" | "us" | "ca" | "nz" | "in") for a WP
+ * post slug based on its WordPress region IDs/terms, or null if none is set or WP 404s.
+ */
+export async function getWpPostOwnerRegion(slug: string): Promise<string | null> {
+  const baseUrl = getWpBaseUrl();
+  if (!slug || !baseUrl) {
+    return null;
+  }
+
+  const regionMap = await getRegionTermsMap();
+  const url = `${baseUrl}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed=wp:term&_fields=id,slug,region,_embedded`;
+  const res = await wpFetch(url, { revalidate: 60, tags: ['blog'] });
+
+  if (res.status === 404) {
+    return null;
+  }
+  if (!res.ok) {
+    throw new Error(`[WordPress] Unexpected HTTP ${res.status} resolving owner region for "${slug}"`);
+  }
+
+  const posts: WordPressRawPost[] = await res.json();
+  if (!Array.isArray(posts) || posts.length === 0) {
+    return null;
+  }
+
+  return resolvePostOwnRegion(posts[0], regionMap);
 }
 
 export async function getWpRelatedPosts(

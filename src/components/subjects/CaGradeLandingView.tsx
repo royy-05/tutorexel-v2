@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import RegionLink from "@/components/shared/RegionLink";
 import BookTrialButton from "@/components/home/BookTrialButton";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import CTA from "@/components/home/CTA";
 import { createBreadcrumbSchema } from "@/utils/schema";
 import type { CaGradePageData } from "@/data/ca-grade-pages";
@@ -449,6 +450,9 @@ export default function CaGradeLandingView({ data }: CaGradeLandingViewProps) {
           </div>
         </div>
       </section>
+
+      {/* ===== Price Strip, Key Facts & Tutors ===== */}
+      <TemplateTrustBlocks region="ca" includeTestimonials={false} />
 
       {/* ===== Final CTA Section ===== */}
       <CTA

@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./osslt.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -767,6 +768,7 @@ export default function CaOssltPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="ca" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

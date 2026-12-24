@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./state-tests.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -419,7 +420,7 @@ export default function UsStateTestsPage() {
             </div>
             <div className="qcard">
               <span className="q-tag">Try a sample question</span>
-              <p className="q-text">What is 5 × 12?</p>
+              <p className="q-text">What is 5 Ã— 12?</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
                   <span className="qk">A</span>50
@@ -808,6 +809,7 @@ export default function UsStateTestsPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="us" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

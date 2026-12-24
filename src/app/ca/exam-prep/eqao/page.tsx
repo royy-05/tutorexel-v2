@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./eqao.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -140,7 +141,7 @@ export default function CaEqaoPreparationPage() {
               Grades 3, 6 and 9
             </span>
             <h1 className="hub-title">
-              Online <span className="grad">EQAO Test Prep</span> for Ontario Students
+              <span className="grad">EQAO Tutoring</span> and Test Prep Online: Grades 3, 6 and 9
             </h1>
             <p className="hub-sub">
               Live online prep for Ontario's EQAO assessments in Grades 3, 6 and 9. Ontario
@@ -851,6 +852,7 @@ export default function CaEqaoPreparationPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="ca" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

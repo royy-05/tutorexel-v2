@@ -1,7 +1,6 @@
 import Image from "next/image";
 import RegionLink from "@/components/shared/RegionLink";
 import CTA from "@/components/home/CTA";
-import { FREE_ASSESSMENT_URL } from "@/utils/externalLinks";
 import { createBreadcrumbSchema } from "@/utils/schema";
 import { getSubjectHref, getYearHubHref } from "@/utils/regionalLinks";
 import { getRegionConfig, type RegionCode } from "@/data/regions";
@@ -321,21 +320,36 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
                   </span>{" "}
                   for Classes 2 to 10
                 </>
-              ) : isUs || isCa ? (
+              ) : isUs ? (
                 <>
-                  Complete{" "}
+                  K-12 Tutoring Online:{" "}
                   <span className="subject-banner__title-highlight">
-                    Curriculum Tutoring
-                  </span>{" "}
-                  for Grades 2 to 10
+                    Math, Reading, Science
+                  </span>
+                  , Grades 2-10
+                </>
+              ) : isCa ? (
+                <>
+                  Elementary and Middle School{" "}
+                  <span className="subject-banner__title-highlight">
+                    Tutoring Online Canada
+                  </span>
+                </>
+              ) : isNz ? (
+                <>
+                  Maths, English and Science{" "}
+                  <span className="subject-banner__title-highlight">
+                    Tutor Online NZ
+                  </span>
+                  : Years 2 to 10
                 </>
               ) : (
                 <>
-                  Complete{" "}
+                  Maths, English and Science{" "}
                   <span className="subject-banner__title-highlight">
-                    Curriculum Tutoring
-                  </span>{" "}
-                  for Years 2 to 10
+                    Tutor Online
+                  </span>
+                  : Years 2 to 10
                 </>
               )}
               <span className="subject-banner__title-star">
@@ -388,9 +402,9 @@ export default function SubjectsView({ region }: { region: RegionCode }) {
                 </>
               ) : (
                 <>
-                  <a href={FREE_ASSESSMENT_URL} target="_blank" rel="noopener noreferrer" className="btn btn-primary btn-lg">
+                  <RegionLink href="/free-assessment" region={region} className="btn btn-primary btn-lg">
                     Book a Free Assessment
-                  </a>
+                  </RegionLink>
                   <RegionLink href="/pricing" region={region} className="btn btn-outline btn-lg">
                     Join Now
                   </RegionLink>

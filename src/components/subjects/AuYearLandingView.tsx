@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import RegionLink from "@/components/shared/RegionLink";
 import BookTrialButton from "@/components/home/BookTrialButton";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import CTA from "@/components/home/CTA";
 import { createBreadcrumbSchema } from "@/utils/schema";
 import type { AuYearPageData } from "@/data/au-year-pages";
@@ -413,6 +414,9 @@ export default function AuYearLandingView({ data }: AuYearLandingViewProps) {
           </div>
         </div>
       </section>
+
+      {/* ===== Price Strip, Key Facts & Tutors ===== */}
+      <TemplateTrustBlocks region="au" includeTestimonials={false} />
 
       {/* ===== Final CTA Section ===== */}
       <CTA

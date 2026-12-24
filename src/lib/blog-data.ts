@@ -3,6 +3,9 @@ import * as sanity from '@/sanity/client';
 import * as wp from '@/lib/wordpress/client';
 import { decodeBlogText, decodeHtmlEntities } from '@/lib/text-utils';
 import { rewriteBlogContentLinks } from '@/lib/blog-links';
+import { isRegionPublic } from '@/data/regions';
+import { resolveSeoRedirect } from '@/data/redirects-seo';
+import { resolveBlogLinkRedirect } from '@/data/redirects-blog-links';
 
 export function isWordPressSource(): boolean {
   return (process.env.BLOG_SOURCE || '').toLowerCase().trim() === 'wordpress';
@@ -75,6 +78,31 @@ export async function getPostBySlugAndRegion(
 
   const sanityPost = await sanity.getPostBySlugAndRegion(slug, cleanRegion);
   return sanityPost ? normalizePostForRender(sanityPost, cleanRegion) : null;
+}
+
+/**
+ * When a post exists in WordPress under a different public region, returns that
+ * region and its canonical destination path so callers can redirect without a
+ * wrong-region self-canonical.
+ */
+export async function resolveCrossRegionBlogRedirect(
+  slug: string,
+  requestedRegion: string
+): Promise<{ region: string; path: string } | null> {
+  if (!isWordPressSource()) {
+    return null;
+  }
+  const cleanRequested = (requestedRegion || 'au').toLowerCase().trim();
+  const ownerRegion = await wp.getWpPostOwnerRegion(slug);
+  if (!ownerRegion || ownerRegion === cleanRequested || !isRegionPublic(ownerRegion as 'au' | 'us' | 'ca' | 'nz' | 'in')) {
+    return null;
+  }
+
+  const basePath = ownerRegion === 'au' ? `/blog/${slug}` : `/${ownerRegion}/blog/${slug}`;
+  const seoRedirect = resolveSeoRedirect(basePath);
+  const linkRedirect = resolveBlogLinkRedirect(seoRedirect?.to || basePath);
+  const finalPath = linkRedirect || seoRedirect?.to || basePath;
+  return { region: ownerRegion, path: finalPath };
 }
 
 export async function getRelatedPosts(

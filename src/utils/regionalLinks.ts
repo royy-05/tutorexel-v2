@@ -39,6 +39,10 @@ export const SHARED_BASE_ROUTES = new Set([
   "/thank-you",
   "/exam-prep",
   "/online-tutoring",
+  "/online-maths-tutor",
+  "/online-english-tutor",
+  "/online-math-tutor",
+  "/online-reading-tutor",
   "/research",
 ]);
 
@@ -123,6 +127,7 @@ export function getEquivalentRegionalUrl(
       .replace(/\/(year|grade)-(\d+)/i, "/subjects/class-$2");
   } else if (target === "ca" || target === "us") {
     cleanPath = cleanPath
+      .replace(/^\/online-maths-tutor$/i, "/online-math-tutor")
       .replace(/\/subjects\/(year|class)-(\d+)\/(maths|math)/i, "/subjects/grade-$2/math")
       .replace(/\/subjects\/(year|class)-(\d+)\/([^/?#]+)/i, "/subjects/grade-$2/$3")
       .replace(/\/subjects\/grade-(\d+)\/maths/i, "/subjects/grade-$1/math")
@@ -130,6 +135,7 @@ export function getEquivalentRegionalUrl(
       .replace(/\/(year|class)-(\d+)/i, "/grade-$2");
   } else {
     cleanPath = cleanPath
+      .replace(/^\/online-math-tutor$/i, "/online-maths-tutor")
       .replace(/\/subjects\/(grade|class)-(\d+)\/(math|maths)/i, "/subjects/year-$2/maths")
       .replace(/\/subjects\/(grade|class)-(\d+)\/([^/?#]+)/i, "/subjects/year-$2/$3")
       .replace(/\/subjects\/year-(\d+)\/math\b/i, "/subjects/year-$1/maths")
@@ -264,6 +270,7 @@ export function getRegionalHref(
       .replace(/^\/(year|grade|class)-(\d+)/i, "/subjects/class-$2");
   } else if (region === "ca" || region === "us") {
     normalizedPath = normalizedPath
+      .replace(/^\/online-maths-tutor$/i, "/online-math-tutor")
       .replace(/\/subjects\/(year|class)-(\d+)\/(maths|math)/i, "/subjects/grade-$2/math")
       .replace(/\/subjects\/(year|class)-(\d+)\/([^/?#]+)/i, "/subjects/grade-$2/$3")
       .replace(/\/subjects\/grade-(\d+)\/maths/i, "/subjects/grade-$1/math")
@@ -272,6 +279,7 @@ export function getRegionalHref(
       .replace(/^\/grade-(\d+)/i, region === "us" ? "/subjects/grade-$1" : "/grade-$1");
   } else {
     normalizedPath = normalizedPath
+      .replace(/^\/online-math-tutor$/i, "/online-maths-tutor")
       .replace(/\/subjects\/(grade|class)-(\d+)\/(math|maths)/i, "/subjects/year-$2/maths")
       .replace(/\/subjects\/(grade|class)-(\d+)\/([^/?#]+)/i, "/subjects/year-$2/$3")
       .replace(/\/subjects\/year-(\d+)\/math\b/i, "/subjects/year-$1/maths")

@@ -6,6 +6,8 @@ import { CheckCircle } from "lucide-react";
 import RegionLink from "@/components/shared/RegionLink";
 import { useRegion } from "@/hooks/useRegion";
 import { type RegionCode } from "@/utils/regionalLinks";
+import { getAttributionForSubmit } from "@/lib/attribution";
+import { trackCareersApply } from "@/lib/track";
 import "@/app/careers/apply/apply.css";
 
 const phonePrefixes: Record<RegionCode, string> = {
@@ -100,6 +102,15 @@ export default function ApplyView({ region: propRegion }: { region?: RegionCode 
         submitData.append("cv", formData.cv);
       }
       submitData.append("region", region);
+      const attribution = getAttributionForSubmit(region);
+      submitData.append("page_url", attribution.page_url);
+      submitData.append("first_landing_page", attribution.first_landing_page);
+      submitData.append("referrer", attribution.referrer);
+      submitData.append("utm_source", attribution.utm_source);
+      submitData.append("utm_medium", attribution.utm_medium);
+      submitData.append("utm_campaign", attribution.utm_campaign);
+      submitData.append("gclid", attribution.gclid);
+      submitData.append("device", attribution.device);
 
       const res = await fetch("/api/careers-apply", {
         method: "POST",
@@ -107,6 +118,9 @@ export default function ApplyView({ region: propRegion }: { region?: RegionCode 
       });
 
       if (res.ok) {
+        if (!formData.website.trim()) {
+          trackCareersApply(region);
+        }
         setSubmitting(false);
         setSubmitted(true);
         window.scrollTo({ top: 0, behavior: "smooth" });

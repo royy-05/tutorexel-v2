@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import RegionLink from "@/components/shared/RegionLink";
 import { type RegionCode } from "@/utils/regionalLinks";
 import { REGIONS_CONFIG } from "@/data/regions";
+import PurchaseTracker from "./PurchaseTracker";
 import "@/app/thank-you/thank-you.css";
 
 export default function ThankYouView({ region }: { region: RegionCode }) {
@@ -8,6 +10,9 @@ export default function ThankYouView({ region }: { region: RegionCode }) {
 
   return (
     <section className="thank-you">
+      <Suspense fallback={null}>
+        <PurchaseTracker region={region} />
+      </Suspense>
       <div className="thank-you__content">
         <div className="thank-you__icon">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

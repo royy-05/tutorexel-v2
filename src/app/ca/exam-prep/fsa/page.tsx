@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./fsa.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -140,7 +141,7 @@ export default function CaBcFsaPage() {
               Grades 4 and 7
             </span>
             <h1 className="hub-title">
-              Online <span className="grad">FSA Prep</span> for B.C. Students
+              BC <span className="grad">FSA Practice Test</span> and Prep: Grades 4 and 7
             </h1>
             <p className="hub-sub">
               Live online prep for the Foundation Skills Assessment in Grades 4 and 7. B.C.
@@ -418,7 +419,7 @@ export default function CaBcFsaPage() {
             </div>
             <div className="qcard">
               <span className="q-tag">Try a sample question</span>
-              <p className="q-text">What is 7 × 6?</p>
+              <p className="q-text">What is 7 Ã— 6?</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
                   <span className="qk">A</span>36
@@ -759,6 +760,7 @@ export default function CaBcFsaPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="ca" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

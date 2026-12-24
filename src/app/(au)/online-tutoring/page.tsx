@@ -140,7 +140,7 @@ export default function OnlineTutoringCitiesPage() {
             Live online lessons for every Australian state
           </span>
           <h1 className="hub-title">
-            Online Tutoring for Families <span className="grad">Across Australia</span>
+            Online Tutoring Services <span className="grad">Across Australia</span>: Find Your City
           </h1>
           <p className="hub-sub">
             Live maths, English and science lessons for Years 2 to 10, matched to the Australian

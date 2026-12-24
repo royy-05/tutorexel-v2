@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { getCurrentRegion } from "@/utils/regionalLinks";
 import { CALENDLY_URL } from "@/utils/externalLinks";
 import IndiaFreeTrialForm from "@/components/free-trial/IndiaFreeTrialForm";
+import { trackLead } from "@/lib/track";
 import "./FreeTrialModal.css";
 
 interface FreeTrialModalProps {
@@ -39,6 +40,19 @@ export default function FreeTrialModal({ isOpen, onClose }: FreeTrialModalProps)
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, handleKeyDown]);
+
+  useEffect(() => {
+    if (!isOpen || isIndia) return;
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin && !event.origin.includes("calendly.com")) return;
+      const payload = event.data as { event?: string } | null;
+      if (payload && typeof payload === "object" && payload.event === "calendly.event_scheduled") {
+        trackLead("trial_booking", { region: currentRegion });
+      }
+    };
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [isOpen, isIndia, currentRegion]);
 
   if (!isOpen) return null;
 

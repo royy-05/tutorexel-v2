@@ -133,11 +133,22 @@
   font-size: 13px;
 }
 
+@media (max-width: 767px) {
+  .country-switcher--with-mobile-bar {
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    left: 12px;
+  }
+}
+
 /* Mobile Responsiveness */
 @media (max-width: 640px) {
   .country-switcher {
     bottom: 12px;
     left: 12px;
+  }
+
+  .country-switcher--with-mobile-bar {
+    bottom: calc(76px + env(safe-area-inset-bottom));
   }
 
   .country-switcher__pill {

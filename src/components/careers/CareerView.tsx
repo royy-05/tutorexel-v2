@@ -196,7 +196,31 @@ export default function CareerView({ region = "au" }: CareerViewProps) {
         <div className="container">
           <div className="careers-hero__content">
             <h1 className="careers-hero__title">
-              Join Our <span className="careers-hero__highlight">Tutor Team</span>
+              {region === "au" ? (
+                <>
+                  Online Tutor Jobs Australia:{" "}
+                  <span className="careers-hero__highlight">Teach Maths &amp; English Online</span>
+                </>
+              ) : region === "us" ? (
+                <>
+                  Online Tutor Jobs USA:{" "}
+                  <span className="careers-hero__highlight">Teach Math and Reading From Home</span>
+                </>
+              ) : region === "ca" ? (
+                <>
+                  Online Tutor Jobs Canada:{" "}
+                  <span className="careers-hero__highlight">Teach Math and English From Home</span>
+                </>
+              ) : region === "nz" ? (
+                <>
+                  Online Tutor Jobs NZ:{" "}
+                  <span className="careers-hero__highlight">Teach Maths and English From Home</span>
+                </>
+              ) : (
+                <>
+                  Join Our <span className="careers-hero__highlight">Tutor Team</span>
+                </>
+              )}
               <span className="careers-hero__star">
                 <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
               </span>

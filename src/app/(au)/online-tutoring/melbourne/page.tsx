@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./melbourne.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -248,7 +249,7 @@ export default function AuMelbourneCityPage() {
             <div>
               <h2 id="sH">Subjects for Melbourne students</h2>
               <p className="muted">
-                Every lesson follows the Victorian Curriculum, pitched at your child’s level.
+                Every lesson follows the Victorian Curriculum, pitched at your childâ€™s level.
               </p>
             </div>
           </div>
@@ -964,7 +965,7 @@ export default function AuMelbourneCityPage() {
                 <span className="cp-txt">
                   <b>Sydney</b>
                   <span>
-                    NSW · <span data-tz="Australia/Sydney">--:--</span>
+                    NSW Â· <span data-tz="Australia/Sydney">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1001,7 +1002,7 @@ export default function AuMelbourneCityPage() {
                 <span className="cp-txt">
                   <b>Brisbane</b>
                   <span>
-                    QLD · <span data-tz="Australia/Brisbane">--:--</span>
+                    QLD Â· <span data-tz="Australia/Brisbane">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1038,7 +1039,7 @@ export default function AuMelbourneCityPage() {
                 <span className="cp-txt">
                   <b>Perth</b>
                   <span>
-                    WA · <span data-tz="Australia/Perth">--:--</span>
+                    WA Â· <span data-tz="Australia/Perth">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1075,7 +1076,7 @@ export default function AuMelbourneCityPage() {
                 <span className="cp-txt">
                   <b>Adelaide</b>
                   <span>
-                    SA · <span data-tz="Australia/Adelaide">--:--</span>
+                    SA Â· <span data-tz="Australia/Adelaide">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1097,6 +1098,7 @@ export default function AuMelbourneCityPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="au" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

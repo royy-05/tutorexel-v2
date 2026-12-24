@@ -102,6 +102,10 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
   // Exam Prep & Tutoring Hubs (AU, US, CA, NZ, IN)
   { path: "/exam-prep", regions: ["au", "us", "ca", "nz", "in"] },
   { path: "/online-tutoring", regions: ["au", "us", "ca", "nz", "in"] },
+  { path: "/online-maths-tutor", regions: ["au", "nz"] },
+  { path: "/online-english-tutor", regions: ["au"], isMarketUnique: true },
+  { path: "/online-math-tutor", regions: ["us"], isMarketUnique: true },
+  { path: "/online-reading-tutor", regions: ["us"], isMarketUnique: true },
 
   // US Pages
   { path: "/exam-prep/state-tests", regions: ["us"], isMarketUnique: true },
@@ -110,6 +114,7 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
   { path: "/exam-prep/fast", regions: ["us"], isMarketUnique: true },
   { path: "/exam-prep/cogat", regions: ["us"], isMarketUnique: true },
   { path: "/exam-prep/map-growth", regions: ["us"], isMarketUnique: true },
+  { path: "/mock-test/staar", regions: ["us"], isMarketUnique: true },
   { path: "/online-tutoring/new-york", regions: ["us"], isMarketUnique: true },
   { path: "/online-tutoring/los-angeles", regions: ["us"], isMarketUnique: true },
   { path: "/online-tutoring/san-diego", regions: ["us"], isMarketUnique: true },
@@ -125,6 +130,7 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
   { path: "/exam-prep/selective", regions: ["au"], isMarketUnique: true },
   { path: "/exam-prep/scholarship", regions: ["au", "in"], isMarketUnique: true },
   { path: "/exam-prep/naplan", regions: ["au"], isMarketUnique: true },
+  { path: "/mock-test", regions: ["au"], isMarketUnique: true },
   { path: "/mock-test/naplan", regions: ["au"], isMarketUnique: true },
   { path: "/online-tutoring/sydney", regions: ["au"], isMarketUnique: true },
   { path: "/online-tutoring/melbourne", regions: ["au"], isMarketUnique: true },
@@ -138,6 +144,7 @@ export const PAGE_AVAILABILITY: PageAvailabilityConfig[] = [
 
   // Canadian Pages
   { path: "/exam-prep/eqao", regions: ["ca"], isMarketUnique: true },
+  { path: "/mock-test/eqao", regions: ["ca"], isMarketUnique: true },
   { path: "/exam-prep/osslt", regions: ["ca"], isMarketUnique: true },
   // CA PAT (Alberta Provincial Achievement Tests) and NZ PAT (Progressive Achievement Tests) are different exams
   { path: "/exam-prep/pat", regions: ["ca", "nz"], isMarketUnique: true },

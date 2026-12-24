@@ -261,6 +261,7 @@ export async function processContactLead(data: {
   region?: string;
   board?: string;
   whatsappOptIn?: boolean;
+  skipEmail?: boolean;
 }): Promise<void> {
   if (!GHL_API_KEY) return;
   await new Promise((r) => setTimeout(r, 3000));
@@ -297,12 +298,14 @@ export async function processContactLead(data: {
     data.region
   );
 
-  // Send confirmation email via Resend / SMTP
-  await sendEmail(
-    data.email,
-    data.region === 'in' ? 'We Received Your Inquiry - TutorExel' : 'We Received Your Inquiry — TutorExel',
-    contactConfirmationEmail(data.parentName, data.region)
-  );
+  if (!data.skipEmail) {
+    // Send confirmation email via Resend / SMTP
+    await sendEmail(
+      data.email,
+      data.region === 'in' ? 'We Received Your Inquiry - TutorExel' : 'We Received Your Inquiry — TutorExel',
+      contactConfirmationEmail(data.parentName, data.region)
+    );
+  }
 }
 
 export async function processEnrollment(data: {

@@ -7,6 +7,8 @@ import { createFaqSchema, createBreadcrumbSchema } from "@/utils/schema";
 import { trackAssessmentSubmit } from "@/utils/analytics";
 import { getRegionConfig, type RegionCode } from "@/data/regions";
 import { isValidIndianMobile } from "@/lib/form-validation";
+import { getAttributionForSubmit } from "@/lib/attribution";
+import LeadForm from "@/components/forms/LeadForm";
 import "@/app/free-assessment/free-assessment.css";
 
 const mathReportData = [
@@ -254,10 +256,11 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
     }
     setSubmitting(true);
     try {
+      const attribution = getAttributionForSubmit(region);
       const res = await fetch("/api/free-assessment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, region }),
+        body: JSON.stringify({ ...attribution, ...formData, region }),
       });
       if (res.ok) {
         trackAssessmentSubmit(formData.subject, formData.yearLevel);
@@ -328,10 +331,46 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
         <div className="container">
           <div className="assessment-hero__content">
             <h1 className="assessment-hero__title">
-              Discover Exactly{" "}
-              <span className="assessment-hero__title-highlight">
-                How Your Child Is Doing
-              </span>
+              {region === "au" ? (
+                <>
+                  Free Diagnostic{" "}
+                  <span className="assessment-hero__title-highlight">
+                    Maths &amp; English Test
+                  </span>
+                  : Years 2 to 10
+                </>
+              ) : region === "us" ? (
+                <>
+                  Free Online{" "}
+                  <span className="assessment-hero__title-highlight">
+                    Math and Reading Assessment
+                  </span>
+                  : Grades 2 to 10
+                </>
+              ) : region === "ca" ? (
+                <>
+                  Free Online{" "}
+                  <span className="assessment-hero__title-highlight">
+                    Math and English Assessment
+                  </span>
+                  : Grades 2 to 10
+                </>
+              ) : region === "nz" ? (
+                <>
+                  Free Online{" "}
+                  <span className="assessment-hero__title-highlight">
+                    Maths and English Assessment
+                  </span>
+                  : NZ Years 2-10
+                </>
+              ) : (
+                <>
+                  Discover Exactly{" "}
+                  <span className="assessment-hero__title-highlight">
+                    How Your Child Is Doing
+                  </span>
+                </>
+              )}
               <span className="assessment-hero__star">
                 <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
               </span>
@@ -558,88 +597,96 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
                 Book Your Free Assessment
               </h2>
 
-              <form onSubmit={handleSubmit}>
-                <div style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0, pointerEvents: "none" }} aria-hidden="true">
-                  <input
-                    type="text"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={formData.website}
-                    onChange={(e) => setFormData({ ...formData, website: e.target.value })}
-                  />
-                </div>
-                <div className="assessment-form__grid">
-                  <div className="assessment-form__field">
-                    <label className="assessment-form__label">
-                      Parent&apos;s Name *
-                    </label>
+              {!isIndia ? (
+                <LeadForm
+                  submitType="free_assessment"
+                  region={region}
+                  variant="assessment"
+                  yearOptions={yearLevels}
+                  subjectOptions={subjectsList}
+                />
+              ) : (
+                <form onSubmit={handleSubmit}>
+                  <div style={{ position: "absolute", left: "-9999px", opacity: 0, height: 0, width: 0, pointerEvents: "none" }} aria-hidden="true">
                     <input
                       type="text"
-                      required
-                      value={formData.parentName}
-                      onChange={(e) =>
-                        setFormData({ ...formData, parentName: e.target.value })
-                      }
-                      className="assessment-form__input"
-                      placeholder="e.g. Sarah Johnson"
+                      name="website"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
                     />
                   </div>
+                  <div className="assessment-form__grid">
+                    <div className="assessment-form__field">
+                      <label className="assessment-form__label">
+                        Parent&apos;s Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={formData.parentName}
+                        onChange={(e) =>
+                          setFormData({ ...formData, parentName: e.target.value })
+                        }
+                        className="assessment-form__input"
+                        placeholder="e.g. Sarah Johnson"
+                      />
+                    </div>
 
-                  <div className="assessment-form__field">
-                    <label className="assessment-form__label">Email *</label>
-                    <input
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      className="assessment-form__input"
-                      placeholder="e.g. sarah@email.com"
-                    />
-                  </div>
+                    <div className="assessment-form__field">
+                      <label className="assessment-form__label">Email *</label>
+                      <input
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        className="assessment-form__input"
+                        placeholder="e.g. sarah@email.com"
+                      />
+                    </div>
 
-                  <div className="assessment-form__field">
-                    <label className="assessment-form__label">
-                      Phone Number *
-                    </label>
-                    <input
-                      type="tel"
-                      required
-                      value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
-                      className="assessment-form__input"
-                      placeholder="e.g. 0412 345 678"
-                    />
-                  </div>
+                    <div className="assessment-form__field">
+                      <label className="assessment-form__label">
+                        Phone Number *
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({ ...formData, phone: e.target.value })
+                        }
+                        className="assessment-form__input"
+                        placeholder="e.g. 0412 345 678"
+                      />
+                    </div>
 
-                  <div className="assessment-form__field">
-                    <label className="assessment-form__label">
-                      Child&apos;s {regConfig.yearLabel} Level *
-                    </label>
-                    <select
-                      required
-                      value={formData.yearLevel}
-                      onChange={(e) =>
-                        setFormData({ ...formData, yearLevel: e.target.value })
-                      }
-                      className="assessment-form__select"
-                    >
-                      <option value="" disabled>
-                        Select {regConfig.yearLabel} Level
-                      </option>
-                      {yearLevels.map((level) => (
-                        <option key={level} value={level}>
-                          {level}
+                    <div className="assessment-form__field">
+                      <label className="assessment-form__label">
+                        Child&apos;s {regConfig.yearLabel} Level *
+                      </label>
+                      <select
+                        required
+                        value={formData.yearLevel}
+                        onChange={(e) =>
+                          setFormData({ ...formData, yearLevel: e.target.value })
+                        }
+                        className="assessment-form__select"
+                      >
+                        <option value="" disabled>
+                          Select {regConfig.yearLabel} Level
                         </option>
-                      ))}
-                    </select>
-                  </div>
+                        {yearLevels.map((level) => (
+                          <option key={level} value={level}>
+                            {level}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
 
-                  {isIndia && (
                     <div className="assessment-form__field">
                       <label className="assessment-form__label">
                         Curriculum Board *
@@ -659,49 +706,47 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
                         <option value="ICSE">ICSE</option>
                       </select>
                     </div>
-                  )}
 
-                  <div className="assessment-form__field">
-                    <label className="assessment-form__label">Subject *</label>
-                    <select
-                      required
-                      value={formData.subject}
-                      onChange={(e) =>
-                        setFormData({ ...formData, subject: e.target.value })
-                      }
-                      className="assessment-form__select"
-                    >
-                      <option value="" disabled>
-                        Select Subject
-                      </option>
-                      {subjectsList.map((subj) => (
-                        <option key={subj} value={subj}>
-                          {subj}
+                    <div className="assessment-form__field">
+                      <label className="assessment-form__label">Subject *</label>
+                      <select
+                        required
+                        value={formData.subject}
+                        onChange={(e) =>
+                          setFormData({ ...formData, subject: e.target.value })
+                        }
+                        className="assessment-form__select"
+                      >
+                        <option value="" disabled>
+                          Select Subject
                         </option>
-                      ))}
-                    </select>
+                        {subjectsList.map((subj) => (
+                          <option key={subj} value={subj}>
+                            {subj}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div className="assessment-form__field">
+                      <label className="assessment-form__label">
+                        Preferred Day/Time
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.preferredTime}
+                        onChange={(e) =>
+                          setFormData({
+                            ...formData,
+                            preferredTime: e.target.value,
+                          })
+                        }
+                        className="assessment-form__input"
+                        placeholder="e.g. Saturday 10am"
+                      />
+                    </div>
                   </div>
 
-                  <div className="assessment-form__field">
-                    <label className="assessment-form__label">
-                      Preferred Day/Time
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.preferredTime}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          preferredTime: e.target.value,
-                        })
-                      }
-                      className="assessment-form__input"
-                      placeholder="e.g. Saturday 10am"
-                    />
-                  </div>
-                </div>
-
-                {isIndia && (
                   <div className="assessment-form__checkbox-field" style={{ marginTop: "12px", marginBottom: "16px" }}>
                     <label style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", cursor: "pointer", color: "#4b5563" }}>
                       <input
@@ -715,18 +760,18 @@ export default function FreeAssessmentView({ region }: { region: RegionCode }) {
                       <span>I agree to receive diagnostic assessment updates on WhatsApp (optional).</span>
                     </label>
                   </div>
-                )}
 
-                <button type="submit" className="assessment-form__submit" disabled={submitting}>
-                  <Send size={16} />
-                  {submitting ? "Sending..." : "Book My Free Assessment"}
-                </button>
-                {submitted && (
-                  <p style={{ color: "#22C55E", textAlign: "center", marginTop: "12px", fontWeight: 600 }}>
-                    Thank you! Your assessment request is in. We will contact you shortly to confirm a time.
-                  </p>
-                )}
-              </form>
+                  <button type="submit" className="assessment-form__submit" disabled={submitting}>
+                    <Send size={16} />
+                    {submitting ? "Sending..." : "Book My Free Assessment"}
+                  </button>
+                  {submitted && (
+                    <p style={{ color: "#22C55E", textAlign: "center", marginTop: "12px", fontWeight: 600 }}>
+                      Thank you! Your assessment request is in. We will contact you shortly to confirm a time.
+                    </p>
+                  )}
+                </form>
+              )}
             </div>
           </div>
         </div>

@@ -13,7 +13,10 @@ export type SubmissionType =
   | "free-trial"
   | "contact"
   | "enroll"
+  | "enrol"
   | "free-assessment"
+  | "free_assessment"
+  | "mock_test"
   | "careers"
   | "co-curricular"
   | "calendly";
@@ -23,7 +26,106 @@ export interface Submission {
   type: SubmissionType;
   timestamp: string;
   trashedAt?: string;
+  page_url?: string;
+  region?: string;
+  first_landing_page?: string;
+  referrer?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  gclid?: string;
+  device?: string;
+  is_test?: boolean;
   data: Record<string, string | number | boolean | null | undefined>;
+}
+
+export interface SubmissionAttributionInput {
+  page_url?: unknown;
+  region?: unknown;
+  first_landing_page?: unknown;
+  referrer?: unknown;
+  utm_source?: unknown;
+  utm_medium?: unknown;
+  utm_campaign?: unknown;
+  gclid?: unknown;
+  device?: unknown;
+}
+
+const VALID_REGIONS = new Set(["au", "us", "ca", "nz", "in"]);
+const VALID_DEVICES = new Set(["mobile", "tablet", "desktop"]);
+
+function clampString(val: unknown, maxLen: number): string | undefined {
+  if (typeof val !== "string") return undefined;
+  const trimmed = val.trim();
+  if (!trimmed) return undefined;
+  return trimmed.slice(0, maxLen);
+}
+
+export function sanitizeAttributionInput(
+  raw: Record<string, unknown> | null | undefined,
+  fallbackRegion = "au",
+  fallbackPageUrl?: string
+): {
+  page_url?: string;
+  region: string;
+  first_landing_page?: string;
+  referrer?: string;
+  utm_source?: string;
+  utm_medium?: string;
+  utm_campaign?: string;
+  gclid?: string;
+  device?: string;
+} {
+  const src = raw || {};
+  const rawRegion = clampString(src.region, 10)?.toLowerCase();
+  const region = rawRegion && VALID_REGIONS.has(rawRegion)
+    ? rawRegion
+    : VALID_REGIONS.has(fallbackRegion.toLowerCase())
+      ? fallbackRegion.toLowerCase()
+      : "au";
+
+  const rawDevice = clampString(src.device, 32)?.toLowerCase();
+  const device = rawDevice && VALID_DEVICES.has(rawDevice) ? rawDevice : undefined;
+
+  return {
+    page_url: clampString(src.page_url, 500) || (fallbackPageUrl ? fallbackPageUrl.slice(0, 500) : undefined),
+    region,
+    first_landing_page: clampString(src.first_landing_page, 300),
+    referrer: clampString(src.referrer, 500),
+    utm_source: clampString(src.utm_source, 150),
+    utm_medium: clampString(src.utm_medium, 150),
+    utm_campaign: clampString(src.utm_campaign, 150),
+    gclid: clampString(src.gclid, 200),
+    device,
+  };
+}
+
+export function computeIsTest(
+  data: Record<string, string | number | boolean | null | undefined>
+): boolean {
+  const nameCandidates = [data.parentName, data.fullName, data.name, data.studentName]
+    .filter((v): v is string => typeof v === "string");
+
+  if (nameCandidates.some((n) => /\btest\b/i.test(n))) {
+    return true;
+  }
+
+  const email = typeof data.email === "string" ? data.email.trim().toLowerCase() : "";
+  if (!email) return false;
+  if (email.includes("test")) return true;
+
+  const atIndex = email.lastIndexOf("@");
+  if (atIndex === -1) return false;
+  const domain = email.slice(atIndex + 1);
+
+  const testDomains = new Set<string>(["example.com"]);
+  const envDomains = process.env.TEST_EMAIL_DOMAINS || "";
+  for (const rawDomain of envDomains.split(",")) {
+    const cleaned = rawDomain.trim().toLowerCase();
+    if (cleaned) testDomains.add(cleaned);
+  }
+
+  return testDomains.has(domain);
 }
 
 export const SUBMISSIONS_KV_KEY = "submissions";
@@ -153,14 +255,28 @@ export function purgeExpired(list: Submission[]): Submission[] {
 // ─── Public Store API ────────────────────────────────────────────────────────
 export async function logSubmission(
   type: SubmissionType,
-  data: Record<string, string | number | boolean | null | undefined>
+  data: Record<string, string | number | boolean | null | undefined>,
+  attribution?: SubmissionAttributionInput
 ): Promise<Submission> {
   return withWriteLock(async () => {
     const list = purgeExpired(await read());
+    const fallbackRegion =
+      typeof data.region === "string" && data.region ? data.region : "au";
+    const normalizedAttr = sanitizeAttributionInput(
+      {
+        ...(data as Record<string, unknown>),
+        ...(attribution as Record<string, unknown>),
+      },
+      fallbackRegion
+    );
+    const isTest = computeIsTest(data);
+
     const entry: Submission = {
       id: `sub_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
       type,
       timestamp: new Date().toISOString(),
+      ...normalizedAttr,
+      is_test: isTest,
       data,
     };
     list.unshift(entry);

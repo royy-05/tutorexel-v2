@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
-import { logSubmission } from "@/lib/submissions-store";
-import { sendLeadEmail } from "@/utils/mailer";
+import { after, NextRequest, NextResponse } from "next/server";
+import { logSubmission, sanitizeAttributionInput } from "@/lib/submissions-store";
+import { sendLeadEmail, sendParentConfirmationEmail } from "@/utils/mailer";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
 import {
   isHoneypotTriggered,
@@ -43,11 +43,18 @@ export async function POST(request: NextRequest) {
       subject,
       whatsappOptIn,
       preferredTime,
+      submitType: rawSubmitType,
+      source,
       region: rawRegion,
     } = body;
 
     const region = (typeof rawRegion === "string" && rawRegion ? rawRegion : "au").toLowerCase();
     const isIndia = region === "in";
+    const resolvedSubmitType = isIndia
+      ? "free-assessment"
+      : rawSubmitType === "mock_test"
+        ? "mock_test"
+        : "free_assessment";
 
     // Server-side validation
     if (
@@ -76,18 +83,30 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Valid class/year level is required (max 100 characters)" }, { status: 400 });
     }
 
-    if (
-      !isValidLength(subject, 100) ||
-      !subject ||
-      typeof subject !== "string" ||
-      subject.trim() === ""
-    ) {
-      return NextResponse.json({ error: "Valid subject is required (max 100 characters)" }, { status: 400 });
+    if (isIndia) {
+      if (
+        !isValidLength(subject, 100) ||
+        !subject ||
+        typeof subject !== "string" ||
+        subject.trim() === ""
+      ) {
+        return NextResponse.json({ error: "Valid subject is required (max 100 characters)" }, { status: 400 });
+      }
+    } else if (!isValidLength(subject, 100)) {
+      return NextResponse.json({ error: "Subject exceeds maximum length (100 characters)" }, { status: 400 });
     }
 
     if (!isValidLength(preferredTime, 100)) {
       return NextResponse.json({ error: "Preferred time exceeds maximum length (100 characters)" }, { status: 400 });
     }
+
+    const cleanSubject = typeof subject === "string" && subject.trim() ? subject.trim() : undefined;
+
+    const attribution = sanitizeAttributionInput(
+      body,
+      region,
+      `https://www.tutorexel.com/${region === "au" ? "" : region}/free-assessment`
+    );
 
     const data: Record<string, string | number | boolean | null | undefined> = {
       region,
@@ -95,7 +114,8 @@ export async function POST(request: NextRequest) {
       email: email.trim(),
       phone: phone.trim(),
       yearLevel: yearLevel.trim(),
-      subject: subject.trim(),
+      ...(cleanSubject && { subject: cleanSubject }),
+      ...(typeof source === "string" && source.trim() && { source: source.trim().slice(0, 100) }),
       ...(board && { board: String(board).trim() }),
       ...(preferredTime && { preferredTime: String(preferredTime).trim() }),
       ...(whatsappOptIn != null && { whatsappOptIn: Boolean(whatsappOptIn) }),
@@ -103,42 +123,46 @@ export async function POST(request: NextRequest) {
       ...(isIndia && board ? { boardTag: `Board: ${board}` } : {}),
     };
 
-    // 1. Send email in isolated try/catch
-    let emailOk = false;
+    // 1. Save submission first so it is never lost on email failure
     try {
-      emailOk = await sendLeadEmail({
-        form: "free-assessment",
-        region,
-        data,
-        pageUrl: `https://www.tutorexel.com/${region === "au" ? "" : region}/free-assessment`,
-        replyTo: email.trim(),
-      });
+      await logSubmission(resolvedSubmitType, data, attribution);
     } catch (err) {
-      console.error(`[free-assessment ${region.toUpperCase()}] Failed to send lead email:`, err);
-      emailOk = false;
-    }
-
-    // 2. Save to store in isolated try/catch
-    let storedOk = false;
-    try {
-      const storePayload = {
-        ...data,
-        ...(!emailOk && { emailFailed: true }),
-      };
-      await logSubmission("free-assessment", storePayload);
-      storedOk = true;
-    } catch (err) {
-      console.error(`[free-assessment ${region.toUpperCase()}] Failed to save submission to store:`, err);
-      storedOk = false;
-    }
-
-    // Return success only if stored OR email sent
-    if (!storedOk && !emailOk) {
+      console.error(`[${resolvedSubmitType} ${region.toUpperCase()}] Failed to save submission to store:`, err);
       return NextResponse.json(
         { error: "Failed to book assessment. Please try again later." },
         { status: 500 }
       );
     }
+
+    // 2. Send admin + parent confirmation emails without blocking response
+    after(async () => {
+      try {
+        const emailOk = await sendLeadEmail({
+          form: resolvedSubmitType,
+          region,
+          data: { ...data, ...attribution },
+          pageUrl: attribution.page_url,
+          replyTo: email.trim(),
+        });
+        if (!emailOk) {
+          console.error(`[${resolvedSubmitType} ${region.toUpperCase()}] Admin lead email returned false`);
+        }
+      } catch (err) {
+        console.error(`[${resolvedSubmitType} ${region.toUpperCase()}] Failed to send lead email:`, err);
+      }
+
+      try {
+        await sendParentConfirmationEmail({
+          type: resolvedSubmitType,
+          to: email.trim(),
+          parentName: parentName.trim(),
+          region,
+          yearLevel: yearLevel.trim(),
+        });
+      } catch (err) {
+        console.error(`[${resolvedSubmitType} ${region.toUpperCase()}] Failed to send parent confirmation email:`, err);
+      }
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Image from "next/image";
 import {
   ClipboardCheck,
@@ -10,12 +11,26 @@ import {
 import { CALENDLY_URL } from "@/utils/externalLinks";
 import IndiaFreeTrialForm from "@/components/free-trial/IndiaFreeTrialForm";
 import { type RegionCode } from "@/data/regions";
+import { trackLead } from "@/lib/track";
 import "@/app/free-trial/free-trial.css";
 
 export default function FreeTrialView({ region }: { region: RegionCode }) {
   const isIn = region === "in";
   const isGrade = region === "us" || region === "ca";
   const levelLabel = isIn ? "class level" : isGrade ? "grade level" : "year level";
+
+  useEffect(() => {
+    if (isIn) return;
+    const handleMessage = (event: MessageEvent) => {
+      if (event.origin && !event.origin.includes("calendly.com")) return;
+      const payload = event.data as { event?: string } | null;
+      if (payload && typeof payload === "object" && payload.event === "calendly.event_scheduled") {
+        trackLead("trial_booking", { region });
+      }
+    };
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [isIn, region]);
 
   const trialPhases = [
     {
@@ -90,7 +105,15 @@ export default function FreeTrialView({ region }: { region: RegionCode }) {
         <div className="container">
           <div className="trial-hero__content">
             <h1 className="trial-hero__title">
-              Try TutorExel Free for One Full Hour
+              {region === "au"
+                ? "Free Online Tutoring Trial Class: 60 Minutes, No Cost"
+                : region === "us"
+                ? "Free Online Tutoring Trial Class: 60 Minutes, No Card"
+                : region === "ca"
+                ? "Free Online Tutoring Trial Class Canada: 60 Minutes"
+                : region === "nz"
+                ? "Free Online Tutoring Trial Class NZ: 60 Minutes"
+                : "Try TutorExel Free for One Full Hour"}
             </h1>
             <p className="trial-hero__subtitle">
               {isIn

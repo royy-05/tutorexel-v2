@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { logSubmission } from "@/lib/submissions-store";
+import { after, NextRequest, NextResponse } from "next/server";
+import { logSubmission, sanitizeAttributionInput } from "@/lib/submissions-store";
 import { sendLeadEmail, type LeadEmailAttachment } from "@/utils/mailer";
 import { sendCareersWebhook } from "@/utils/webhook";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
@@ -201,50 +201,57 @@ export async function POST(request: NextRequest) {
       ...(cvFileName && { cvFileName }),
     };
 
-    // 1. Send email in isolated try/catch
-    let emailOk = false;
-    try {
-      emailOk = await sendLeadEmail({
-        form: "careers-apply",
+    const attribution = sanitizeAttributionInput(
+      {
+        page_url: formData.get("page_url"),
         region,
-        data,
-        pageUrl: `https://www.tutorexel.com/${region === "au" ? "" : region}/careers/apply`,
-        replyTo: email.trim(),
-        attachments: attachments.length > 0 ? attachments : undefined,
-      });
-    } catch (err) {
-      console.error(`[careers-apply ${region.toUpperCase()}] Failed to send lead email:`, err);
-      emailOk = false;
-    }
+        first_landing_page: formData.get("first_landing_page"),
+        referrer: formData.get("referrer"),
+        utm_source: formData.get("utm_source"),
+        utm_medium: formData.get("utm_medium"),
+        utm_campaign: formData.get("utm_campaign"),
+        gclid: formData.get("gclid"),
+        device: formData.get("device"),
+      },
+      region,
+      `https://www.tutorexel.com/${region === "au" ? "" : region}/careers/apply`
+    );
 
-    // 2. Save to store in isolated try/catch
-    let storedOk = false;
+    // 1. Save submission first so it is never lost on email failure
     try {
-      const storePayload = {
-        ...data,
-        ...(!emailOk && { emailFailed: true }),
-      };
-      await logSubmission("careers", storePayload);
-      storedOk = true;
+      await logSubmission("careers", data, attribution);
     } catch (err) {
       console.error(`[careers-apply ${region.toUpperCase()}] Failed to save submission to store:`, err);
-      storedOk = false;
-    }
-
-    // 3. Call webhook in isolated try/catch
-    try {
-      await sendCareersWebhook(data);
-    } catch (err) {
-      console.error(`[careers-apply ${region.toUpperCase()}] Failed to call webhook:`, err);
-    }
-
-    // Return success only if stored OR email sent
-    if (!storedOk && !emailOk) {
       return NextResponse.json(
         { error: "Failed to submit application. Please try again later." },
         { status: 500 }
       );
     }
+
+    // 2. Send email + webhook without blocking response
+    after(async () => {
+      try {
+        const emailOk = await sendLeadEmail({
+          form: "careers-apply",
+          region,
+          data: { ...data, ...attribution },
+          pageUrl: attribution.page_url,
+          replyTo: email.trim(),
+          attachments: attachments.length > 0 ? attachments : undefined,
+        });
+        if (!emailOk) {
+          console.error(`[careers-apply ${region.toUpperCase()}] Admin lead email returned false`);
+        }
+      } catch (err) {
+        console.error(`[careers-apply ${region.toUpperCase()}] Failed to send lead email:`, err);
+      }
+
+      try {
+        await sendCareersWebhook({ ...data, ...attribution });
+      } catch (err) {
+        console.error(`[careers-apply ${region.toUpperCase()}] Failed to call webhook:`, err);
+      }
+    });
 
     return NextResponse.json({ success: true, cvReceived: attachments.length > 0 });
   } catch (error) {

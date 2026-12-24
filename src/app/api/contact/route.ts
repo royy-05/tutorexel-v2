@@ -1,6 +1,6 @@
-import { NextRequest, NextResponse } from "next/server";
-import { logSubmission } from "@/lib/submissions-store";
-import { sendLeadEmail } from "@/utils/mailer";
+import { after, NextRequest, NextResponse } from "next/server";
+import { logSubmission, sanitizeAttributionInput } from "@/lib/submissions-store";
+import { sendLeadEmail, sendParentConfirmationEmail } from "@/utils/mailer";
 import { sendContactWebhook } from "@/utils/webhook";
 import { processContactLead } from "@/utils/ghl-automation";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
@@ -71,92 +71,121 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: isIndia ? "A valid 10-digit Indian mobile number is required (+91)" : "A valid phone number is required (7 to 20 digits or symbols)" }, { status: 400 });
     }
 
-    if (!isValidLength(childName, 100)) {
-      return NextResponse.json({ error: "Child name exceeds maximum length (100 characters)" }, { status: 400 });
+    if (!isIndia) {
+      if (!message || typeof message !== "string" || message.trim() === "") {
+        return NextResponse.json({ error: "A message is required" }, { status: 400 });
+      }
+      if (!isValidLength(message, 2000)) {
+        return NextResponse.json({ error: "Message exceeds maximum length (2000 characters)" }, { status: 400 });
+      }
+    } else {
+      if (!isValidLength(childName, 100)) {
+        return NextResponse.json({ error: "Child name exceeds maximum length (100 characters)" }, { status: 400 });
+      }
+
+      if (!isValidLength(yearLevel, 100)) {
+        return NextResponse.json({ error: "Year/class level exceeds maximum length (100 characters)" }, { status: 400 });
+      }
+
+      if (!isValidLength(hearAbout, 200)) {
+        return NextResponse.json({ error: "Referral source exceeds maximum length (200 characters)" }, { status: 400 });
+      }
+
+      if (!isValidLength(message, 2000)) {
+        return NextResponse.json({ error: "Message exceeds maximum length (2000 characters)" }, { status: 400 });
+      }
     }
 
-    if (!isValidLength(yearLevel, 100)) {
-      return NextResponse.json({ error: "Year/class level exceeds maximum length (100 characters)" }, { status: 400 });
-    }
+    const data: Record<string, string | number | boolean | null | undefined> = isIndia
+      ? {
+          region,
+          parentName: parentName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          ...(childName && { childName: String(childName).trim() }),
+          ...(yearLevel && { yearLevel: String(yearLevel).trim() }),
+          ...(board && { board: String(board).trim() }),
+          ...(whatsappOptIn != null && { whatsappOptIn: Boolean(whatsappOptIn) }),
+          marketTag: "Market: India",
+          ...(board ? { boardTag: `Board: ${board}` } : {}),
+          ...(interests && {
+            interests: Array.isArray(interests) ? interests.join(", ") : String(interests),
+          }),
+          ...(hearAbout && { hearAbout: String(hearAbout).trim() }),
+          ...(message && { message: String(message).trim() }),
+        }
+      : {
+          region,
+          parentName: parentName.trim(),
+          email: email.trim(),
+          phone: phone.trim(),
+          message: String(message).trim(),
+        };
 
-    if (!isValidLength(hearAbout, 200)) {
-      return NextResponse.json({ error: "Referral source exceeds maximum length (200 characters)" }, { status: 400 });
-    }
-
-    if (!isValidLength(message, 2000)) {
-      return NextResponse.json({ error: "Message exceeds maximum length (2000 characters)" }, { status: 400 });
-    }
-
-    const data: Record<string, string | number | boolean | null | undefined> = {
+    const attribution = sanitizeAttributionInput(
+      body,
       region,
-      parentName: parentName.trim(),
-      email: email.trim(),
-      phone: phone.trim(),
-      ...(childName && { childName: String(childName).trim() }),
-      ...(yearLevel && { yearLevel: String(yearLevel).trim() }),
-      ...(board && { board: String(board).trim() }),
-      ...(whatsappOptIn != null && { whatsappOptIn: Boolean(whatsappOptIn) }),
-      ...(isIndia && { marketTag: "Market: India" }),
-      ...(isIndia && board ? { boardTag: `Board: ${board}` } : {}),
-      ...(interests && {
-        interests: Array.isArray(interests) ? interests.join(", ") : String(interests),
-      }),
-      ...(hearAbout && { hearAbout: String(hearAbout).trim() }),
-      ...(message && { message: String(message).trim() }),
-    };
+      `https://www.tutorexel.com/${region === "au" ? "" : region}/contact`
+    );
 
-    // Run GHL processing in background
-    processContactLead({
-      parentName: parentName.trim(),
-      email: email.trim(),
-      region,
-      board: board ? String(board).trim() : undefined,
-      whatsappOptIn: Boolean(whatsappOptIn),
-    }).catch((err) => console.error("[contact] GHL error:", err));
-
-    // 1. Send email in isolated try/catch
-    let emailOk = false;
+    // 1. Save submission first so it is never lost on email failure
     try {
-      emailOk = await sendLeadEmail({
-        form: "contact",
-        region,
-        data,
-        pageUrl: `https://www.tutorexel.com/${region === "au" ? "" : region}/contact`,
-        replyTo: email.trim(),
-      });
-    } catch (err) {
-      console.error(`[contact ${region.toUpperCase()}] Failed to send lead email:`, err);
-      emailOk = false;
-    }
-
-    // 2. Save to store in isolated try/catch
-    let storedOk = false;
-    try {
-      const storePayload = {
-        ...data,
-        ...(!emailOk && { emailFailed: true }),
-      };
-      await logSubmission("contact", storePayload);
-      storedOk = true;
+      await logSubmission("contact", data, attribution);
     } catch (err) {
       console.error(`[contact ${region.toUpperCase()}] Failed to save submission to store:`, err);
-      storedOk = false;
-    }
-
-    // 3. Call webhook in isolated try/catch
-    try {
-      await sendContactWebhook(data);
-    } catch (err) {
-      console.error(`[contact ${region.toUpperCase()}] Failed to call webhook:`, err);
-    }
-
-    // Return success only if stored OR email sent
-    if (!storedOk && !emailOk) {
       return NextResponse.json(
         { error: "Failed to process enquiry. Please try again later." },
         { status: 500 }
       );
     }
+
+    // 2. Run GHL + webhook + emails without blocking the response
+    after(async () => {
+      try {
+        await processContactLead({
+          parentName: parentName.trim(),
+          email: email.trim(),
+          region,
+          skipEmail: true,
+          ...(isIndia && board ? { board: String(board).trim() } : {}),
+          ...(isIndia && whatsappOptIn != null ? { whatsappOptIn: Boolean(whatsappOptIn) } : {}),
+        });
+      } catch (err) {
+        console.error("[contact] GHL error:", err);
+      }
+
+      try {
+        const emailOk = await sendLeadEmail({
+          form: "contact",
+          region,
+          data: { ...data, ...attribution },
+          pageUrl: attribution.page_url,
+          replyTo: email.trim(),
+        });
+        if (!emailOk) {
+          console.error(`[contact ${region.toUpperCase()}] Admin lead email returned false`);
+        }
+      } catch (err) {
+        console.error(`[contact ${region.toUpperCase()}] Failed to send lead email:`, err);
+      }
+
+      try {
+        await sendParentConfirmationEmail({
+          type: "contact",
+          to: email.trim(),
+          parentName: parentName.trim(),
+          region,
+        });
+      } catch (err) {
+        console.error(`[contact ${region.toUpperCase()}] Failed to send parent confirmation email:`, err);
+      }
+
+      try {
+        await sendContactWebhook({ ...data, ...attribution });
+      } catch (err) {
+        console.error(`[contact ${region.toUpperCase()}] Failed to call webhook:`, err);
+      }
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

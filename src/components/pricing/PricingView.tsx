@@ -564,24 +564,26 @@ function PricingContent({ region }: { region: RegionCode }) {
             <h1 className="pricing-banner__title">
               {isAu ? (
                 <>
-                  Clear, Fair{" "}
-                  <span className="pricing-banner__title-highlight">Pricing</span>{" "}
-                  for Australian Families
+                  Tutoring Prices Australia:{" "}
+                  <span className="pricing-banner__title-highlight">About A$23 per Hour</span>, No Lock-In
                 </>
               ) : isUs ? (
                 <>
-                  Clear, Fair{" "}
-                  <span className="pricing-banner__title-highlight">Pricing</span>{" "}
+                  Online Tutoring Prices:{" "}
+                  <span className="pricing-banner__title-highlight">$84/Month</span>, About $21 an Hour{" "}
                   <span className="pricing-banner__title-star">
                     <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
                   </span>
                 </>
               ) : isCa ? (
-                CA_PRICING_COPY.hero.title
+                <>
+                  Tutoring Prices Canada:{" "}
+                  <span className="pricing-banner__title-highlight">About C$23 per Hour</span>, No Lock-In
+                </>
               ) : isNz ? (
                 <>
-                  Clear, Fair{" "}
-                  <span className="pricing-banner__title-highlight">Pricing</span>{" "}
+                  Online Tutoring Prices NZ:{" "}
+                  <span className="pricing-banner__title-highlight">NZ$100/Month</span>, 4 Live Lessons{" "}
                   <span className="pricing-banner__title-star">
                     <Image src="/images/banner/Vector-2.webp" alt="" aria-hidden="true" width={20} height={20} />
                   </span>

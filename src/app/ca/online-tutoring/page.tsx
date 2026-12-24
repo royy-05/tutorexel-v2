@@ -140,7 +140,7 @@ export default function CaOnlineTutoringCitiesPage() {
             Live online lessons for every Canadian province
           </span>
           <h1 className="hub-title">
-            Online Tutoring for Families <span className="grad">Across Canada</span>
+            Tutors for Kids Near Me: <span className="grad">Online Tutoring</span> Across Canada
           </h1>
           <p className="hub-sub">
             Live math, English and science lessons for Grades 2 to 10, matched to your province.

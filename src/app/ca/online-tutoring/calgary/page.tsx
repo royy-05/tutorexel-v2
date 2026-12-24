@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./calgary.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -248,7 +249,7 @@ export default function CaCalgaryCityPage() {
             <div>
               <h2 id="sH">Subjects for Calgary students</h2>
               <p className="muted">
-                Every lesson follows the Alberta Programs of Study, pitched at your child’s level.
+                Every lesson follows the Alberta Programs of Study, pitched at your childâ€™s level.
               </p>
             </div>
           </div>
@@ -853,7 +854,7 @@ export default function CaCalgaryCityPage() {
                 <span className="cp-txt">
                   <b>Toronto</b>
                   <span>
-                    ON · <span data-tz="America/Toronto">--:--</span>
+                    ON Â· <span data-tz="America/Toronto">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -890,7 +891,7 @@ export default function CaCalgaryCityPage() {
                 <span className="cp-txt">
                   <b>Ottawa</b>
                   <span>
-                    ON · <span data-tz="America/Toronto">--:--</span>
+                    ON Â· <span data-tz="America/Toronto">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -927,7 +928,7 @@ export default function CaCalgaryCityPage() {
                 <span className="cp-txt">
                   <b>Mississauga</b>
                   <span>
-                    ON · <span data-tz="America/Toronto">--:--</span>
+                    ON Â· <span data-tz="America/Toronto">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -964,7 +965,7 @@ export default function CaCalgaryCityPage() {
                 <span className="cp-txt">
                   <b>Vancouver</b>
                   <span>
-                    BC · <span data-tz="America/Vancouver">--:--</span>
+                    BC Â· <span data-tz="America/Vancouver">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1001,7 +1002,7 @@ export default function CaCalgaryCityPage() {
                 <span className="cp-txt">
                   <b>Edmonton</b>
                   <span>
-                    AB · <span data-tz="America/Edmonton">--:--</span>
+                    AB Â· <span data-tz="America/Edmonton">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1023,6 +1024,7 @@ export default function CaCalgaryCityPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="ca" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

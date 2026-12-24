@@ -7,7 +7,9 @@ import { createBlogPostingSchema, createBreadcrumbSchema } from "@/utils/schema"
 import {
   getPostBySlugAndRegion,
   getRelatedPosts,
+  resolveCrossRegionBlogRedirect,
 } from "@/lib/blog-data";
+import { type Region } from "@/utils/seo";
 import { getPostImageUrl } from "@/sanity/image";
 import BlogArticleView from "@/components/blog/BlogArticleView";
 import { blogs as localBlogs } from "@/data/blogs";
@@ -27,10 +29,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlugAndRegion(slug, "us");
   if (!post) {
+    const cross = await resolveCrossRegionBlogRedirect(slug, "us");
+    if (cross) {
+      return {
+        title: "Redirecting... | TutorExel",
+        robots: NOINDEX_ROBOTS,
+        alternates: await getBlogAlternates(slug, cross.region as Region),
+      };
+    }
     const auPost = await getPostBySlugAndRegion(slug, "au");
     if (auPost) {
       return {
         title: `${auPost.title} | TutorExel`,
+        robots: NOINDEX_ROBOTS,
+        alternates: await getBlogAlternates(slug, "au"),
       };
     }
     return { title: "Post Not Found | TutorExel" };
@@ -81,6 +93,10 @@ export default async function BlogPostPage({ params }: Props) {
   const post = await getPostBySlugAndRegion(slug, "us");
 
   if (!post) {
+    const cross = await resolveCrossRegionBlogRedirect(slug, "us");
+    if (cross) {
+      permanentRedirect(cross.path);
+    }
     const auPost = await getPostBySlugAndRegion(slug, "au");
     if (auPost) {
       permanentRedirect(`/blog/${slug}`);

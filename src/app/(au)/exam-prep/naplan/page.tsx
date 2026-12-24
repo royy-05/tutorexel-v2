@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./naplan.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -140,7 +141,7 @@ export default function NaplanPreparationPage() {
               Years 3, 5, 7 and 9
             </span>
             <h1 className="hub-title">
-              Online <span className="grad">NAPLAN Preparation</span> for Australian Students
+              <span className="grad">NAPLAN Tutoring</span> Online: Years 3, 5, 7, 9 Prep for 2027
             </h1>
             <p className="hub-sub">
               Help your child feel calm and ready for NAPLAN in Years 3, 5, 7 and 9. Live online
@@ -697,7 +698,7 @@ export default function NaplanPreparationPage() {
             </div>
             <div className="qcard">
               <span className="q-tag">Try a sample question</span>
-              <p className="q-text">Solve for x: 2x − 6 = 14</p>
+              <p className="q-text">Solve for x: 2x âˆ’ 6 = 14</p>
               <div className="qopts">
                 <button className="qopt" data-ok="0">
                   <span className="qk">A</span>5
@@ -977,6 +978,7 @@ export default function NaplanPreparationPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="au" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

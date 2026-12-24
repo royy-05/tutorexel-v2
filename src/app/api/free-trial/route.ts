@@ -1,5 +1,5 @@
-import { NextRequest, NextResponse } from "next/server";
-import { logSubmission } from "@/lib/submissions-store";
+import { after, NextRequest, NextResponse } from "next/server";
+import { logSubmission, sanitizeAttributionInput } from "@/lib/submissions-store";
 import { sendLeadEmail } from "@/utils/mailer";
 import { processTrialLead } from "@/utils/ghl-automation";
 import { rateLimit, clientIp } from "@/lib/rate-limit";
@@ -49,6 +49,7 @@ export async function POST(request: NextRequest) {
 
     const region = (typeof rawRegion === "string" && rawRegion ? rawRegion : "au").toLowerCase();
     const isIndia = region === "in";
+    const attribution = sanitizeAttributionInput(body as Record<string, unknown>, region);
 
     // Server-side validation
     if (
@@ -100,53 +101,45 @@ export async function POST(request: NextRequest) {
       ...(isIndia && board ? { boardTag: `Board: ${board}` } : {}),
     };
 
-    // Run GHL processing in background
-    processTrialLead({
-      parentName: parentName.trim(),
-      email: email.trim(),
-      yearLevel: yearLevel.trim(),
-      subject: subject.trim(),
-      region,
-      board: board ? String(board).trim() : undefined,
-      whatsappOptIn: Boolean(whatsappOptIn),
-    }).catch((err) => console.error("[free-trial] GHL error:", err));
-
-    // 1. Send email in isolated try/catch
-    let emailOk = false;
+    // 1. Save to store first
     try {
-      emailOk = await sendLeadEmail({
-        form: "free-trial",
-        region,
-        data,
-        pageUrl: `https://www.tutorexel.com/${region === "au" ? "" : region}/free-trial`,
-        replyTo: email.trim(),
-      });
-    } catch (err) {
-      console.error(`[free-trial ${region.toUpperCase()}] Failed to send lead email:`, err);
-      emailOk = false;
-    }
-
-    // 2. Save to store in isolated try/catch
-    let storedOk = false;
-    try {
-      const storePayload = {
-        ...data,
-        ...(!emailOk && { emailFailed: true }),
-      };
-      await logSubmission("free-trial", storePayload);
-      storedOk = true;
+      await logSubmission("free-trial", data, attribution);
     } catch (err) {
       console.error(`[free-trial ${region.toUpperCase()}] Failed to save submission to store:`, err);
-      storedOk = false;
-    }
-
-    // Return success only if stored OR email sent
-    if (!storedOk && !emailOk) {
       return NextResponse.json(
         { error: "Failed to book trial. Please try again later." },
         { status: 500 }
       );
     }
+
+    // 2. Run email + GHL processing in background without blocking
+    after(async () => {
+      try {
+        await sendLeadEmail({
+          form: "free-trial",
+          region,
+          data,
+          pageUrl: `https://www.tutorexel.com/${region === "au" ? "" : region}/free-trial`,
+          replyTo: email.trim(),
+        });
+      } catch (err) {
+        console.error(`[free-trial ${region.toUpperCase()}] Failed to send lead email:`, err);
+      }
+
+      try {
+        await processTrialLead({
+          parentName: parentName.trim(),
+          email: email.trim(),
+          yearLevel: yearLevel.trim(),
+          subject: subject.trim(),
+          region,
+          board: board ? String(board).trim() : undefined,
+          whatsappOptIn: Boolean(whatsappOptIn),
+        });
+      } catch (err) {
+        console.error("[free-trial] GHL error:", err);
+      }
+    });
 
     return NextResponse.json({ success: true });
   } catch (error) {

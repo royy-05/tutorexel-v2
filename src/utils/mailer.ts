@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { MERITHUB_ASSESSMENT_URL } from "@/lib/constants";
 
 export interface SmtpConfig {
   host: string;
@@ -181,6 +182,105 @@ export async function sendLeadEmail(payload: LeadEmailPayload): Promise<boolean>
   } catch (err) {
     console.error(
       `[Mailer] Failed to send lead email for ${formName} (${region}):`,
+      err instanceof Error ? err.message : err
+    );
+    return false;
+  }
+}
+
+export async function sendParentConfirmationEmail(params: {
+  type: "free_assessment" | "free-assessment" | "mock_test" | "contact";
+  to: string;
+  parentName: string;
+  region?: string;
+  yearLevel?: string;
+}): Promise<boolean> {
+  const toClean = stripHeaderInjection(params.to || "").trim();
+  if (!EMAIL_REGEX.test(toClean)) {
+    return false;
+  }
+
+  const missing: string[] = [];
+  if (!process.env.SMTP_HOST?.trim()) missing.push("SMTP_HOST");
+  if (!process.env.SMTP_USER?.trim()) missing.push("SMTP_USER");
+  if (!process.env.SMTP_PASS?.trim()) missing.push("SMTP_PASS");
+  if (missing.length > 0) {
+    console.error(
+      `[Mailer] Cannot send parent confirmation for ${params.type}: missing ${missing.join(", ")}`
+    );
+    return false;
+  }
+
+  const transporter = createTransporter();
+  if (!transporter) return false;
+
+  const config = getSmtpConfig();
+  const rawFromName = process.env.EMAIL_FROM_NAME || "TutorExel";
+  const fromName = stripHeaderInjection(rawFromName).trim() || "TutorExel";
+  const fromAddress = `${fromName} <${config.user}>`;
+  const firstName = escapeHtml((params.parentName || "there").trim().split(/\s+/)[0] || "there");
+
+  const isAssessmentOrMock =
+    params.type === "free_assessment" ||
+    params.type === "free-assessment" ||
+    params.type === "mock_test";
+
+  const isMock = params.type === "mock_test";
+  const subject = isMock
+    ? "Your Free Mock Test Link - TutorExel"
+    : isAssessmentOrMock
+      ? "Your Free Assessment Link - TutorExel"
+      : "We Received Your Enquiry - TutorExel";
+
+  const ctaLabel = isMock ? "Start Your Free Mock Test" : "Take Your Free Assessment Test";
+  const yearNote = params.yearLevel ? ` (${escapeHtml(params.yearLevel)})` : "";
+
+  const html = isAssessmentOrMock
+    ? `<div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:600px;margin:0 auto;color:#1a2e3b;">
+  <div style="background:#1a2e3b;padding:28px 32px;border-radius:12px 12px 0 0;">
+    <h1 style="color:#ffffff;font-size:22px;margin:0;">TutorExel</h1>
+    <p style="color:rgba(255,255,255,.75);font-size:13px;margin:6px 0 0;">Online Tutoring</p>
+  </div>
+  <div style="background:#ffffff;padding:28px 32px;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 12px 12px;">
+    <h2 style="font-size:20px;margin:0 0 14px;color:#1a2e3b;">Thank You, ${firstName}!</h2>
+    <p style="font-size:15px;line-height:1.6;color:#4b5563;">We have received your request${yearNote}. You can open your free ${isMock ? "mock test" : "assessment test"} right now using the button below:</p>
+    <div style="margin:24px 0;">
+      <a href="${escapeHtml(MERITHUB_ASSESSMENT_URL)}" style="display:inline-block;background:#FF6B35;color:#ffffff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px;">${ctaLabel}</a>
+    </div>
+    <p style="font-size:13px;line-height:1.5;color:#6b7280;">If the button does not open, copy this link: ${escapeHtml(MERITHUB_ASSESSMENT_URL)}</p>
+    <p style="font-size:14px;line-height:1.6;color:#4b5563;margin-top:20px;">Our team will follow up within 24 hours if you have any questions. Reply to this email anytime.</p>
+    <p style="font-size:14px;color:#4b5563;margin-top:20px;">Warm regards,<br><strong>The TutorExel Team</strong></p>
+  </div>
+</div>`
+    : `<div style="font-family:-apple-system,BlinkMacSystemFont,sans-serif;max-width:600px;margin:0 auto;color:#1a2e3b;">
+  <div style="background:#1a2e3b;padding:28px 32px;border-radius:12px 12px 0 0;">
+    <h1 style="color:#ffffff;font-size:22px;margin:0;">TutorExel</h1>
+    <p style="color:rgba(255,255,255,.75);font-size:13px;margin:6px 0 0;">Online Tutoring</p>
+  </div>
+  <div style="background:#ffffff;padding:28px 32px;border:1px solid #e5e7eb;border-top:none;border-radius:0 0 12px 12px;">
+    <h2 style="font-size:20px;margin:0 0 14px;color:#1a2e3b;">Thanks for Reaching Out, ${firstName}!</h2>
+    <p style="font-size:15px;line-height:1.6;color:#4b5563;">We have received your enquiry and our team will reply within 24 hours.</p>
+    <p style="font-size:14px;color:#4b5563;margin-top:20px;">Warm regards,<br><strong>The TutorExel Team</strong></p>
+  </div>
+</div>`;
+
+  const text = isAssessmentOrMock
+    ? `Thank you, ${params.parentName}!\n\nYou can start your free ${isMock ? "mock test" : "assessment test"} here:\n${MERITHUB_ASSESSMENT_URL}\n\nOur team will follow up within 24 hours.\n\nWarm regards,\nThe TutorExel Team`
+    : `Thanks for reaching out, ${params.parentName}!\n\nWe have received your enquiry and will reply within 24 hours.\n\nWarm regards,\nThe TutorExel Team`;
+
+  try {
+    await transporter.sendMail({
+      from: fromAddress,
+      to: toClean,
+      replyTo: "info@tutorexel.com",
+      subject: stripHeaderInjection(subject),
+      text,
+      html,
+    });
+    return true;
+  } catch (err) {
+    console.error(
+      `[Mailer] Failed to send parent confirmation email (${params.type}) to ${toClean}:`,
       err instanceof Error ? err.message : err
     );
     return false;

@@ -4,6 +4,7 @@ import { buildMetadata } from "@/utils/seo";
 import Link from "next/link";
 
 import ExamPrepInteractions from "@/components/exam-prep/ExamPrepInteractions";
+import TemplateTrustBlocks from "@/components/shared/TemplateTrustBlocks";
 import "./miami.css";
 
 export const metadata: Metadata = buildMetadata({
@@ -936,7 +937,7 @@ export default function UsMiamiCityPage() {
                 <span className="cp-txt">
                   <b>New York</b>
                   <span>
-                    NY · <span data-tz="America/New_York">--:--</span>
+                    NY Â· <span data-tz="America/New_York">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -973,7 +974,7 @@ export default function UsMiamiCityPage() {
                 <span className="cp-txt">
                   <b>Los Angeles</b>
                   <span>
-                    CA · <span data-tz="America/Los_Angeles">--:--</span>
+                    CA Â· <span data-tz="America/Los_Angeles">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1010,7 +1011,7 @@ export default function UsMiamiCityPage() {
                 <span className="cp-txt">
                   <b>San Diego</b>
                   <span>
-                    CA · <span data-tz="America/Los_Angeles">--:--</span>
+                    CA Â· <span data-tz="America/Los_Angeles">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1047,7 +1048,7 @@ export default function UsMiamiCityPage() {
                 <span className="cp-txt">
                   <b>San Jose</b>
                   <span>
-                    CA · <span data-tz="America/Los_Angeles">--:--</span>
+                    CA Â· <span data-tz="America/Los_Angeles">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1084,7 +1085,7 @@ export default function UsMiamiCityPage() {
                 <span className="cp-txt">
                   <b>Chicago</b>
                   <span>
-                    IL · <span data-tz="America/Chicago">--:--</span>
+                    IL Â· <span data-tz="America/Chicago">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1121,7 +1122,7 @@ export default function UsMiamiCityPage() {
                 <span className="cp-txt">
                   <b>Houston</b>
                   <span>
-                    TX · <span data-tz="America/Chicago">--:--</span>
+                    TX Â· <span data-tz="America/Chicago">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1158,7 +1159,7 @@ export default function UsMiamiCityPage() {
                 <span className="cp-txt">
                   <b>Dallas</b>
                   <span>
-                    TX · <span data-tz="America/Chicago">--:--</span>
+                    TX Â· <span data-tz="America/Chicago">--:--</span>
                   </span>
                 </span>
                 <span className="cp-go">
@@ -1180,6 +1181,7 @@ export default function UsMiamiCityPage() {
           </div>
         </div>
       </section>
+      <TemplateTrustBlocks region="us" includeTestimonials />
       <section className="final">
         <div className="wrap">
           <div className="final-card">

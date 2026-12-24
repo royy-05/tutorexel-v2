@@ -2,7 +2,7 @@ import { SubjectCopyData } from "./subject-copy-types";
 
 export const usGrade2EnglishCopy: SubjectCopyData = {
   "hero": {
-    "h1": "2nd Grade English Tutoring in the USA",
+    "h1": "2nd Grade Reading Tutor Online: ELA Help",
     "subheading": "2nd Grade English Tutoring, Common Core",
     "text": "40 structured online sessions covering the full 2nd grade Common Core English Language Arts standards. Delivered live in personalized 1-on-1 or small group classes by qualified tutors.",
     "primaryCtaText": "Try a Free 2nd Grade Lesson",

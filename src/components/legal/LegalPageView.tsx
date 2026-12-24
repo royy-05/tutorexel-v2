@@ -156,10 +156,36 @@ export default function LegalPageView({
         <div className="container">
           <div className="legal-hero__content">
             <h1 className="legal-hero__title">
-              <span className="legal-hero__title-highlight">
-                {copy.hero.titleHighlight}
-              </span>
-              {copy.hero.titleRest}
+              {region !== "in" && pageType === "refund" ? (
+                <>
+                  <span className="legal-hero__title-highlight">Refund</span>{" "}
+                  {region === "ca"
+                    ? "and Cancellation Policy: Online Tutoring, Canada"
+                    : region === "nz"
+                    ? "and Cancellation Policy: Online Tutoring, NZ"
+                    : region === "us"
+                    ? "and Cancellation Policy: Online Tutoring, USA"
+                    : "and Cancellation Policy: Online Tutoring Plans"}
+                </>
+              ) : region !== "in" && pageType === "terms" ? (
+                <>
+                  <span className="legal-hero__title-highlight">Terms</span>{" "}
+                  {region === "us"
+                    ? "and Conditions: Online Tutoring, USA"
+                    : region === "ca"
+                    ? "and Conditions: Online Tutoring, Canada"
+                    : region === "nz"
+                    ? "and Conditions: Online Tutoring, New Zealand"
+                    : "and Conditions: Online Tutoring and Music Lessons"}
+                </>
+              ) : (
+                <>
+                  <span className="legal-hero__title-highlight">
+                    {copy.hero.titleHighlight}
+                  </span>
+                  {copy.hero.titleRest}
+                </>
+              )}
             </h1>
             <p className="legal-hero__subtitle">{copy.hero.subtitle}</p>
           </div>

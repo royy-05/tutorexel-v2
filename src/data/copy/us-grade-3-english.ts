@@ -2,7 +2,7 @@ import { SubjectCopyData } from "./subject-copy-types";
 
 export const usGrade3EnglishCopy: SubjectCopyData = {
   "hero": {
-    "h1": "3rd Grade English Tutoring in the USA",
+    "h1": "3rd Grade Reading Tutor Online: ELA Help",
     "subheading": "3rd Grade English Tutoring, Common Core",
     "text": "40 structured online sessions covering the full 3rd grade Common Core English Language Arts standards. Delivered live in personalized 1-on-1 or small group classes by qualified tutors.",
     "primaryCtaText": "Try a Free 3rd Grade Lesson",

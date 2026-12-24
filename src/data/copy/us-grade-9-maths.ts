@@ -2,7 +2,7 @@ import { SubjectCopyData } from "./subject-copy-types";
 
 export const usGrade9MathsCopy: SubjectCopyData = {
   "hero": {
-    "h1": "9th Grade Math Tutoring in the USA",
+    "h1": "Algebra 1 Tutor Online for 9th Grade",
     "subheading": "9th Grade Math Tutoring, Algebra 1",
     "text": "40 structured online sessions covering the full 9th grade Algebra 1 course, aligned to Common Core high school algebra. Delivered live in personalized 1-on-1 or small group classes by qualified tutors.",
     "primaryCtaText": "Try a Free 9th Grade Lesson",

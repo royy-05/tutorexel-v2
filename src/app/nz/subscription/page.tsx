@@ -116,8 +116,8 @@ export default function SubscriptionPage() {
         <div className="container">
           <div className="subscription-banner__content">
             <h1 className="subscription-banner__title">
-              Self{" "}
-              <span className="subscription-banner__title-highlight">Learning</span>{" "}
+              Maths and English{" "}
+              <span className="subscription-banner__title-highlight">Worksheets and eBooks</span> NZ, Years 2 to 10{" "}
               <span className="subscription-banner__title-star">
                 <Image
                   src="/images/banner/Vector-2.webp"
