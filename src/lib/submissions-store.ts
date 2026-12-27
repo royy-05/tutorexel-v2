@@ -36,6 +36,7 @@ export interface Submission {
   gclid?: string;
   device?: string;
   is_test?: boolean;
+  is_spam?: boolean;
   data: Record<string, string | number | boolean | null | undefined>;
 }
 
@@ -256,7 +257,8 @@ export function purgeExpired(list: Submission[]): Submission[] {
 export async function logSubmission(
   type: SubmissionType,
   data: Record<string, string | number | boolean | null | undefined>,
-  attribution?: SubmissionAttributionInput
+  attribution?: SubmissionAttributionInput,
+  options?: { isSpam?: boolean }
 ): Promise<Submission> {
   return withWriteLock(async () => {
     const list = purgeExpired(await read());
@@ -277,6 +279,7 @@ export async function logSubmission(
       timestamp: new Date().toISOString(),
       ...normalizedAttr,
       is_test: isTest,
+      ...(options?.isSpam ? { is_spam: true } : {}),
       data,
     };
     list.unshift(entry);
@@ -312,6 +315,24 @@ export async function restoreSubmission(id: string): Promise<boolean> {
     const idx = list.findIndex((s) => s.id === id);
     if (idx === -1) return false;
     delete list[idx].trashedAt;
+    await write(list);
+    return true;
+  });
+}
+
+export async function setSubmissionSpam(
+  id: string,
+  isSpam: boolean
+): Promise<boolean> {
+  return withWriteLock(async () => {
+    const list = await read();
+    const idx = list.findIndex((s) => s.id === id);
+    if (idx === -1) return false;
+    if (isSpam) {
+      list[idx].is_spam = true;
+    } else {
+      delete list[idx].is_spam;
+    }
     await write(list);
     return true;
   });

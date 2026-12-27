@@ -29,6 +29,7 @@ interface Submission {
   device?: string;
   first_landing_page?: string;
   is_test?: boolean;
+  is_spam?: boolean;
   data: Record<string, string | number | boolean | null | undefined>;
 }
 
@@ -43,6 +44,7 @@ const TYPE_LABELS: Record<string, string> = {
   careers: "Career",
   "co-curricular": "Co-Curricular",
   calendly: "Calendly",
+  spam: "Spam",
 };
 
 const TYPE_COLORS: Record<string, string> = {
@@ -56,6 +58,7 @@ const TYPE_COLORS: Record<string, string> = {
   careers: "#db2777",
   "co-curricular": "#0891b2",
   calendly: "#ea580c",
+  spam: "#dc2626",
 };
 
 const s: Record<string, React.CSSProperties> = {
@@ -219,8 +222,29 @@ export default function SubmissionsPage() {
     else showToast("Failed", true);
   };
 
+  const markNotSpam = async (id: string) => {
+    const res = await fetch(`/api/submissions/${id}`, {
+      method: "PATCH",
+      headers: {
+        "x-admin-password": storedPwd,
+        "x-admin-action": "1",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ is_spam: false }),
+    });
+    if (res.ok) {
+      setSubmissions((prev) =>
+        prev.map((item) => (item.id === id ? { ...item, is_spam: false } : item))
+      );
+      setViewSub((prev) => (prev && prev.id === id ? { ...prev, is_spam: false } : prev));
+      showToast("Marked as not spam");
+    } else {
+      showToast("Failed", true);
+    }
+  };
+
   const exportCSV = () => {
-    const rows = filtered;
+    const rows = filter === "spam" ? filtered : filtered.filter((r) => !r.is_spam);
     if (rows.length === 0) return;
     const allKeys = Array.from(new Set(rows.flatMap((r) => Object.keys(r.data))));
     const headers = [
@@ -236,6 +260,7 @@ export default function SubmissionsPage() {
       "Page URL",
       "Referrer",
       "Is Test",
+      "Is Spam",
       ...allKeys,
     ];
     const esc = (raw: unknown) => {
@@ -256,6 +281,7 @@ export default function SubmissionsPage() {
         r.page_url || r.data.page_url || "",
         r.referrer || r.data.referrer || "",
         r.is_test ? "test" : "",
+        r.is_spam ? "spam" : "",
         ...allKeys.map((k) => r.data[k] ?? ""),
       ]
         .map(esc)
@@ -319,9 +345,11 @@ export default function SubmissionsPage() {
   const filtered = currentList.filter((sub) => {
     const matchType =
       filter === "all" ||
-      sub.type === filter ||
-      (filter === "free-assessment" && sub.type === "free_assessment") ||
-      (filter === "enroll" && sub.type === "enrol");
+      (filter === "spam" && Boolean(sub.is_spam)) ||
+      (filter !== "spam" &&
+        (sub.type === filter ||
+          (filter === "free-assessment" && sub.type === "free_assessment") ||
+          (filter === "enroll" && sub.type === "enrol")));
     const subRegion = String(sub.region || sub.data.region || "au").toLowerCase();
     const matchRegion = regionFilter === "all" || subRegion === regionFilter;
     const matchSearch =
@@ -333,12 +361,15 @@ export default function SubmissionsPage() {
     return matchType && matchRegion && matchSearch;
   });
 
-  const parentLeadCount = submissions.filter((sub) => sub.type !== "careers" && !sub.is_test).length;
-  const counts: Record<string, number> = { all: submissions.length };
+  const parentLeadCount = submissions.filter(
+    (sub) => sub.type !== "careers" && !sub.is_test && !sub.is_spam
+  ).length;
+  const counts: Record<string, number> = { all: submissions.length, spam: 0 };
   submissions.forEach((sub) => {
     counts[sub.type] = (counts[sub.type] || 0) + 1;
     if (sub.type === "free_assessment") counts["free-assessment"] = (counts["free-assessment"] || 0) + 1;
     if (sub.type === "enrol") counts["enroll"] = (counts["enroll"] || 0) + 1;
+    if (sub.is_spam) counts.spam += 1;
   });
 
   // ── Login Screen ──
@@ -368,7 +399,7 @@ export default function SubmissionsPage() {
           <div>
             <h1 style={{ fontSize: 24, fontWeight: 700, color: "#111827", margin: 0 }}>TutorExel: Form Submissions</h1>
             <p style={{ fontSize: 14, color: "#6b7280", margin: "4px 0 0" }}>
-              {parentLeadCount} parent lead{parentLeadCount !== 1 ? "s" : ""} (excluding careers &amp; tests) · {submissions.length} total · {trashed.length} in trash · auto-refreshes every 30s
+              {parentLeadCount} parent lead{parentLeadCount !== 1 ? "s" : ""} (excluding careers, tests &amp; spam) · {submissions.length} total · {trashed.length} in trash · auto-refreshes every 30s
             </p>
           </div>
           <div style={{ display: "flex", gap: 8 }}>
@@ -385,7 +416,7 @@ export default function SubmissionsPage() {
 
         {/* Filter Pills + Trash Tab */}
         <div style={{ display: "flex", flexWrap: "wrap" as const, gap: 8, marginBottom: 14, alignItems: "center" }}>
-          {(["all", "free-assessment", "mock_test", "free-trial", "contact", "enroll", "careers", "co-curricular"] as const).map((t) => (
+          {(["all", "free-assessment", "mock_test", "free-trial", "contact", "enroll", "careers", "co-curricular", "spam"] as const).map((t) => (
             <button key={t} onClick={() => { setView("active"); setFilter(t); }} style={{ padding: "6px 14px", borderRadius: 20, fontSize: 12, fontWeight: 600, cursor: "pointer", border: view === "active" && filter === t ? "none" : "1px solid #e5e7eb", background: view === "active" && filter === t ? (t === "all" ? "#111827" : TYPE_COLORS[t] || "#111827") : "#fff", color: view === "active" && filter === t ? "#fff" : "#374151" }}>
               {t === "all" ? "All" : TYPE_LABELS[t] || t} ({counts[t] || 0})
             </button>
@@ -441,7 +472,7 @@ export default function SubmissionsPage() {
             <table style={{ width: "100%", borderCollapse: "collapse" as const, fontSize: 13 }}>
               <thead>
                 <tr style={{ background: "#f9fafb" }}>
-                  {["Date & Time", "Form Type", "Region", "Name", "Email", "Phone", "Device", "UTM Source", "First Landing", "Test", "Actions"].map((h) => (
+                  {["Date & Time", "Form Type", "Region", "Name", "Email", "Phone", "Device", "UTM Source", "First Landing", "Test", "Spam", "Actions"].map((h) => (
                     <th key={h} style={{ padding: "10px 12px", textAlign: "left" as const, fontWeight: 600, color: "#374151", borderBottom: "2px solid #e5e7eb", whiteSpace: "nowrap" as const }}>{h}</th>
                   ))}
                 </tr>
@@ -487,10 +518,26 @@ export default function SubmissionsPage() {
                         )}
                       </td>
                       <td style={{ padding: "10px 12px" }}>
+                        {sub.is_spam ? (
+                          <span style={{ background: "#fee2e2", color: "#b91c1c", padding: "2px 8px", borderRadius: 8, fontSize: 11, fontWeight: 700 }}>spam</span>
+                        ) : (
+                          "-"
+                        )}
+                      </td>
+                      <td style={{ padding: "10px 12px" }}>
                         <div style={{ display: "flex", gap: 6, alignItems: "center" }}>
                           <button title="View details" style={{ background: "#f0f9ff", color: "#0369a1", border: "1px solid #bae6fd", borderRadius: 8, padding: "5px 12px", fontSize: 12, fontWeight: 600, cursor: "pointer" }} onClick={() => setViewSub(sub)}>
                             View
                           </button>
+                          {view === "active" && sub.is_spam && (
+                            <button
+                              title="Mark as not spam"
+                              style={{ background: "#f0fdf4", color: "#15803d", border: "1px solid #bbf7d0", borderRadius: 8, padding: "5px 10px", fontSize: 11, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" as const }}
+                              onClick={() => markNotSpam(sub.id)}
+                            >
+                              Mark as not spam
+                            </button>
+                          )}
                           {view === "active" ? (
                             <button title="Move to Trash" style={{ background: "#fff", color: "#b91c1c", border: "1px solid #fecaca", borderRadius: 8, padding: "5px 8px", fontSize: 15, cursor: "pointer" }} onClick={() => moveToTrash(sub.id)}>
                               🗑
@@ -543,6 +590,7 @@ export default function SubmissionsPage() {
                   ...(viewSub.page_url ? [["Page URL", viewSub.page_url]] : []),
                   ...(viewSub.referrer ? [["Referrer", viewSub.referrer]] : []),
                   ...(viewSub.is_test ? [["Test Entry", "Yes"]] : []),
+                  ...(viewSub.is_spam ? [["Spam", "Yes"]] : []),
                 ].map(([label, val]) => (
                   <div key={label} style={{ gridColumn: String(val).length > 60 ? "1 / -1" : undefined }}>
                     <div style={{ fontSize: 11, fontWeight: 700, color: "#9ca3af", textTransform: "uppercase" as const, letterSpacing: "0.08em", marginBottom: 6 }}>{label}</div>
@@ -564,6 +612,16 @@ export default function SubmissionsPage() {
                   </div>
                 ))}
               </div>
+              {viewSub.is_spam && (
+                <div style={{ marginTop: 20, paddingTop: 16, borderTop: "1px solid #f3f4f6" }}>
+                  <button
+                    style={{ background: "#f0fdf4", color: "#15803d", border: "1px solid #bbf7d0", borderRadius: 8, padding: "8px 14px", fontSize: 13, fontWeight: 600, cursor: "pointer" }}
+                    onClick={() => markNotSpam(viewSub.id)}
+                  >
+                    Mark as not spam
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

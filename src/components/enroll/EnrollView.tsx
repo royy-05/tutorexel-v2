@@ -12,6 +12,8 @@ import { isValidIndianMobile } from "@/lib/form-validation";
 import { getAttributionForSubmit } from "@/lib/attribution";
 import { trackLead } from "@/lib/track";
 import { COUNTRIES, getCountries, type Country } from "@/components/shared/CountryTabs";
+import { isInvalidTokenError, useFormToken } from "@/components/forms/useFormToken";
+import TurnstileWidget from "@/components/forms/TurnstileWidget";
 import "@/app/enroll/enroll.css";
 
 interface AppliedCoupon {
@@ -130,6 +132,8 @@ function EnrollForm({ region }: { region?: RegionCode }) {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const { ensureSubmitToken, refreshFormToken } = useFormToken(!isIndia);
 
   // Country / currency selection defaults to current region
   const regionCountries = getCountries(currentRegion);
@@ -419,8 +423,9 @@ function EnrollForm({ region }: { region?: RegionCode }) {
     };
 
     const attribution = getAttributionForSubmit(currentRegion);
-    const submissionData = {
+    const baseSubmissionData = {
       ...attribution,
+      ...(!isIndia && turnstileToken ? { "cf-turnstile-response": turnstileToken } : {}),
       website: formData.website || "",
       parentName: formData.parentName,
       email: formData.email,
@@ -451,25 +456,49 @@ function EnrollForm({ region }: { region?: RegionCode }) {
     };
 
     try {
-      // /api/enroll should simply email the enrolment details to your team  - 
-      // no payment link is created or expected here.
-      const res = await fetch("/api/enroll", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(submissionData),
+      const activeToken = !isIndia ? await ensureSubmitToken() : null;
+      const buildSubmission = (tok: typeof activeToken) => ({
+        ...baseSubmissionData,
+        ...(!isIndia && tok ? { t: tok.t, s: tok.s } : {}),
       });
 
-      const data = await res.json().catch((err) => {
+      // /api/enroll should simply email the enrolment details to your team  - 
+      // no payment link is created or expected here.
+      let res = await fetch("/api/enroll", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildSubmission(activeToken)),
+      });
+
+      let data = await res.json().catch((err) => {
         console.error("[Enroll] Failed to parse response JSON:", err);
         return {};
       });
 
-      if (!res.ok) {
-        console.error("API Error:", data);
-        throw new Error("Failed to submit enrolment");
+      if (!isIndia && isInvalidTokenError(res.status, data)) {
+        const retryToken = await refreshFormToken(true);
+        if (retryToken) {
+          res = await fetch("/api/enroll", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(buildSubmission(retryToken)),
+          });
+          data = await res.json().catch((err) => {
+            console.error("[Enroll] Failed to parse retry response JSON:", err);
+            return {};
+          });
+        }
       }
 
-      if (!formData.website.trim()) {
+      if (!res.ok) {
+        if (!isIndia && res.status === 400) {
+          void refreshFormToken();
+        }
+        console.error("API Error:", data);
+        throw new Error((!isIndia && data?.error) || "Failed to submit enrolment");
+      }
+
+      if (!formData.website.trim() && (isIndia || !data?.spam)) {
         if (!isIndia) {
           trackLead("enrol", {
             region: currentRegion,
@@ -502,7 +531,9 @@ function EnrollForm({ region }: { region?: RegionCode }) {
       console.error("Submit error:", err);
       setSubmitting(false);
       setSubmitError(
-        "Something went wrong. Please try again or contact us directly."
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again or contact us directly."
       );
     }
   };
@@ -1108,6 +1139,8 @@ function EnrollForm({ region }: { region?: RegionCode }) {
                   </span>
                 </label>
               </div>
+
+              {!isIndia && <TurnstileWidget onTokenChange={setTurnstileToken} />}
 
               <button
                 type="submit"

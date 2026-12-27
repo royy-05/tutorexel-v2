@@ -4,6 +4,7 @@ import {
   restoreSubmission,
   permanentDeleteSubmission,
   emptyTrash,
+  setSubmissionSpam,
 } from "@/lib/submissions-store";
 import { isAdminAuthed, isStateChangeAllowed } from "@/lib/admin-auth";
 
@@ -45,6 +46,26 @@ export async function POST(
   }
   const { id } = await params;
   const ok = await restoreSubmission(id);
+  if (!ok) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  return NextResponse.json({ success: true });
+}
+
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  if (!isAdminAuthed(request)) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+  if (!isStateChangeAllowed(request)) {
+    return NextResponse.json({ error: "Missing required security header" }, { status: 403 });
+  }
+  const { id } = await params;
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object" || typeof body.is_spam !== "boolean") {
+    return NextResponse.json({ error: "is_spam boolean is required" }, { status: 400 });
+  }
+  const ok = await setSubmissionSpam(id, body.is_spam);
   if (!ok) return NextResponse.json({ error: "Not found" }, { status: 404 });
   return NextResponse.json({ success: true });
 }

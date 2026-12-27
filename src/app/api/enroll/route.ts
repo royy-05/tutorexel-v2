@@ -11,12 +11,19 @@ import {
 } from "@/utils/enrollment-emails";
 import { sendEnrollmentWebhook } from "@/utils/webhook";
 import { processEnrollment } from "@/utils/ghl-automation";
-import { rateLimit, clientIp } from "@/lib/rate-limit";
+import {
+  checkFormRateLimit,
+  checkOriginOrReferer,
+  checkPhoneDigits,
+  detectFormSpam,
+  getClientIp,
+  verifyTurnstileToken,
+} from "@/lib/spam-check";
+import { verifyFormToken } from "@/lib/form-token";
 import {
   isHoneypotTriggered,
   isValidEmail,
   isValidLength,
-  isValidPhone,
   isValidPhoneForRegion,
 } from "@/lib/form-validation";
 
@@ -175,26 +182,9 @@ async function createRazorpayPaymentLink(params: {
 
 export async function POST(request: NextRequest) {
   try {
-    const ip = clientIp(request.headers);
-    const rl = rateLimit(`form:enroll:${ip}`, 5, 5 / 900);
-    if (!rl.ok) {
-      return NextResponse.json(
-        { error: "Too many requests. Please try again later." },
-        {
-          status: 429,
-          headers: { "Retry-After": String(Math.ceil(rl.retryAfterMs / 1000)) },
-        }
-      );
-    }
-
     const body = await request.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
-    }
-
-    // Silent rejection for honeypot
-    if (isHoneypotTriggered(body.website)) {
-      return NextResponse.json({ success: true });
     }
 
     const {
@@ -225,6 +215,9 @@ export async function POST(request: NextRequest) {
       totalAmount?: number;
       couponCode?: string | null;
       website?: string;
+      t?: unknown;
+      s?: unknown;
+      "cf-turnstile-response"?: unknown;
       pricingSelection?: {
         offering?: Offering;
         classType?: ClassType;
@@ -232,6 +225,47 @@ export async function POST(request: NextRequest) {
         activities?: { piano?: boolean; guitar?: boolean };
       };
     };
+
+    const targetRegion = ((rawRegion || "").toLowerCase()) as RegionCode;
+    const isIndiaTarget = targetRegion === "in";
+
+    const ip = getClientIp(request.headers);
+    const rl = await checkFormRateLimit(
+      ip,
+      "enroll",
+      isIndiaTarget ? { hourlyLimit: 10 } : undefined
+    );
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again later." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSeconds) },
+        }
+      );
+    }
+
+    if (!isIndiaTarget) {
+      const originCheck = checkOriginOrReferer(request.headers);
+      if (!originCheck.ok) {
+        return NextResponse.json({ error: originCheck.error }, { status: 400 });
+      }
+
+      const tokenCheck = verifyFormToken(body.t, body.s);
+      if (!tokenCheck.ok) {
+        return NextResponse.json({ error: tokenCheck.error }, { status: 400 });
+      }
+
+      const turnstileCheck = await verifyTurnstileToken(body["cf-turnstile-response"], ip);
+      if (!turnstileCheck.ok) {
+        return NextResponse.json({ error: turnstileCheck.error }, { status: 400 });
+      }
+    }
+
+    // Silent rejection for honeypot
+    if (isHoneypotTriggered(body.website)) {
+      return NextResponse.json(isIndiaTarget ? { success: true } : { ok: true, success: true, spam: true });
+    }
 
     const board = typeof rawBoard === "string" && rawBoard.trim() ? rawBoard.trim() : undefined;
     const whatsappOptIn = Boolean(rawWhatsappOptIn);
@@ -251,8 +285,15 @@ export async function POST(request: NextRequest) {
     }
     const cleanEmail: string = (email as string).trim();
 
-    const targetRegion = ((rawRegion || "").toLowerCase()) as RegionCode;
-    if (phone && !isValidPhoneForRegion(phone, targetRegion)) {
+    if (!isIndiaTarget) {
+      const phoneDigits = checkPhoneDigits(phone);
+      if (!phoneDigits.ok) {
+        return NextResponse.json({ error: phoneDigits.error }, { status: 400 });
+      }
+      if (!isValidPhoneForRegion(phone, targetRegion)) {
+        return NextResponse.json({ error: "Please enter a valid phone number (7 to 15 digits)." }, { status: 400 });
+      }
+    } else if (phone && !isValidPhoneForRegion(phone, targetRegion)) {
       return NextResponse.json({ error: "Phone number format is invalid" }, { status: 400 });
     }
 
@@ -394,6 +435,26 @@ export async function POST(request: NextRequest) {
       ...(discountAmount > 0 ? { discount: isIndia ? `-₹${discountAmount.toFixed(2)}` : `-${currency} $${discountAmount.toFixed(2)}` } : {}),
       ...(chargeAmount != null ? { finalPrice: isIndia ? `₹${chargeAmount}` : `${currency} $${chargeAmount % 1 !== 0 ? chargeAmount.toFixed(2) : chargeAmount}` } : {}),
     };
+
+    const isSpam = detectFormSpam({
+      names: [parentName, studentName],
+      messages: [planDetails],
+    });
+
+    if (isSpam) {
+      try {
+        await logSubmission(region === "in" ? "enroll" : "enrol", enrollData, attribution, {
+          isSpam: true,
+        });
+      } catch (err) {
+        console.error(`[enroll ${region.toUpperCase()}] Failed to save spam submission:`, err);
+        return NextResponse.json(
+          { error: "Failed to process enrolment. Please try again later." },
+          { status: 500 }
+        );
+      }
+      return NextResponse.json({ ok: true, success: true, spam: true });
+    }
 
     // Create Razorpay Payment Link (with customer notification disabled)
     let paymentUrl: string | null = null;

@@ -2,7 +2,15 @@ import { after, NextRequest, NextResponse } from "next/server";
 import { logSubmission, sanitizeAttributionInput } from "@/lib/submissions-store";
 import { sendLeadEmail, type LeadEmailAttachment } from "@/utils/mailer";
 import { sendCareersWebhook } from "@/utils/webhook";
-import { rateLimit, clientIp } from "@/lib/rate-limit";
+import {
+  checkFormRateLimit,
+  checkOriginOrReferer,
+  checkPhoneDigits,
+  detectFormSpam,
+  getClientIp,
+  verifyTurnstileToken,
+} from "@/lib/spam-check";
+import { verifyFormToken } from "@/lib/form-token";
 import {
   isHoneypotTriggered,
   isValidEmail,
@@ -12,24 +20,51 @@ import {
 
 export async function POST(request: NextRequest) {
   try {
-    const ip = clientIp(request.headers);
-    const rl = rateLimit(`form:careers-apply:${ip}`, 5, 5 / 900);
-    if (!rl.ok) {
+    const formData = await request.formData();
+    const rawRegion = formData.get("region") as string;
+    const region = (rawRegion || "au").toLowerCase();
+    const isIndia = region === "in";
+
+    const ip = getClientIp(request.headers);
+    const rl = await checkFormRateLimit(
+      ip,
+      "careers-apply",
+      isIndia ? { hourlyLimit: 10 } : undefined
+    );
+    if (!rl.allowed) {
       return NextResponse.json(
         { error: "Too many requests. Please try again later." },
         {
           status: 429,
-          headers: { "Retry-After": String(Math.ceil(rl.retryAfterMs / 1000)) },
+          headers: { "Retry-After": String(rl.retryAfterSeconds) },
         }
       );
     }
 
-    const formData = await request.formData();
+    if (!isIndia) {
+      const originCheck = checkOriginOrReferer(request.headers);
+      if (!originCheck.ok) {
+        return NextResponse.json({ error: originCheck.error }, { status: 400 });
+      }
+
+      const tokenCheck = verifyFormToken(formData.get("t"), formData.get("s"));
+      if (!tokenCheck.ok) {
+        return NextResponse.json({ error: tokenCheck.error }, { status: 400 });
+      }
+
+      const turnstileCheck = await verifyTurnstileToken(
+        formData.get("cf-turnstile-response"),
+        ip
+      );
+      if (!turnstileCheck.ok) {
+        return NextResponse.json({ error: turnstileCheck.error }, { status: 400 });
+      }
+    }
 
     // Silent rejection for honeypot
     const honeypot = formData.get("website");
     if (isHoneypotTriggered(honeypot)) {
-      return NextResponse.json({ success: true });
+      return NextResponse.json(isIndia ? { success: true } : { ok: true, success: true, spam: true });
     }
 
     const fullName = formData.get("fullName") as string;
@@ -57,8 +92,6 @@ export async function POST(request: NextRequest) {
     const subjectsRaw = formData.get("subjects") as string;
     const availabilityRaw = formData.get("availability") as string;
     const cvFile = formData.get("cv") as File | null;
-    const rawRegion = formData.get("region") as string;
-    const region = (rawRegion || "au").toLowerCase();
 
     // Server-side validation
     if (
@@ -74,8 +107,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "A valid email address is required" }, { status: 400 });
     }
 
+    if (!isIndia) {
+      const phoneDigits = checkPhoneDigits(phone);
+      if (!phoneDigits.ok) {
+        return NextResponse.json({ error: phoneDigits.error }, { status: 400 });
+      }
+    }
+
     if (!isValidPhone(phone)) {
-      return NextResponse.json({ error: "A valid phone number is required (7 to 20 digits or symbols)" }, { status: 400 });
+      return NextResponse.json({ error: isIndia ? "A valid phone number is required (7 to 20 digits or symbols)" : "Please enter a valid phone number (7 to 15 digits)." }, { status: 400 });
     }
 
     if (
@@ -217,15 +257,24 @@ export async function POST(request: NextRequest) {
       `https://www.tutorexel.com/${region === "au" ? "" : region}/careers/apply`
     );
 
+    const isSpam = detectFormSpam({
+      names: [fullName],
+      messages: [coverLetter, location, currentRole],
+    });
+
     // 1. Save submission first so it is never lost on email failure
     try {
-      await logSubmission("careers", data, attribution);
+      await logSubmission("careers", data, attribution, isSpam ? { isSpam: true } : undefined);
     } catch (err) {
       console.error(`[careers-apply ${region.toUpperCase()}] Failed to save submission to store:`, err);
       return NextResponse.json(
         { error: "Failed to submit application. Please try again later." },
         { status: 500 }
       );
+    }
+
+    if (isSpam) {
+      return NextResponse.json({ ok: true, success: true, spam: true });
     }
 
     // 2. Send email + webhook without blocking response

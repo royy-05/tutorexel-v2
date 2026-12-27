@@ -1,7 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { logSubmission } from "@/lib/submissions-store";
 import { sendLeadEmail } from "@/utils/mailer";
-import { rateLimit, clientIp } from "@/lib/rate-limit";
+import {
+  checkFormRateLimit,
+  checkOriginOrReferer,
+  checkPhoneDigits,
+  detectFormSpam,
+  getClientIp,
+  verifyTurnstileToken,
+} from "@/lib/spam-check";
+import { verifyFormToken } from "@/lib/form-token";
 import {
   isHoneypotTriggered,
   isValidEmail,
@@ -11,26 +19,9 @@ import {
 
 export async function POST(request: NextRequest) {
   try {
-    const ip = clientIp(request.headers);
-    const rl = rateLimit(`form:co-curricular:${ip}`, 5, 5 / 900);
-    if (!rl.ok) {
-      return NextResponse.json(
-        { error: "Too many requests. Please try again later." },
-        {
-          status: 429,
-          headers: { "Retry-After": String(Math.ceil(rl.retryAfterMs / 1000)) },
-        }
-      );
-    }
-
     const body = await request.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
-    }
-
-    // Silent rejection for honeypot
-    if (isHoneypotTriggered(body.website)) {
-      return NextResponse.json({ success: true });
     }
 
     const {
@@ -44,6 +35,47 @@ export async function POST(request: NextRequest) {
       additionalNotes,
       region: rawRegion,
     } = body;
+
+    const region = (typeof rawRegion === "string" && rawRegion ? rawRegion : "au").toLowerCase();
+    const isIndia = region === "in";
+
+    const ip = getClientIp(request.headers);
+    const rl = await checkFormRateLimit(
+      ip,
+      "co-curricular",
+      isIndia ? { hourlyLimit: 10 } : undefined
+    );
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again later." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSeconds) },
+        }
+      );
+    }
+
+    if (!isIndia) {
+      const originCheck = checkOriginOrReferer(request.headers);
+      if (!originCheck.ok) {
+        return NextResponse.json({ error: originCheck.error }, { status: 400 });
+      }
+
+      const tokenCheck = verifyFormToken(body.t, body.s);
+      if (!tokenCheck.ok) {
+        return NextResponse.json({ error: tokenCheck.error }, { status: 400 });
+      }
+
+      const turnstileCheck = await verifyTurnstileToken(body["cf-turnstile-response"], ip);
+      if (!turnstileCheck.ok) {
+        return NextResponse.json({ error: turnstileCheck.error }, { status: 400 });
+      }
+    }
+
+    // Silent rejection for honeypot
+    if (isHoneypotTriggered(body.website)) {
+      return NextResponse.json(isIndia ? { success: true } : { ok: true, success: true, spam: true });
+    }
 
     // Server-side validation
     if (
@@ -59,8 +91,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "A valid email address is required" }, { status: 400 });
     }
 
+    if (!isIndia) {
+      const phoneDigits = checkPhoneDigits(phone);
+      if (!phoneDigits.ok) {
+        return NextResponse.json({ error: phoneDigits.error }, { status: 400 });
+      }
+    }
+
     if (!isValidPhone(phone)) {
-      return NextResponse.json({ error: "A valid phone number is required (7 to 20 digits or symbols)" }, { status: 400 });
+      return NextResponse.json({ error: isIndia ? "A valid phone number is required (7 to 20 digits or symbols)" : "Please enter a valid phone number (7 to 15 digits)." }, { status: 400 });
     }
 
     if (
@@ -93,7 +132,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Additional notes exceed maximum length (2000 characters)" }, { status: 400 });
     }
 
-    const region = (typeof rawRegion === "string" && rawRegion ? rawRegion : "au").toLowerCase();
     const data: Record<string, string | number | boolean | null | undefined> = {
       region,
       parentName: parentName.trim(),
@@ -105,6 +143,24 @@ export async function POST(request: NextRequest) {
       ...(preferredTime && { preferredTime: String(preferredTime).trim() }),
       ...(additionalNotes && { additionalNotes: String(additionalNotes).trim() }),
     };
+
+    const isSpam = detectFormSpam({
+      names: [parentName, studentName],
+      messages: [additionalNotes],
+    });
+
+    if (isSpam) {
+      try {
+        await logSubmission("co-curricular", data, undefined, { isSpam: true });
+      } catch (err) {
+        console.error(`[co-curricular ${region.toUpperCase()}] Failed to save spam submission:`, err);
+        return NextResponse.json(
+          { error: "Failed to submit enquiry. Please try again later." },
+          { status: 500 }
+        );
+      }
+      return NextResponse.json({ ok: true, success: true, spam: true });
+    }
 
     // 1. Send email in isolated try/catch
     let emailOk = false;

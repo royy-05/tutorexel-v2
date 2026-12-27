@@ -3,37 +3,27 @@ import { logSubmission, sanitizeAttributionInput } from "@/lib/submissions-store
 import { sendLeadEmail, sendParentConfirmationEmail } from "@/utils/mailer";
 import { sendContactWebhook } from "@/utils/webhook";
 import { processContactLead } from "@/utils/ghl-automation";
-import { rateLimit, clientIp } from "@/lib/rate-limit";
+import {
+  checkFormRateLimit,
+  checkOriginOrReferer,
+  checkPhoneDigits,
+  detectFormSpam,
+  getClientIp,
+  verifyTurnstileToken,
+} from "@/lib/spam-check";
+import { verifyFormToken } from "@/lib/form-token";
 import {
   isHoneypotTriggered,
   isValidEmail,
   isValidLength,
-  isValidPhone,
   isValidPhoneForRegion,
 } from "@/lib/form-validation";
 
 export async function POST(request: NextRequest) {
   try {
-    const ip = clientIp(request.headers);
-    const rl = rateLimit(`form:contact:${ip}`, 5, 5 / 900);
-    if (!rl.ok) {
-      return NextResponse.json(
-        { error: "Too many requests. Please try again later." },
-        {
-          status: 429,
-          headers: { "Retry-After": String(Math.ceil(rl.retryAfterMs / 1000)) },
-        }
-      );
-    }
-
     const body = await request.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return NextResponse.json({ error: "Invalid JSON payload" }, { status: 400 });
-    }
-
-    // Silent rejection for honeypot
-    if (isHoneypotTriggered(body.website)) {
-      return NextResponse.json({ success: true });
     }
 
     const {
@@ -53,6 +43,44 @@ export async function POST(request: NextRequest) {
     const region = (typeof rawRegion === "string" && rawRegion ? rawRegion : "au").toLowerCase();
     const isIndia = region === "in";
 
+    const ip = getClientIp(request.headers);
+    const rl = await checkFormRateLimit(
+      ip,
+      "contact",
+      isIndia ? { hourlyLimit: 10 } : undefined
+    );
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: "Too many requests. Please try again later." },
+        {
+          status: 429,
+          headers: { "Retry-After": String(rl.retryAfterSeconds) },
+        }
+      );
+    }
+
+    if (!isIndia) {
+      const originCheck = checkOriginOrReferer(request.headers);
+      if (!originCheck.ok) {
+        return NextResponse.json({ error: originCheck.error }, { status: 400 });
+      }
+
+      const tokenCheck = verifyFormToken(body.t, body.s);
+      if (!tokenCheck.ok) {
+        return NextResponse.json({ error: tokenCheck.error }, { status: 400 });
+      }
+
+      const turnstileCheck = await verifyTurnstileToken(body["cf-turnstile-response"], ip);
+      if (!turnstileCheck.ok) {
+        return NextResponse.json({ error: turnstileCheck.error }, { status: 400 });
+      }
+    }
+
+    // Silent rejection for honeypot
+    if (isHoneypotTriggered(body.website)) {
+      return NextResponse.json(isIndia ? { success: true } : { ok: true, success: true, spam: true });
+    }
+
     // Server-side validation
     if (
       !isValidLength(parentName, 100) ||
@@ -67,8 +95,15 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "A valid email address is required" }, { status: 400 });
     }
 
+    if (!isIndia) {
+      const phoneDigits = checkPhoneDigits(phone);
+      if (!phoneDigits.ok) {
+        return NextResponse.json({ error: phoneDigits.error }, { status: 400 });
+      }
+    }
+
     if (!isValidPhoneForRegion(phone, region)) {
-      return NextResponse.json({ error: isIndia ? "A valid 10-digit Indian mobile number is required (+91)" : "A valid phone number is required (7 to 20 digits or symbols)" }, { status: 400 });
+      return NextResponse.json({ error: isIndia ? "A valid 10-digit Indian mobile number is required (+91)" : "Please enter a valid phone number (7 to 15 digits)." }, { status: 400 });
     }
 
     if (!isIndia) {
@@ -128,15 +163,24 @@ export async function POST(request: NextRequest) {
       `https://www.tutorexel.com/${region === "au" ? "" : region}/contact`
     );
 
+    const isSpam = detectFormSpam({
+      names: [parentName, childName],
+      messages: [message],
+    });
+
     // 1. Save submission first so it is never lost on email failure
     try {
-      await logSubmission("contact", data, attribution);
+      await logSubmission("contact", data, attribution, isSpam ? { isSpam: true } : undefined);
     } catch (err) {
       console.error(`[contact ${region.toUpperCase()}] Failed to save submission to store:`, err);
       return NextResponse.json(
         { error: "Failed to process enquiry. Please try again later." },
         { status: 500 }
       );
+    }
+
+    if (isSpam) {
+      return NextResponse.json({ ok: true, success: true, spam: true });
     }
 
     // 2. Run GHL + webhook + emails without blocking the response

@@ -8,6 +8,8 @@ import { useRegion } from "@/hooks/useRegion";
 import { type RegionCode } from "@/utils/regionalLinks";
 import { getAttributionForSubmit } from "@/lib/attribution";
 import { trackCareersApply } from "@/lib/track";
+import { isInvalidTokenError, useFormToken } from "@/components/forms/useFormToken";
+import TurnstileWidget from "@/components/forms/TurnstileWidget";
 import "@/app/careers/apply/apply.css";
 
 const phonePrefixes: Record<RegionCode, string> = {
@@ -40,6 +42,8 @@ export default function ApplyView({ region: propRegion }: { region?: RegionCode 
 
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const { ensureSubmitToken, refreshFormToken } = useFormToken(region !== "in");
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -111,24 +115,50 @@ export default function ApplyView({ region: propRegion }: { region?: RegionCode 
       submitData.append("utm_campaign", attribution.utm_campaign);
       submitData.append("gclid", attribution.gclid);
       submitData.append("device", attribution.device);
+      if (region !== "in") {
+        const activeToken = await ensureSubmitToken();
+        if (activeToken) {
+          submitData.append("t", String(activeToken.t));
+          submitData.append("s", activeToken.s);
+        }
+        if (turnstileToken) {
+          submitData.append("cf-turnstile-response", turnstileToken);
+        }
+      }
 
-      const res = await fetch("/api/careers-apply", {
+      let res = await fetch("/api/careers-apply", {
         method: "POST",
         body: submitData,
       });
 
+      let resData = await res.json().catch(() => ({}));
+      if (region !== "in" && isInvalidTokenError(res.status, resData)) {
+        const retryToken = await refreshFormToken(true);
+        if (retryToken) {
+          submitData.set("t", String(retryToken.t));
+          submitData.set("s", retryToken.s);
+          res = await fetch("/api/careers-apply", {
+            method: "POST",
+            body: submitData,
+          });
+          resData = await res.json().catch(() => ({}));
+        }
+      }
+
       if (res.ok) {
-        if (!formData.website.trim()) {
+        if (!formData.website.trim() && (region === "in" || !resData.spam)) {
           trackCareersApply(region);
         }
         setSubmitting(false);
         setSubmitted(true);
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
-        const errorData = await res.json().catch(() => ({}));
-        console.error("Careers apply submit failed:", res.status, errorData);
+        if (region !== "in" && res.status === 400) {
+          void refreshFormToken();
+        }
+        console.error("Careers apply submit failed:", res.status, resData);
         setSubmitting(false);
-        alert("Something went wrong. Please try again.");
+        alert((region !== "in" && resData.error) || "Something went wrong. Please try again.");
       }
     } catch (err) {
       console.error("Careers apply submit exception:", err);
@@ -428,6 +458,8 @@ export default function ApplyView({ region: propRegion }: { region?: RegionCode 
                 <RegionLink href="/privacy" region={region} target="_blank" style={{ color: "#d4654a", textDecoration: "none" }}>Privacy Policy</RegionLink>
               </span>
             </div>
+
+            {region !== "in" && <TurnstileWidget onTokenChange={setTurnstileToken} />}
 
             <button type="submit" className="apply-form__submit" disabled={submitting}>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

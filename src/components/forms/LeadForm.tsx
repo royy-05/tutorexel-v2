@@ -6,6 +6,8 @@ import { getRegionConfig, type RegionCode } from "@/data/regions";
 import { MERITHUB_ASSESSMENT_URL } from "@/lib/constants";
 import { getAttributionForSubmit } from "@/lib/attribution";
 import { trackLead } from "@/lib/track";
+import { isInvalidTokenError, useFormToken } from "@/components/forms/useFormToken";
+import TurnstileWidget from "@/components/forms/TurnstileWidget";
 
 export type LeadSubmitType = "free_assessment" | "mock_test" | "contact";
 
@@ -61,6 +63,8 @@ export default function LeadForm({
   const [errorMsg, setErrorMsg] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState("");
+  const { ensureSubmitToken, refreshFormToken } = useFormToken();
 
   useEffect(() => {
     if (defaultYear) {
@@ -85,8 +89,8 @@ export default function LeadForm({
       return;
     }
     const digitCount = (cleanPhone.match(/\d/g) || []).length;
-    if (digitCount < 6) {
-      setErrorMsg("Please enter a valid phone or WhatsApp number.");
+    if (digitCount < 7 || digitCount > 15) {
+      setErrorMsg("Please enter a valid phone number (7 to 15 digits).");
       return;
     }
     if (isContact) {
@@ -104,45 +108,70 @@ export default function LeadForm({
 
     const attribution = getAttributionForSubmit(region);
     const endpoint = isContact ? "/api/contact" : "/api/free-assessment";
-    const payload = isContact
-      ? {
-          ...attribution,
-          submitType,
-          region,
-          parentName: cleanName,
-          phone: cleanPhone,
-          email: cleanEmail,
-          message: message.trim(),
-          website,
-          ...(source ? { source } : {}),
-        }
-      : {
-          ...attribution,
-          submitType,
-          region,
-          parentName: cleanName,
-          phone: cleanPhone,
-          email: cleanEmail,
-          yearLevel,
-          ...(subject ? { subject } : {}),
-          website,
-          ...(source ? { source } : {}),
-        };
 
     try {
-      const res = await fetch(endpoint, {
+      const activeToken = await ensureSubmitToken();
+      const buildPayload = (tok: typeof activeToken) => {
+        const tokenFields = {
+          ...(tok ? { t: tok.t, s: tok.s } : {}),
+          ...(turnstileToken ? { "cf-turnstile-response": turnstileToken } : {}),
+        };
+        return isContact
+          ? {
+              ...attribution,
+              ...tokenFields,
+              submitType,
+              region,
+              parentName: cleanName,
+              phone: cleanPhone,
+              email: cleanEmail,
+              message: message.trim(),
+              website,
+              ...(source ? { source } : {}),
+            }
+          : {
+              ...attribution,
+              ...tokenFields,
+              submitType,
+              region,
+              parentName: cleanName,
+              phone: cleanPhone,
+              email: cleanEmail,
+              yearLevel,
+              ...(subject ? { subject } : {}),
+              website,
+              ...(source ? { source } : {}),
+            };
+      };
+
+      let res = await fetch(endpoint, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(buildPayload(activeToken)),
       });
 
+      let resData = await res.json().catch(() => ({}));
+      if (isInvalidTokenError(res.status, resData)) {
+        const retryToken = await refreshFormToken(true);
+        if (retryToken) {
+          res = await fetch(endpoint, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(buildPayload(retryToken)),
+          });
+          resData = await res.json().catch(() => ({}));
+        }
+      }
+
       if (!res.ok) {
-        const errData = await res.json().catch(() => ({}));
-        throw new Error(errData.error || "Something went wrong. Please try again.");
+        if (res.status === 400) {
+          void refreshFormToken();
+        }
+        throw new Error(resData.error || "Something went wrong. Please try again.");
       }
 
       setSubmitted(true);
-      if (!website.trim()) {
+      if (!website.trim() && !resData.spam) {
         if (region !== "in") {
           trackLead(submitType, {
             region,
@@ -330,6 +359,8 @@ export default function LeadForm({
           </label>
         </div>
 
+        <TurnstileWidget onTokenChange={setTurnstileToken} />
+
         {errorMsg && <span className="mt-err">{errorMsg}</span>}
 
         <button className="mt-btn mt-btn-primary" type="submit" disabled={submitting}>
@@ -413,6 +444,8 @@ export default function LeadForm({
             />
           </div>
         </div>
+
+        <TurnstileWidget onTokenChange={setTurnstileToken} />
 
         {errorMsg && (
           <p style={{ color: "#dc2626", fontSize: "14px", marginBottom: "12px" }}>
@@ -524,6 +557,8 @@ export default function LeadForm({
           </div>
         )}
       </div>
+
+      <TurnstileWidget onTokenChange={setTurnstileToken} />
 
       {errorMsg && (
         <p style={{ color: "#dc2626", fontSize: "14px", marginTop: "12px" }}>
